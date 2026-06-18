@@ -1,0 +1,168 @@
+import { NextRequest, NextResponse } from 'next/server'
+import { db } from '@/lib/db'
+import { requireAuth, requireRole } from '@/lib/auth'
+
+// GET /api/estudiantes - list all
+// GET /api/estudiantes?stats=dashboard - dashboard aggregate
+export async function GET(req: NextRequest) {
+  const auth = requireAuth(req)
+  if ('error' in auth) return auth.error
+
+  const url = new URL(req.url)
+  const stats = url.searchParams.get('stats')
+
+  if (stats === 'dashboard') {
+    return getDashboard()
+  }
+
+  try {
+    const estudiantes = await db.estudiante.findMany({
+      orderBy: { fecha_registro: 'desc' },
+    })
+    return NextResponse.json(estudiantes)
+  } catch (err: any) {
+    console.error('[GET /api/estudiantes]', err)
+    return NextResponse.json({ error: 'Error interno' }, { status: 500 })
+  }
+}
+
+async function getDashboard() {
+  const now = new Date()
+  const startOfToday = new Date(now)
+  startOfToday.setHours(0, 0, 0, 0)
+  const endOfToday = new Date(now)
+  endOfToday.setHours(23, 59, 59, 999)
+
+  // totalEstudiantes: active students
+  const totalEstudiantes = await db.estudiante.count({
+    where: { estado: 'activo' },
+  })
+
+  // presentesHoy: distinct carnet with successful 'entrada' today
+  const entradasHoy = await db.asistencia.findMany({
+    where: {
+      tipo: 'entrada',
+      estado: 'exitoso',
+      fecha_hora: { gte: startOfToday, lte: endOfToday },
+    },
+    select: { carnet: true },
+    distinct: ['carnet'],
+  })
+  const presentesHoy = entradasHoy.length
+  const ausentesHoy = Math.max(0, totalEstudiantes - presentesHoy)
+  const porcentajeAsistencia =
+    totalEstudiantes === 0
+      ? 0
+      : Math.round((presentesHoy / totalEstudiantes) * 100)
+
+  // Distribución por carrera (activos)
+  const estudiantesActivos = await db.estudiante.findMany({
+    where: { estado: 'activo' },
+    select: { carrera: true },
+  })
+  const carreraMap = new Map<string, number>()
+  for (const e of estudiantesActivos) {
+    carreraMap.set(e.carrera, (carreraMap.get(e.carrera) || 0) + 1)
+  }
+  const distribucionCarreras = Array.from(carreraMap.entries()).map(([carrera, cantidad]) => ({
+    carrera,
+    cantidad,
+  }))
+
+  // Asistencia semanal (últimos 7 días)
+  const diasSemana = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb']
+  const asistenciaSemanal: { dia: string; cantidad: number }[] = []
+  for (let i = 6; i >= 0; i--) {
+    const d = new Date(now)
+    d.setDate(now.getDate() - i)
+    const start = new Date(d); start.setHours(0, 0, 0, 0)
+    const end = new Date(d); end.setHours(23, 59, 59, 999)
+    const count = await db.asistencia.count({
+      where: {
+        tipo: 'entrada',
+        estado: 'exitoso',
+        fecha_hora: { gte: start, lte: end },
+      },
+    })
+    asistenciaSemanal.push({ dia: diasSemana[d.getDay()], cantidad: count })
+  }
+
+  // Últimos 10 registros exitosos
+  const ultimos = await db.asistencia.findMany({
+    where: { estado: 'exitoso' },
+    orderBy: { fecha_hora: 'desc' },
+    take: 10,
+    include: { estudiante: { select: { nombre: true, apellido: true, carrera: true } } },
+  })
+  const ultimosRegistros = ultimos.map((a) => ({
+    id: a.id,
+    carnet: a.carnet,
+    tipo: a.tipo,
+    fecha_hora: a.fecha_hora.toISOString(),
+    nombre_completo: a.estudiante
+      ? `${a.estudiante.nombre} ${a.estudiante.apellido}`
+      : 'Estudiante Eliminado',
+    carrera: a.estudiante?.carrera || 'N/A',
+  }))
+
+  return NextResponse.json({
+    totalEstudiantes,
+    presentesHoy,
+    ausentesHoy,
+    porcentajeAsistencia,
+    distribucionCarreras,
+    asistenciaSemanal,
+    ultimosRegistros,
+  })
+}
+
+// POST /api/estudiantes - create (admin only)
+export async function POST(req: NextRequest) {
+  const auth = requireRole(req, 'admin')
+  if ('error' in auth) return auth.error
+
+  try {
+    const body = await req.json()
+    const { carnet, nombre, apellido, carrera, correo, telefono, estado } = body
+
+    if (!carnet || !nombre || !apellido || !carrera || !correo) {
+      return NextResponse.json(
+        { error: 'Faltan campos requeridos (carnet, nombre, apellido, carrera, correo)' },
+        { status: 400 }
+      )
+    }
+
+    // carnet regex validation
+    if (!/^EST-\d{4}-\d{4}$/.test(carnet)) {
+      return NextResponse.json(
+        { error: 'Formato de carnet inválido. Debe ser EST-YYYY-NNNN' },
+        { status: 400 }
+      )
+    }
+
+    const exists = await db.estudiante.findUnique({ where: { carnet } })
+    if (exists) {
+      return NextResponse.json(
+        { error: `Ya existe un estudiante con carnet ${carnet}` },
+        { status: 400 }
+      )
+    }
+
+    const created = await db.estudiante.create({
+      data: {
+        carnet,
+        nombre,
+        apellido,
+        carrera,
+        correo,
+        telefono: telefono || null,
+        estado: estado || 'activo',
+        qr_generado: true,
+      },
+    })
+    return NextResponse.json(created, { status: 201 })
+  } catch (err: any) {
+    console.error('[POST /api/estudiantes]', err)
+    return NextResponse.json({ error: 'Error interno' }, { status: 500 })
+  }
+}

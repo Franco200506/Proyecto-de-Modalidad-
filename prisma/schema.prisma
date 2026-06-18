@@ -1,0 +1,52 @@
+// Prisma schema for Control de Asistencia Estudiantil (QR)
+// Migrated from Angular + Express/Sequelize to Next.js 16
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Usuario {
+  id              Int      @id @default(autoincrement())
+  username        String   @unique
+  password        String
+  nombre_completo String
+  rol             String   // 'admin' | 'guardia'
+  estado          String   @default("activo") // 'activo' | 'inactivo'
+  created_at      DateTime @default(now())
+
+  @@map("usuarios")
+}
+
+model Estudiante {
+  id             Int       @id @default(autoincrement())
+  carnet         String    @unique
+  nombre         String
+  apellido       String
+  carrera        String
+  correo         String
+  telefono       String?
+  estado         String    @default("activo") // 'activo' | 'inactivo' | 'suspendido'
+  qr_generado    Boolean   @default(false)
+  fecha_registro DateTime  @default(now())
+  asistencias    Asistencia[]
+
+  @@map("estudiantes")
+}
+
+model Asistencia {
+  id            Int        @id @default(autoincrement())
+  id_estudiante Int
+  carnet        String
+  fecha_hora    DateTime   @default(now())
+  tipo          String     // 'entrada' | 'salida'
+  metodo        String     @default("qr") // 'qr' | 'manual'
+  estado        String     @default("exitoso") // 'exitoso' | 'fallido'
+  estudiante    Estudiante @relation(fields: [id_estudiante], references: [id], onDelete: Cascade)
+
+  @@map("asistencias")
+}

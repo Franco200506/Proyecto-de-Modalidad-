@@ -1,0 +1,25 @@
+'use client'
+// Simple client-side navigation: since the sandbox only exposes `/` as an HTML route,
+// we use a Zustand store to switch views instead of URL routing.
+import { create } from 'zustand'
+
+export type ViewKey =
+  | 'login'
+  | 'admin-dashboard'
+  | 'admin-estudiantes'
+  | 'admin-generador-qr'
+  | 'admin-reportes'
+  | 'guardia-lector'
+  | 'guardia-asistencia-rapida'
+
+interface NavState {
+  view: ViewKey
+  params: Record<string, string>
+  setView: (view: ViewKey, params?: Record<string, string>) => void
+}
+
+export const useNav = create<NavState>((set) => ({
+  view: 'login',
+  params: {},
+  setView: (view, params = {}) => set({ view, params }),
+}))

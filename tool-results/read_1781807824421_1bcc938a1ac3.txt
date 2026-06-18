@@ -1,0 +1,974 @@
+     1→import { Component, OnInit } from '@angular/core';
+     2→import { Estudiante } from '../../../../shared/models/estudiante.model';
+     3→import { EstudianteService } from '../../../../core/services/estudiante.service';
+     4→import { QrService } from '../../../../core/services/qr.service';
+     5→
+     6→@Component({
+     7→  selector: 'app-estudiantes',
+     8→  template: `
+     9→    <div class="estudiantes-container">
+    10→      <div class="page-header">
+    11→        <div>
+    12→          <h1>👥 Gestión de Estudiantes</h1>
+    13→          <p class="subtitle">Administra, agrega y edita los expedientes estudiantiles, y genera sus carnets QR.</p>
+    14→        </div>
+    15→        <button class="btn-primary" (click)="abrirFormularioCrear()">➕ Nuevo Estudiante</button>
+    16→      </div>
+    17→
+    18→      <!-- Barra de Filtros y Búsqueda -->
+    19→      <div class="filter-bar">
+    20→        <div class="search-input-wrapper">
+    21→          <span class="search-icon">🔍</span>
+    22→          <input type="text" [(ngModel)]="filtroBusqueda" (ngModelChange)="filtrarEstudiantes()" 
+    23→                 placeholder="Buscar por carnet, nombre o carrera...">
+    24→        </div>
+    25→        <div class="filter-options">
+    26→          <select [(ngModel)]="filtroCarrera" (ngModelChange)="filtrarEstudiantes()">
+    27→            <option value="">Todas las Carreras</option>
+    28→            <option *ngFor="let carrera of carrerasDisponibles" [value]="carrera">{{ carrera }}</option>
+    29→          </select>
+    30→          <select [(ngModel)]="filtroEstado" (ngModelChange)="filtrarEstudiantes()">
+    31→            <option value="">Todos los Estados</option>
+    32→            <option value="activo">Activo</option>
+    33→            <option value="inactivo">Inactivo</option>
+    34→            <option value="suspendido">Suspendido</option>
+    35→          </select>
+    36→        </div>
+    37→      </div>
+    38→
+    39→      <!-- Tabla de Estudiantes -->
+    40→      <div class="table-card">
+    41→        <div class="table-wrapper">
+    42→          <table class="custom-table" *ngIf="estudiantesFiltrados.length > 0; else noEstudiantes">
+    43→            <thead>
+    44→              <tr>
+    45→                <th>Carnet</th>
+    46→                <th>Estudiante</th>
+    47→                <th>Carrera</th>
+    48→                <th>Contacto</th>
+    49→                <th>Estado</th>
+    50→                <th>Acciones</th>
+    51→              </tr>
+    52→            </thead>
+    53→            <tbody>
+    54→              <tr *ngFor="let est of estudiantesFiltrados">
+    55→                <td><span class="carnet-badge">{{ est.carnet }}</span></td>
+    56→                <td>
+    57→                  <div class="student-name">
+    58→                    <strong>{{ est.apellido }}, {{ est.nombre }}</strong>
+    59→                  </div>
+    60→                </td>
+    61→                <td>{{ est.carrera }}</td>
+    62→                <td>
+    63→                  <div class="contact-info">
+    64→                    <span>📧 {{ est.correo }}</span>
+    65→                    <span *ngIf="est.telefono">📞 {{ est.telefono }}</span>
+    66→                  </div>
+    67→                </td>
+    68→                <td>
+    69→                  <span class="status-badge" [class.badge-activo]="est.estado === 'activo'" 
+    70→                        [class.badge-inactivo]="est.estado === 'inactivo'" 
+    71→                        [class.badge-suspendido]="est.estado === 'suspendido'">
+    72→                    {{ est.estado | uppercase }}
+    73→                  </span>
+    74→                </td>
+    75→                <td>
+    76→                  <div class="action-buttons">
+    77→                    <button class="btn-icon" (click)="verQR(est)" title="Ver y descargar Código QR">
+    78→                      <span>🖼️ QR</span>
+    79→                    </button>
+    80→                    <button class="btn-icon btn-edit" (click)="abrirFormularioEditar(est)" title="Editar datos">
+    81→                      <span>✏️ Editar</span>
+    82→                    </button>
+    83→                    <button class="btn-icon btn-delete" (click)="eliminarEstudiante(est)" title="Eliminar estudiante">
+    84→                      <span>🗑️ Eliminar</span>
+    85→                    </button>
+    86→                  </div>
+    87→                </td>
+    88→              </tr>
+    89→            </tbody>
+    90→          </table>
+    91→
+    92→          <ng-template #noEstudiantes>
+    93→            <div class="empty-state">
+    94→              <p>No se encontraron estudiantes registrados con los criterios seleccionados.</p>
+    95→            </div>
+    96→          </ng-template>
+    97→        </div>
+    98→      </div>
+    99→
+   100→      <!-- MODAL FORMULARIO (Crear/Editar) -->
+   101→      <div class="modal-backdrop" *ngIf="mostrarFormulario">
+   102→        <div class="custom-modal form-modal">
+   103→          <div class="modal-header">
+   104→            <h3>{{ editando ? '✏️ Editar Estudiante' : '➕ Registrar Estudiante' }}</h3>
+   105→            <button class="close-button" (click)="cerrarFormulario()">✕</button>
+   106→          </div>
+   107→          <div class="modal-body">
+   108→            <form (ngSubmit)="guardarEstudiante()" class="student-form">
+   109→              <div class="error-banner" *ngIf="errorFormulario">
+   110→                ⚠️ {{ errorFormulario }}
+   111→              </div>
+   112→
+   113→              <div class="form-row">
+   114→                <div class="form-group col-6">
+   115→                  <label for="carnet">Carnet (Clave Única)</label>
+   116→                  <input type="text" id="carnet" name="carnet" [(ngModel)]="estudianteForm.carnet"
+   117→                         [disabled]="editando" required placeholder="Ej: EST-2026-0001" 
+   118→                         (blur)="validarCarnetUnico()" (ngModelChange)="limpiarErrorCarnet()">
+   119→                  <span class="input-helper" *ngIf="!editando">Formato requerido: EST-YYYY-NNNN</span>
+   120→                  <span class="input-error" *ngIf="carnetDuplicado">⚠️ Este carnet ya está registrado</span>
+   121→                  <span class="input-success" *ngIf="carnetValidado && !carnetDuplicado && !editando">✓ Carnet disponible</span>
+   122→                </div>
+   123→
+   124→                <div class="form-group col-6">
+   125→                  <label for="estado">Estado</label>
+   126→                  <select id="estado" name="estado" [(ngModel)]="estudianteForm.estado" required>
+   127→                    <option value="activo">Activo</option>
+   128→                    <option value="inactivo">Inactivo</option>
+   129→                    <option value="suspendido">Suspendido</option>
+   130→                  </select>
+   131→                </div>
+   132→              </div>
+   133→
+   134→              <div class="form-row">
+   135→                <div class="form-group col-6">
+   136→                  <label for="nombre">Nombre</label>
+   137→                  <input type="text" id="nombre" name="nombre" [(ngModel)]="estudianteForm.nombre" required placeholder="Ej: Juan">
+   138→                </div>
+   139→
+   140→                <div class="form-group col-6">
+   141→                  <label for="apellido">Apellido</label>
+   142→                  <input type="text" id="apellido" name="apellido" [(ngModel)]="estudianteForm.apellido" required placeholder="Ej: Pérez">
+   143→                </div>
+   144→              </div>
+   145→
+   146→              <div class="form-group">
+   147→                <label for="carrera">Carrera</label>
+   148→                <input type="text" id="carrera" name="carrera" [(ngModel)]="estudianteForm.carrera" required placeholder="Ej: Ingeniería de Sistemas">
+   149→              </div>
+   150→
+   151→              <div class="form-row">
+   152→                <div class="form-group col-6">
+   153→                  <label for="correo">Correo Electrónico</label>
+   154→                  <input type="email" id="correo" name="correo" [(ngModel)]="estudianteForm.correo" required placeholder="Ej: juan.perez@mail.com">
+   155→                </div>
+   156→
+   157→                <div class="form-group col-6">
+   158→                  <label for="telefono">Teléfono</label>
+   159→                  <input type="text" id="telefono" name="telefono" [(ngModel)]="estudianteForm.telefono" placeholder="Ej: 7890-1234">
+   160→                </div>
+   161→              </div>
+   162→
+   163→              <div class="modal-footer">
+   164→                <button type="button" class="btn-secondary" (click)="cerrarFormulario()">Cancelar</button>
+   165→                <button type="submit" class="btn-primary" [disabled]="carnetDuplicado">Guardar Cambios</button>
+   166→              </div>
+   167→            </form>
+   168→          </div>
+   169→        </div>
+   170→      </div>
+   171→
+   172→      <!-- MODAL DEL CÓDIGO QR -->
+   173→      <div class="modal-backdrop" *ngIf="mostrarQRModal && estudianteSeleccionado">
+   174→        <div class="custom-modal qr-modal">
+   175→          <div class="modal-header">
+   176→            <h3>🖼️ Carnet QR Estudiantil</h3>
+   177→            <button class="close-button" (click)="cerrarQRModal()">✕</button>
+   178→          </div>
+   179→          <div class="modal-body qr-modal-body">
+   180→            <div class="student-card-preview" id="student-card-to-print">
+   181→              <div class="card-header-branding">
+   182→                <h4>CREDENCIAL ESTUDIANTIL</h4>
+   183→                <p>Universidad de Control</p>
+   184→              </div>
+   185→              <div class="card-details">
+   186→                <div class="card-qr-container">
+   187→                  <img *ngIf="qrDataUrl" [src]="qrDataUrl" alt="QR Estudiante">
+   188→                </div>
+   189→                <div class="card-student-info">
+   190→                  <h3>{{ estudianteSeleccionado.nombre }} {{ estudianteSeleccionado.apellido }}</h3>
+   191→                  <p class="card-carrera">{{ estudianteSeleccionado.carrera }}</p>
+   192→                  <div class="card-meta">
+   193→                    <div><strong>CARNET:</strong> {{ estudianteSeleccionado.carnet }}</div>
+   194→                    <div><strong>ESTADO:</strong> {{ estudianteSeleccionado.estado | uppercase }}</div>
+   195→                  </div>
+   196→                </div>
+   197→              </div>
+   198→            </div>
+   199→
+   200→            <div class="qr-actions">
+   201→              <button class="btn-primary" (click)="descargarQR()">💾 Descargar Imagen QR</button>
+   202→              <button class="btn-secondary" (click)="imprimirCredencial()">🖨️ Imprimir Carnet</button>
+   203→            </div>
+   204→          </div>
+   205→        </div>
+   206→      </div>
+   207→    </div>
+   208→  `,
+   209→  styles: [`
+   210→    .estudiantes-container {
+   211→      padding: 30px;
+   212→      display: flex;
+   213→      flex-direction: column;
+   214→      gap: 30px;
+   215→      color: #f8fafc;
+   216→      box-sizing: border-box;
+   217→    }
+   218→    .page-header {
+   219→      display: flex;
+   220→      justify-content: space-between;
+   221→      align-items: center;
+   222→    }
+   223→    .page-header h1 {
+   224→      margin: 0;
+   225→      font-size: 1.8rem;
+   226→      font-weight: 700;
+   227→    }
+   228→    .subtitle {
+   229→      margin: 6px 0 0 0;
+   230→      color: #94a3b8;
+   231→      font-size: 0.95rem;
+   232→    }
+   233→
+   234→    /* Barra de filtros */
+   235→    .filter-bar {
+   236→      display: flex;
+   237→      justify-content: space-between;
+   238→      gap: 20px;
+   239→      background: rgba(30, 41, 59, 0.4);
+   240→      backdrop-filter: blur(10px);
+   241→      padding: 16px 24px;
+   242→      border-radius: 12px;
+   243→      border: 1px solid rgba(255, 255, 255, 0.05);
+   244→      flex-wrap: wrap;
+   245→    }
+   246→    .search-input-wrapper {
+   247→      position: relative;
+   248→      flex: 1;
+   249→      min-width: 250px;
+   250→      display: flex;
+   251→      align-items: center;
+   252→    }
+   253→    .search-icon {
+   254→      position: absolute;
+   255→      left: 14px;
+   256→      color: #64748b;
+   257→    }
+   258→    .search-input-wrapper input {
+   259→      width: 100%;
+   260→      background: rgba(15, 23, 42, 0.6);
+   261→      border: 1px solid rgba(255, 255, 255, 0.08);
+   262→      border-radius: 8px;
+   263→      padding: 10px 14px 10px 42px;
+   264→      color: #f1f5f9;
+   265→      box-sizing: border-box;
+   266→    }
+   267→    .search-input-wrapper input:focus {
+   268→      outline: none;
+   269→      border-color: #3b82f6;
+   270→    }
+   271→    .filter-options {
+   272→      display: flex;
+   273→      gap: 12px;
+   274→    }
+   275→    .filter-options select {
+   276→      background: rgba(15, 23, 42, 0.6);
+   277→      border: 1px solid rgba(255, 255, 255, 0.08);
+   278→      border-radius: 8px;
+   279→      color: #cbd5e1;
+   280→      padding: 0 16px;
+   281→      height: 38px;
+   282→      cursor: pointer;
+   283→    }
+   284→    .filter-options select:focus {
+   285→      outline: none;
+   286→      border-color: #3b82f6;
+   287→    }
+   288→
+   289→    /* Tabla */
+   290→    .table-card {
+   291→      background: rgba(30, 41, 59, 0.4);
+   292→      backdrop-filter: blur(10px);
+   293→      border: 1px solid rgba(255, 255, 255, 0.05);
+   294→      border-radius: 16px;
+   295→      padding: 24px;
+   296→      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+   297→    }
+   298→    .table-wrapper {
+   299→      overflow-x: auto;
+   300→    }
+   301→    .custom-table {
+   302→      width: 100%;
+   303→      border-collapse: collapse;
+   304→      text-align: left;
+   305→    }
+   306→    .custom-table th {
+   307→      padding: 14px 16px;
+   308→      border-bottom: 2px solid rgba(255, 255, 255, 0.05);
+   309→      color: #94a3b8;
+   310→      font-size: 0.8rem;
+   311→      text-transform: uppercase;
+   312→      font-weight: 700;
+   313→    }
+   314→    .custom-table td {
+   315→      padding: 14px 16px;
+   316→      border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+   317→      color: #cbd5e1;
+   318→    }
+   319→    .custom-table tr:hover td {
+   320→      background: rgba(255, 255, 255, 0.01);
+   321→    }
+   322→
+   323→    .carnet-badge {
+   324→      background: rgba(59, 130, 246, 0.15);
+   325→      color: #60a5fa;
+   326→      border: 1px solid rgba(59, 130, 246, 0.3);
+   327→      padding: 4px 8px;
+   328→      border-radius: 6px;
+   329→      font-family: monospace;
+   330→      font-weight: 600;
+   331→    }
+   332→    .contact-info {
+   333→      display: flex;
+   334→      flex-direction: column;
+   335→      gap: 2px;
+   336→      font-size: 0.85rem;
+   337→      color: #94a3b8;
+   338→    }
+   339→
+   340→    .status-badge {
+   341→      font-size: 0.75rem;
+   342→      font-weight: 700;
+   343→      padding: 4px 8px;
+   344→      border-radius: 6px;
+   345→    }
+   346→    .badge-activo {
+   347→      background: rgba(16, 185, 129, 0.15);
+   348→      color: #34d399;
+   349→      border: 1px solid rgba(16, 185, 129, 0.3);
+   350→    }
+   351→    .badge-inactivo {
+   352→      background: rgba(100, 116, 139, 0.15);
+   353→      color: #94a3b8;
+   354→      border: 1px solid rgba(100, 116, 139, 0.3);
+   355→    }
+   356→    .badge-suspendido {
+   357→      background: rgba(239, 68, 68, 0.15);
+   358→      color: #f87171;
+   359→      border: 1px solid rgba(239, 68, 68, 0.3);
+   360→    }
+   361→
+   362→    .action-buttons {
+   363→      display: flex;
+   364→      gap: 8px;
+   365→    }
+   366→    .btn-icon {
+   367→      background: rgba(255, 255, 255, 0.05);
+   368→      border: 1px solid rgba(255, 255, 255, 0.1);
+   369→      color: #e2e8f0;
+   370→      padding: 6px 12px;
+   371→      border-radius: 6px;
+   372→      font-size: 0.8rem;
+   373→      cursor: pointer;
+   374→      font-weight: 600;
+   375→      transition: all 0.2s ease;
+   376→    }
+   377→    .btn-icon:hover {
+   378→      background: rgba(59, 130, 246, 0.2);
+   379→      border-color: #3b82f6;
+   380→      color: #3b82f6;
+   381→    }
+   382→    .btn-edit:hover {
+   383→      background: rgba(245, 158, 11, 0.2);
+   384→      border-color: #f59e0b;
+   385→      color: #f59e0b;
+   386→    }
+   387→    .btn-delete:hover {
+   388→      background: rgba(239, 68, 68, 0.2);
+   389→      border-color: #ef4444;
+   390→      color: #ef4444;
+   391→    }
+   392→
+   393→    /* Modales */
+   394→    .modal-backdrop {
+   395→      position: fixed;
+   396→      top: 0;
+   397→      left: 0;
+   398→      width: 100vw;
+   399→      height: 100vh;
+   400→      background: rgba(15, 23, 42, 0.75);
+   401→      backdrop-filter: blur(8px);
+   402→      z-index: 1000;
+   403→      display: flex;
+   404→      justify-content: center;
+   405→      align-items: center;
+   406→    }
+   407→    .custom-modal {
+   408→      background: #1e293b;
+   409→      border: 1px solid rgba(255, 255, 255, 0.08);
+   410→      border-radius: 16px;
+   411→      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+   412→      overflow: hidden;
+   413→      animation: modalFadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+   414→    }
+   415→    @keyframes modalFadeIn {
+   416→      from { opacity: 0; transform: scale(0.95); }
+   417→      to { opacity: 1; transform: scale(1); }
+   418→    }
+   419→    .form-modal {
+   420→      width: 100%;
+   421→      max-width: 600px;
+   422→    }
+   423→    .qr-modal {
+   424→      width: 100%;
+   425→      max-width: 450px;
+   426→    }
+   427→    .modal-header {
+   428→      padding: 20px 24px;
+   429→      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+   430→      display: flex;
+   431→      justify-content: space-between;
+   432→      align-items: center;
+   433→    }
+   434→    .modal-header h3 {
+   435→      margin: 0;
+   436→      font-size: 1.2rem;
+   437→    }
+   438→    .close-button {
+   439→      background: none;
+   440→      border: none;
+   441→      color: #94a3b8;
+   442→      font-size: 1.2rem;
+   443→      cursor: pointer;
+   444→    }
+   445→    .close-button:hover {
+   446→      color: #ffffff;
+   447→    }
+   448→    .modal-body {
+   449→      padding: 24px;
+   450→    }
+   451→
+   452→    /* Formularios */
+   453→    .student-form {
+   454→      display: flex;
+   455→      flex-direction: column;
+   456→      gap: 18px;
+   457→    }
+   458→    .form-row {
+   459→      display: flex;
+   460→      gap: 16px;
+   461→    }
+   462→    .form-group {
+   463→      display: flex;
+   464→      flex-direction: column;
+   465→      gap: 6px;
+   466→      flex: 1;
+   467→    }
+   468→    .col-6 {
+   469→      width: 50%;
+   470→    }
+   471→    .form-group label {
+   472→      font-size: 0.85rem;
+   473→      font-weight: 600;
+   474→      color: #cbd5e1;
+   475→    }
+   476→    .form-group input, .form-group select {
+   477→      background: rgba(15, 23, 42, 0.6);
+   478→      border: 1px solid rgba(255, 255, 255, 0.08);
+   479→      border-radius: 8px;
+   480→      padding: 10px 14px;
+   481→      color: #f1f5f9;
+   482→      font-size: 0.95rem;
+   483→      box-sizing: border-box;
+   484→    }
+   485→    .form-group input:focus, .form-group select:focus {
+   486→      outline: none;
+   487→      border-color: #3b82f6;
+   488→    }
+   489→    .input-helper {
+   490→      font-size: 0.75rem;
+   491→      color: #64748b;
+   492→    }
+   493→    .input-error {
+   494→      font-size: 0.75rem;
+   495→      color: #f87171;
+   496→    }
+   497→    .input-success {
+   498→      font-size: 0.75rem;
+   499→      color: #34d399;
+   500→    }
+   501→    .modal-footer {
+   502→      display: flex;
+   503→      justify-content: flex-end;
+   504→      gap: 12px;
+   505→      margin-top: 10px;
+   506→    }
+   507→
+   508→    /* Estilo del carnet de Estudiante */
+   509→    .qr-modal-body {
+   510→      display: flex;
+   511→      flex-direction: column;
+   512→      align-items: center;
+   513→      gap: 24px;
+   514→    }
+   515→    .student-card-preview {
+   516→      width: 100%;
+   517→      background: linear-gradient(135deg, #1e3a8a, #0f172a);
+   518→      border: 1px solid rgba(255, 255, 255, 0.1);
+   519→      border-radius: 12px;
+   520→      padding: 20px;
+   521→      display: flex;
+   522→      flex-direction: column;
+   523→      gap: 16px;
+   524→      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+   525→      box-sizing: border-box;
+   526→    }
+   527→    .card-header-branding {
+   528→      text-align: center;
+   529→      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+   530→      padding-bottom: 10px;
+   531→    }
+   532→    .card-header-branding h4 {
+   533→      margin: 0;
+   534→      color: #60a5fa;
+   535→      font-size: 0.85rem;
+   536→      letter-spacing: 2px;
+   537→    }
+   538→    .card-header-branding p {
+   539→      margin: 2px 0 0 0;
+   540→      font-size: 0.7rem;
+   541→      color: #94a3b8;
+   542→    }
+   543→    .card-details {
+   544→      display: flex;
+   545→      gap: 20px;
+   546→      align-items: center;
+   547→    }
+   548→    .card-qr-container {
+   549→      background: white;
+   550→      padding: 8px;
+   551→      border-radius: 8px;
+   552→      width: 110px;
+   553→      height: 110px;
+   554→      display: flex;
+   555→      justify-content: center;
+   556→      align-items: center;
+   557→    }
+   558→    .card-qr-container img {
+   559→      width: 100%;
+   560→      height: 100%;
+   561→      display: block;
+   562→    }
+   563→    .card-student-info {
+   564→      flex: 1;
+   565→      display: flex;
+   566→      flex-direction: column;
+   567→      gap: 4px;
+   568→    }
+   569→    .card-student-info h3 {
+   570→      margin: 0;
+   571→      font-size: 1.1rem;
+   572→      color: #ffffff;
+   573→    }
+   574→    .card-carrera {
+   575→      margin: 0 0 8px 0;
+   576→      font-size: 0.8rem;
+   577→      color: #94a3b8;
+   578→    }
+   579→    .card-meta {
+   580→      font-size: 0.75rem;
+   581→      color: #cbd5e1;
+   582→      display: flex;
+   583→      flex-direction: column;
+   584→      gap: 3px;
+   585→    }
+   586→
+   587→    .qr-actions {
+   588→      display: flex;
+   589→      gap: 12px;
+   590→      width: 100%;
+   591→    }
+   592→    .qr-actions button {
+   593→      flex: 1;
+   594→    }
+   595→
+   596→    /* Botones generales */
+   597→    .btn-primary {
+   598→      background: linear-gradient(135deg, #3b82f6, #2563eb);
+   599→      border: none;
+   600→      border-radius: 8px;
+   601→      padding: 10px 20px;
+   602→      color: white;
+   603→      font-weight: 600;
+   604→      font-size: 0.9rem;
+   605→      cursor: pointer;
+   606→      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+   607→      transition: all 0.2s ease;
+   608→    }
+   609→    .btn-primary:hover:not(:disabled) {
+   610→      transform: translateY(-1px);
+   611→      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.4);
+   612→    }
+   613→    .btn-secondary {
+   614→      background: rgba(255, 255, 255, 0.05);
+   615→      border: 1px solid rgba(255, 255, 255, 0.15);
+   616→      border-radius: 8px;
+   617→      padding: 10px 20px;
+   618→      color: #cbd5e1;
+   619→      font-weight: 600;
+   620→      font-size: 0.9rem;
+   621→      cursor: pointer;
+   622→      transition: all 0.2s ease;
+   623→    }
+   624→    .btn-secondary:hover {
+   625→      background: rgba(255, 255, 255, 0.1);
+   626→      color: #ffffff;
+   627→    }
+   628→
+   629→    .error-banner {
+   630→      background: rgba(239, 68, 68, 0.15);
+   631→      border: 1px solid rgba(239, 68, 68, 0.3);
+   632→      color: #f87171;
+   633→      border-radius: 8px;
+   634→      padding: 12px;
+   635→      font-size: 0.85rem;
+   636→    }
+   637→    .empty-state {
+   638→      padding: 40px;
+   639→      text-align: center;
+   640→      color: #64748b;
+   641→    }
+   642→  `]
+   643→})
+   644→export class EstudiantesComponent implements OnInit {
+   645→  estudiantes: Estudiante[] = [];
+   646→  estudiantesFiltrados: Estudiante[] = [];
+   647→  carrerasDisponibles: string[] = [];
+   648→
+   649→  // Filtros
+   650→  filtroBusqueda = '';
+   651→  filtroCarrera = '';
+   652→  filtroEstado = '';
+   653→
+   654→  // Formulario Modal
+   655→  mostrarFormulario = false;
+   656→  editando = false;
+   657→  errorFormulario = '';
+   658→  carnetDuplicado = false;
+   659→  carnetValidado = false;
+   660→  estudianteForm: Estudiante = this.getLimpiarForm();
+   661→
+   662→  // QR Modal
+   663→  mostrarQRModal = false;
+   664→  estudianteSeleccionado: Estudiante | null = null;
+   665→  qrDataUrl = '';
+   666→
+   667→  constructor(
+   668→    private estudianteService: EstudianteService,
+   669→    private qrService: QrService
+   670→  ) {}
+   671→
+   672→  ngOnInit() {
+   673→    this.cargarEstudiantes();
+   674→  }
+   675→
+   676→  cargarEstudiantes() {
+   677→    this.estudianteService.getAll().subscribe({
+   678→      next: (data) => {
+   679→        this.estudiantes = data;
+   680→        this.estudiantesFiltrados = data;
+   681→        this.extraerCarreras(data);
+   682→      },
+   683→      error: (err) => {
+   684→        console.error('Error al cargar estudiantes:', err);
+   685→      }
+   686→    });
+   687→  }
+   688→
+   689→  extraerCarreras(data: Estudiante[]) {
+   690→    const carreras = data.map(e => e.carrera);
+   691→    this.carrerasDisponibles = Array.from(new Set(carreras)).sort();
+   692→  }
+   693→
+   694→  filtrarEstudiantes() {
+   695→    const q = this.filtroBusqueda.toLowerCase().trim();
+   696→    this.estudiantesFiltrados = this.estudiantes.filter(est => {
+   697→      const cumpleBusqueda = !q ||
+   698→        est.carnet.toLowerCase().includes(q) ||
+   699→        est.nombre.toLowerCase().includes(q) ||
+   700→        est.apellido.toLowerCase().includes(q) ||
+   701→        est.carrera.toLowerCase().includes(q);
+   702→
+   703→      const cumpleCarrera = !this.filtroCarrera || est.carrera === this.filtroCarrera;
+   704→      const cumpleEstado = !this.filtroEstado || est.estado === this.filtroEstado;
+   705→
+   706→      return cumpleBusqueda && cumpleCarrera && cumpleEstado;
+   707→    });
+   708→  }
+   709→
+   710→  // --- Operaciones CRUD ---
+   711→
+   712→  getLimpiarForm(): Estudiante {
+   713→    return {
+   714→      carnet: '',
+   715→      nombre: '',
+   716→      apellido: '',
+   717→      carrera: '',
+   718→      correo: '',
+   719→      telefono: '',
+   720→      estado: 'activo'
+   721→    };
+   722→  }
+   723→
+   724→  abrirFormularioCrear() {
+   725→    this.editando = false;
+   726→    this.estudianteForm = this.getLimpiarForm();
+   727→    this.errorFormulario = '';
+   728→    this.carnetDuplicado = false;
+   729→    this.carnetValidado = false;
+   730→    this.mostrarFormulario = true;
+   731→  }
+   732→
+   733→  abrirFormularioEditar(estudiante: Estudiante) {
+   734→    this.editando = true;
+   735→    this.estudianteForm = { ...estudiante };
+   736→    this.errorFormulario = '';
+   737→    this.carnetDuplicado = false;
+   738→    this.carnetValidado = true;
+   739→    this.mostrarFormulario = true;
+   740→  }
+   741→
+   742→  cerrarFormulario() {
+   743→    this.mostrarFormulario = false;
+   744→  }
+   745→
+   746→  validarCarnetUnico() {
+   747→    const carnet = this.estudianteForm.carnet;
+   748→    if (!carnet || this.editando) return;
+   749→
+   750→    // Validar formato en front
+   751→    if (!/^EST-\d{4}-\d{4}$/.test(carnet)) {
+   752→      this.errorFormulario = 'Formato de carnet inválido. Debe ser EST-YYYY-NNNN.';
+   753→      return;
+   754→    }
+   755→
+   756→    this.estudianteService.getByCarnet(carnet).subscribe({
+   757→      next: (data) => {
+   758→        if (data) {
+   759→          this.carnetDuplicado = true;
+   760→          this.carnetValidado = true;
+   761→        }
+   762→      },
+   763→      error: () => {
+   764→        // Si arroja error 404, significa que el carnet está disponible (no existe)
+   765→        this.carnetDuplicado = false;
+   766→        this.carnetValidado = true;
+   767→      }
+   768→    });
+   769→  }
+   770→
+   771→  limpiarErrorCarnet() {
+   772→    this.carnetDuplicado = false;
+   773→    this.carnetValidatedFalse();
+   774→  }
+   775→
+   776→  private carnetValidatedFalse() {
+   777→    this.carnetValidado = false;
+   778→    this.errorFormulario = '';
+   779→  }
+   780→
+   781→  guardarEstudiante() {
+   782→    if (!this.estudianteForm.carnet || !this.estudianteForm.nombre || !this.estudianteForm.apellido || !this.estudianteForm.carrera || !this.estudianteForm.correo) {
+   783→      this.errorFormulario = 'Por favor, llena todos los campos obligatorios.';
+   784→      return;
+   785→    }
+   786→
+   787→    // Validar formato de carnet
+   788→    if (!/^EST-\d{4}-\d{4}$/.test(this.estudianteForm.carnet)) {
+   789→      this.errorFormulario = 'El carnet no cumple con el formato requerido (EST-YYYY-NNNN)';
+   790→      return;
+   791→    }
+   792→
+   793→    const operacion = this.editando 
+   794→      ? this.estudianteService.update(this.estudianteForm.id!, this.estudianteForm)
+   795→      : this.estudianteService.create(this.estudianteForm);
+   796→
+   797→    operacion.subscribe({
+   798→      next: () => {
+   799→        this.mostrarFormulario = false;
+   800→        this.cargarEstudiantes();
+   801→      },
+   802→      error: (err) => {
+   803→        this.errorFormulario = err.error?.error || 'Error al guardar el estudiante.';
+   804→      }
+   805→    });
+   806→  }
+   807→
+   808→  eliminarEstudiante(est: Estudiante) {
+   809→    if (confirm(`¿Estás seguro de eliminar al estudiante ${est.nombre} ${est.apellido} y todos sus registros de asistencia?`)) {
+   810→      this.estudianteService.delete(est.id!).subscribe({
+   811→        next: () => {
+   812→          this.cargarEstudiantes();
+   813→        },
+   814→        error: (err) => {
+   815→          alert(err.error?.error || 'Error al eliminar estudiante');
+   816→        }
+   817→      });
+   818→    }
+   819→  }
+   820→
+   821→  // --- Visualización QR ---
+   822→
+   823→  verQR(est: Estudiante) {
+   824→    this.estudianteSeleccionado = est;
+   825→    this.qrService.generarQR(est.carnet).subscribe({
+   826→      next: (url) => {
+   827→        this.qrDataUrl = url;
+   828→        this.mostrarQRModal = true;
+   829→      },
+   830→      error: (err) => {
+   831→        console.error('Error al generar QR:', err);
+   832→      }
+   833→    });
+   834→  }
+   835→
+   836→  cerrarQRModal() {
+   837→    this.mostrarQRModal = false;
+   838→    this.estudianteSeleccionado = null;
+   839→    this.qrDataUrl = '';
+   840→  }
+   841→
+   842→  descargarQR() {
+   843→    if (!this.qrDataUrl || !this.estudianteSeleccionado) return;
+   844→    
+   845→    const link = document.createElement('a');
+   846→    link.href = this.qrDataUrl;
+   847→    link.download = `QR_${this.estudianteSeleccionado.carnet}.png`;
+   848→    document.body.appendChild(link);
+   849→    link.click();
+   850→    document.body.removeChild(link);
+   851→  }
+   852→
+   853→  imprimirCredencial() {
+   854→    const printContent = document.getElementById('student-card-to-print');
+   855→    if (!printContent) return;
+   856→
+   857→    const windowPrint = window.open('', '', 'left=0,top=0,width=800,height=600,toolbar=0,scrollbars=0,status=0');
+   858→    if (windowPrint) {
+   859→      windowPrint.document.write(`
+   860→        <html>
+   861→          <head>
+   862→            <title>Imprimir Carnet - ${this.estudianteSeleccionado?.carnet}</title>
+   863→            <style>
+   864→              body {
+   865→                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+   866→                display: flex;
+   867→                justify-content: center;
+   868→                align-items: center;
+   869→                height: 100vh;
+   870→                margin: 0;
+   871→                background-color: #f1f5f9;
+   872→              }
+   873→              .card {
+   874→                width: 400px;
+   875→                background: linear-gradient(135deg, #1e3a8a, #0f172a);
+   876→                color: white;
+   877→                border-radius: 12px;
+   878→                padding: 24px;
+   879→                box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+   880→                box-sizing: border-box;
+   881→                display: flex;
+   882→                flex-direction: column;
+   883→                gap: 16px;
+   884→              }
+   885→              .card-header {
+   886→                text-align: center;
+   887→                border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+   888→                padding-bottom: 10px;
+   889→              }
+   890→              .card-header h4 {
+   891→                margin: 0;
+   892→                color: #60a5fa;
+   893→                font-size: 0.9rem;
+   894→                letter-spacing: 2px;
+   895→              }
+   896→              .card-header p {
+   897→                margin: 2px 0 0 0;
+   898→                font-size: 0.7rem;
+   899→                color: #cbd5e1;
+   900→              }
+   901→              .card-body {
+   902→                display: flex;
+   903→                gap: 20px;
+   904→                align-items: center;
+   905→              }
+   906→              .qr-container {
+   907→                background: white;
+   908→                padding: 8px;
+   909→                border-radius: 8px;
+   910→                width: 120px;
+   911→                height: 120px;
+   912→                display: flex;
+   913→                justify-content: center;
+   914→                align-items: center;
+   915→              }
+   916→              .qr-container img {
+   917→                width: 100%;
+   918→                height: 100%;
+   919→              }
+   920→              .info {
+   921→                flex: 1;
+   922→                display: flex;
+   923→                flex-direction: column;
+   924→                gap: 4px;
+   925→              }
+   926→              .info h3 {
+   927→                margin: 0;
+   928→                font-size: 1.15rem;
+   929→              }
+   930→              .carrera {
+   931→                margin: 0 0 8px 0;
+   932→                font-size: 0.8rem;
+   933→                color: #94a3b8;
+   934→              }
+   935→              .meta {
+   936→                font-size: 0.75rem;
+   937→                color: #e2e8f0;
+   938→              }
+   939→            </style>
+   940→          </head>
+   941→          <body>
+   942→            <div class="card">
+   943→              <div class="card-header">
+   944→                <h4>CREDENCIAL ESTUDIANTIL</h4>
+   945→                <p>Universidad de Control</p>
+   946→              </div>
+   947→              <div class="card-body">
+   948→                <div class="qr-container">
+   949→                  <img src="${this.qrDataUrl}" alt="QR">
+   950→                </div>
+   951→                <div class="info">
+   952→                  <h3>${this.estudianteSeleccionado?.nombre} ${this.estudianteSeleccionado?.apellido}</h3>
+   953→                  <p class="carrera">${this.estudianteSeleccionado?.carrera}</p>
+   954→                  <div class="meta">
+   955→                    <div><strong>CARNET:</strong> ${this.estudianteSeleccionado?.carnet}</div>
+   956→                    <div><strong>ESTADO:</strong> ${this.estudianteSeleccionado?.estado?.toUpperCase()}</div>
+   957→                  </div>
+   958→                </div>
+   959→              </div>
+   960→            </div>
+   961→            <script>
+   962→              window.onload = function() {
+   963→                window.print();
+   964→                window.close();
+   965→              }
+   966→            </script>
+   967→          </body>
+   968→        </html>
+   969→      `);
+   970→      windowPrint.document.close();
+   971→    }
+   972→  }
+   973→}
+   974→

@@ -1,0 +1,100 @@
+'use client'
+import { useEffect } from 'react'
+import { AuthProvider, useAuth } from '@/context/AuthContext'
+import { useNav } from '@/lib/nav'
+import { Sidebar } from '@/components/layout/Sidebar'
+import { Header } from '@/components/layout/Header'
+import { Footer } from '@/components/layout/Footer'
+import { LoginView } from '@/views/LoginView'
+import { DashboardView } from '@/views/DashboardView'
+import { EstudiantesView } from '@/views/EstudiantesView'
+import { GeneradorQrView } from '@/views/GeneradorQrView'
+import { ReportesView } from '@/views/ReportesView'
+import { LectorQrView } from '@/views/LectorQrView'
+import { AsistenciaRapidaView } from '@/views/AsistenciaRapidaView'
+import { Loader2 } from 'lucide-react'
+
+function AppShell() {
+  const { user, loading, hasRole } = useAuth()
+  const { view, setView } = useNav()
+
+  // If user logs out, reset view
+  useEffect(() => {
+    if (!user && view !== 'login') {
+      setView('login')
+    }
+  }, [user, view, setView])
+
+  // If user logs in and is on login view, redirect by role
+  useEffect(() => {
+    if (user && view === 'login') {
+      if (user.rol === 'admin') setView('admin-dashboard')
+      else setView('guardia-lector')
+    }
+  }, [user, view, setView])
+
+  // Guard against role-restricted views
+  useEffect(() => {
+    if (!user) return
+    const adminViews = ['admin-dashboard', 'admin-estudiantes', 'admin-generador-qr', 'admin-reportes']
+    const guardiaViews = ['guardia-lector', 'guardia-asistencia-rapida']
+    if (adminViews.includes(view) && !hasRole('admin')) {
+      // Non-admin trying to access admin view → bounce to guardia
+      setView('guardia-lector')
+    } else if (guardiaViews.includes(view) && !hasRole('guardia')) {
+      setView('admin-dashboard')
+    }
+  }, [user, view, hasRole, setView])
+
+  if (loading) {
+    return (
+      <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#0b0f19' }}>
+        <Loader2 size={32} className="spin text-blue-400" />
+      </div>
+    )
+  }
+
+  // Not authenticated → only show login
+  if (!user || view === 'login') {
+    return <LoginView />
+  }
+
+  // Render the active view
+  let content: React.ReactNode = null
+  switch (view) {
+    case 'admin-dashboard': content = <DashboardView />; break
+    case 'admin-estudiantes': content = <EstudiantesView />; break
+    case 'admin-generador-qr': content = <GeneradorQrView />; break
+    case 'admin-reportes': content = <ReportesView />; break
+    case 'guardia-lector': content = <LectorQrView />; break
+    case 'guardia-asistencia-rapida': content = <AsistenciaRapidaView />; break
+    default: content = <LoginView />
+  }
+
+  return (
+    <div style={{ display: 'flex', width: '100vw', height: '100vh', background: '#0b0f19' }}>
+      <Sidebar />
+      <div style={{ flex: 1, display: 'flex', flexDirection: 'column', minWidth: 0 }}>
+        <Header />
+        <main
+          style={{
+            flex: 1,
+            overflowY: 'auto',
+            background: 'radial-gradient(circle at top right, #111827, #0f172a)',
+          }}
+        >
+          {content}
+        </main>
+        <Footer />
+      </div>
+    </div>
+  )
+}
+
+export default function Home() {
+  return (
+    <AuthProvider>
+      <AppShell />
+    </AuthProvider>
+  )
+}
