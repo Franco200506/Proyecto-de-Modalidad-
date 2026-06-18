@@ -1,0 +1,43 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./database.sqlite"
+}
+
+model Estudiante {
+  id           Int         @id @default(autoincrement())
+  carnet       String      @unique
+  nombre       String
+  apellido     String
+  carrera      String
+  correo       String
+  telefono     String?
+  estado       String      @default("activo")
+  qr_generado  Boolean     @default(false)
+  fecha_registro DateTime  @default(now())
+  Asistencias  Asistencia[]
+}
+
+model Asistencia {
+  id           Int       @id @default(autoincrement())
+  id_estudiante Int
+  carnet       String
+  fecha_hora   DateTime  @default(now())
+  tipo         String
+  metodo       String    @default("qr")
+  estado       String    @default("exitoso")
+  estudiante   Estudiante @relation(fields: [id_estudiante], references: [id])
+}
+
+model Usuario {
+  id             Int      @id @default(autoincrement())
+  username       String   @unique
+  password       String
+  nombre_completo String
+  rol            String
+  estado         String   @default("activo")
+  created_at     DateTime @default(now())
+}

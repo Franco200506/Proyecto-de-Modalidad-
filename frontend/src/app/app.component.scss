@@ -1,0 +1,27 @@
+.app-container {
+  display: flex;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #0b0f19;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  
+  &.auth-layout {
+    display: block;
+  }
+}
+
+.main-content-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.page-content {
+  flex: 1;
+  overflow-y: auto;
+  background: radial-gradient(circle at top right, #111827, #0f172a);
+  position: relative;
+}
