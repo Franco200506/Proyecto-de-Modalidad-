@@ -81,7 +81,7 @@ export function LectorQrView() {
       // On error, attempt to fetch student to display state
       let estudianteInfo: Estudiante | undefined
       try {
-        estudianteInfo = await apiFetch<Estudiante>(`/api/estudiantes/carnet/${carnet}`)
+        estudianteInfo = await apiFetch<Estudiante>(`/api/estudiantes?carnet=${encodeURIComponent(carnet)}`)
       } catch {
         // student not found
       }

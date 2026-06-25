@@ -1,48 +1,57 @@
 'use client'
 /**
- * BuscadorQrView — Nueva vista dedicada para generar QR y carnet
- * a partir del ingreso manual de un carnet.
+ * BuscadorQrView — Generador de QR y carnet a partir de cualquier carnet.
  *
  * Flujo:
- * 1. Usuario ingresa un carnet (formato EST-YYYY-NNNN)
- * 2. Se valida el formato antes de la petición
- * 3. Se consultan datos del estudiante + QR en paralelo
- * 4. Se muestra CredentialCardV2 + botones de descarga/impresión
- * 5. Manejo de errores: carnet no encontrado, formato inválido, red
+ * 1. Usuario ingresa un carnet (cualquier formato: con/sin barra, con/sin letra, números, etc.)
+ * 2. Se consulta si el estudiante existe en la BD
+ * 3. Si existe: muestra la credencial con QR
+ * 4. Si NO existe: abre un modal para ingresar los datos del estudiante, lo crea, y luego genera el QR
  */
 import { useState, useCallback } from 'react'
 import { apiFetch } from '@/lib/api-client'
 import type { Estudiante } from '@/lib/types'
+import { CARRERAS_DISPONIBLES } from '@/lib/types'
 import { CredentialCardV2, imprimirCredencialV2 } from '@/components/feature/CredentialCardV2'
 import {
   QrCode, Search, Download, Printer, RotateCcw, AlertCircle, Loader2,
+  X, Plus, UserPlus,
 } from 'lucide-react'
 
 type SearchState =
   | { kind: 'idle' }
   | { kind: 'loading' }
   | { kind: 'success'; estudiante: Estudiante; qrDataUrl: string }
+  | { kind: 'not-found'; carnet: string }
   | { kind: 'error'; message: string; hint?: string }
 
-const CARNET_REGEX = /^EST-\d{4}-\d{4}$/
+const ESTADOS = ['activo', 'inactivo', 'suspendido'] as const
 
 export function BuscadorQrView() {
   const [carnetInput, setCarnetInput] = useState('')
   const [state, setState] = useState<SearchState>({ kind: 'idle' })
 
+  // Modal de creación de estudiante
+  const [showCreateModal, setShowCreateModal] = useState(false)
+  const [createForm, setCreateForm] = useState<Estudiante>(blankCreateForm())
+  const [createError, setCreateError] = useState('')
+  const [createLoading, setCreateLoading] = useState(false)
+
+  function blankCreateForm(): Estudiante {
+    return {
+      carnet: '', nombre: '', apellido: '', carrera: CARRERAS_DISPONIBLES[0],
+      correo: '', telefono: '', estado: 'activo',
+    }
+  }
+
   const generar = useCallback(async () => {
-    const carnet = carnetInput.trim().toUpperCase()
+    const carnet = carnetInput.trim()
 
     if (!carnet) {
-      setState({ kind: 'error', message: 'Ingresa un carnet para continuar', hint: 'El formato esperado es EST-YYYY-NNNN' })
-      return
-    }
-
-    if (!CARNET_REGEX.test(carnet)) {
       setState({
         kind: 'error',
-        message: 'Formato de carnet inválido',
-        hint: 'Debe seguir el patrón EST-YYYY-NNNN (ejemplo: EST-2026-0001)',
+        message: 'Ingresa un carnet para continuar',
+        hint: 'Puedes ingresar cualquier formato: con o sin barra, con o sin letras, solo números, etc.',
       })
       return
     }
@@ -50,24 +59,31 @@ export function BuscadorQrView() {
     setState({ kind: 'loading' })
 
     try {
-      // Consultas en paralelo para optimizar tiempo
-      const [estudiante, qrRes] = await Promise.all([
-        apiFetch<Estudiante>(`/api/estudiantes/carnet/${carnet}`),
-        apiFetch<{ qrDataUrl: string }>('/api/qr/generar', {
-          method: 'POST',
-          body: JSON.stringify({ carnet }),
-        }),
-      ])
+      // Buscar estudiante por query param (soporta cualquier formato de carnet)
+      const estudiante = await apiFetch<Estudiante>(`/api/estudiantes?carnet=${encodeURIComponent(carnet)}`)
 
-      setState({ kind: 'success', estudiante, qrDataUrl: qrRes.qrDataUrl })
+      // Si llega aquí, el estudiante existe → generar QR
+      try {
+        const qrRes = await apiFetch<{ qrDataUrl: string }>('/api/qr/generar', {
+          method: 'POST',
+          body: JSON.stringify({ carnet: estudiante.carnet }),
+        })
+        setState({ kind: 'success', estudiante, qrDataUrl: qrRes.qrDataUrl })
+      } catch (qrErr: any) {
+        setState({
+          kind: 'error',
+          message: 'El estudiante existe pero no se pudo generar el QR',
+          hint: qrErr?.error || 'Inténtalo de nuevo',
+        })
+      }
     } catch (err: any) {
       const status = err?.status
       if (status === 404) {
-        setState({
-          kind: 'error',
-          message: `No se encontró estudiante con carnet ${carnet}`,
-          hint: 'Verifica que el carnet esté correctamente escrito e intenta nuevamente',
-        })
+        // Estudiante no existe → abrir modal para crearlo
+        setState({ kind: 'not-found', carnet })
+        setCreateForm({ ...blankCreateForm(), carnet })
+        setCreateError('')
+        setShowCreateModal(true)
       } else if (status === 401 || status === 403) {
         setState({
           kind: 'error',
@@ -89,6 +105,47 @@ export function BuscadorQrView() {
     }
   }, [carnetInput])
 
+  async function crearEstudianteYGenerarQR() {
+    setCreateError('')
+    if (!createForm.carnet || !createForm.nombre || !createForm.apellido || !createForm.carrera || !createForm.correo) {
+      setCreateError('Faltan campos requeridos (nombre, apellido, carrera, correo)')
+      return
+    }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(createForm.correo)) {
+      setCreateError('Correo electrónico inválido')
+      return
+    }
+
+    setCreateLoading(true)
+    try {
+      // Crear el estudiante
+      const created = await apiFetch<Estudiante>('/api/estudiantes', {
+        method: 'POST',
+        body: JSON.stringify(createForm),
+      })
+
+      // Generar el QR
+      const qrRes = await apiFetch<{ qrDataUrl: string }>('/api/qr/generar', {
+        method: 'POST',
+        body: JSON.stringify({ carnet: created.carnet }),
+      })
+
+      setShowCreateModal(false)
+      setState({ kind: 'success', estudiante: created, qrDataUrl: qrRes.qrDataUrl })
+    } catch (err: any) {
+      const status = err?.status
+      if (status === 400) {
+        setCreateError(err?.error || 'Ya existe un estudiante con ese carnet')
+      } else if (status === 403) {
+        setCreateError('No tienes permisos para crear estudiantes')
+      } else {
+        setCreateError(err?.error || 'Error creando el estudiante')
+      }
+    } finally {
+      setCreateLoading(false)
+    }
+  }
+
   function descargarQR() {
     if (state.kind !== 'success') return
     const a = document.createElement('a')
@@ -99,6 +156,11 @@ export function BuscadorQrView() {
 
   function buscarOtro() {
     setCarnetInput('')
+    setState({ kind: 'idle' })
+  }
+
+  function cancelarCreacion() {
+    setShowCreateModal(false)
     setState({ kind: 'idle' })
   }
 
@@ -122,7 +184,7 @@ export function BuscadorQrView() {
         Generador de Carnet por Carnet
       </h1>
       <p style={{ fontSize: '0.875rem', color: '#64748b', margin: '0 0 2rem' }}>
-        Ingresa el carnet del estudiante para generar su credencial al instante.
+        Ingresa el carnet del estudiante para generar su credencial. Si el carnet no existe, se abrirá un formulario para registrar al estudiante.
       </p>
 
       {/* Tarjeta de búsqueda */}
@@ -147,19 +209,15 @@ export function BuscadorQrView() {
             id="carnet-input"
             type="text"
             className="input-glass"
-            placeholder="EST-2026-0001"
+            placeholder="Cualquier formato: 12345, EST-2026-0001, ABC/99, etc."
             value={carnetInput}
-            onChange={(e) => setCarnetInput(e.target.value.toUpperCase())}
+            onChange={(e) => setCarnetInput(e.target.value)}
             onKeyDown={handleKeyDown}
             disabled={isLoading}
             style={{
-              fontFamily: 'Courier New, monospace',
               fontSize: '1rem',
               padding: '0.875rem 1rem',
               flex: 1,
-              borderColor: isError && state.kind === 'error' && state.message.includes('formato', 'Formato')
-                ? 'rgba(239, 68, 68, 0.5)'
-                : undefined,
             }}
             autoFocus
           />
@@ -179,7 +237,7 @@ export function BuscadorQrView() {
             {isLoading ? (
               <>
                 <Loader2 size={16} className="spin" />
-                <span>Generando...</span>
+                <span>Buscando...</span>
               </>
             ) : (
               <>
@@ -191,7 +249,7 @@ export function BuscadorQrView() {
         </div>
 
         <div style={{ fontSize: '0.75rem', color: '#64748b', marginTop: '0.625rem' }}>
-          Formato esperado: EST-YYYY-NNNN (ejemplo: EST-2026-0001)
+          Se acepta cualquier formato de carnet (con o sin barra, con o sin letras, solo números, etc.)
         </div>
       </div>
 
@@ -214,7 +272,7 @@ export function BuscadorQrView() {
             Ingresa un carnet para generar la credencial
           </div>
           <div style={{ fontSize: '0.8125rem', color: '#475569', marginTop: '0.375rem' }}>
-            La credencial se generará automáticamente al presionar Enter o el botón Generar
+            Si el carnet no existe, se abrirá un formulario para registrar al estudiante
           </div>
         </div>
       )}
@@ -316,6 +374,193 @@ export function BuscadorQrView() {
           </div>
         </div>
       )}
+
+      {/* Modal de creación de estudiante */}
+      {showCreateModal && (
+        <div className="modal-backdrop" onClick={() => !createLoading && cancelarCreacion()}>
+          <div
+            className="glass-card-strong slide-in"
+            style={{ maxWidth: 540, width: '100%', maxHeight: '90vh', overflowY: 'auto' }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div
+              style={{
+                padding: '1.25rem 1.5rem',
+                borderBottom: '1px solid rgba(255,255,255,0.05)',
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+              }}
+            >
+              <h3 style={{ margin: 0, fontSize: '1.125rem', fontWeight: 700, color: '#f8fafc', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                <UserPlus size={18} className="text-blue-400" />
+                Nuevo Estudiante
+              </h3>
+              <button
+                onClick={() => !createLoading && cancelarCreacion()}
+                style={{ background: 'none', border: 'none', color: '#94a3b8', cursor: 'pointer' }}
+              >
+                <X size={20} />
+              </button>
+            </div>
+
+            <div style={{ padding: '1.5rem' }}>
+              {/* Aviso informativo */}
+              <div
+                style={{
+                  background: 'rgba(59, 130, 246, 0.1)',
+                  border: '1px solid rgba(59, 130, 246, 0.3)',
+                  borderRadius: 8,
+                  padding: '0.75rem 1rem',
+                  marginBottom: '1.25rem',
+                  color: '#60a5fa',
+                  fontSize: '0.8125rem',
+                  display: 'flex',
+                  alignItems: 'flex-start',
+                  gap: '0.5rem',
+                }}
+              >
+                <AlertCircle size={14} style={{ flexShrink: 0, marginTop: 2 }} />
+                <span>
+                  El carnet <strong style={{ fontFamily: 'Courier New, monospace' }}>{createForm.carnet}</strong> no está registrado. Completa los datos para crear el estudiante y generar su credencial.
+                </span>
+              </div>
+
+              {createError && (
+                <div
+                  style={{
+                    background: 'rgba(239, 68, 68, 0.1)',
+                    border: '1px solid rgba(239, 68, 68, 0.3)',
+                    borderRadius: 8,
+                    padding: '0.625rem 0.875rem',
+                    marginBottom: '1rem',
+                    color: '#f87171',
+                    fontSize: '0.8125rem',
+                  }}
+                >
+                  {createError}
+                </div>
+              )}
+
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+                {/* Carnet (deshabilitado, ya viene del input) */}
+                <Field label="Carnet *">
+                  <input
+                    className="input-glass"
+                    value={createForm.carnet}
+                    disabled
+                    style={{ fontFamily: 'Courier New, monospace', opacity: 0.7 }}
+                  />
+                  <div style={{ fontSize: '0.6875rem', color: '#64748b', marginTop: '0.25rem' }}>
+                    No editable
+                  </div>
+                </Field>
+
+                <Field label="Estado">
+                  <select
+                    className="input-glass"
+                    value={createForm.estado}
+                    onChange={(e) => setCreateForm({ ...createForm, estado: e.target.value as any })}
+                    disabled={createLoading}
+                  >
+                    {ESTADOS.map((s) => <option key={s} value={s}>{s}</option>)}
+                  </select>
+                </Field>
+
+                <Field label="Nombre *">
+                  <input
+                    className="input-glass"
+                    value={createForm.nombre}
+                    onChange={(e) => setCreateForm({ ...createForm, nombre: e.target.value })}
+                    disabled={createLoading}
+                    placeholder="Ej: Carlos"
+                  />
+                </Field>
+
+                <Field label="Apellido *">
+                  <input
+                    className="input-glass"
+                    value={createForm.apellido}
+                    onChange={(e) => setCreateForm({ ...createForm, apellido: e.target.value })}
+                    disabled={createLoading}
+                    placeholder="Ej: Mendoza"
+                  />
+                </Field>
+
+                <Field label="Carrera *" full>
+                  <select
+                    className="input-glass"
+                    value={createForm.carrera}
+                    onChange={(e) => setCreateForm({ ...createForm, carrera: e.target.value })}
+                    disabled={createLoading}
+                  >
+                    {CARRERAS_DISPONIBLES.map((c) => <option key={c} value={c}>{c}</option>)}
+                  </select>
+                </Field>
+
+                <Field label="Correo *">
+                  <input
+                    className="input-glass"
+                    type="email"
+                    value={createForm.correo}
+                    onChange={(e) => setCreateForm({ ...createForm, correo: e.target.value })}
+                    disabled={createLoading}
+                    placeholder="ejemplo@universidad.edu"
+                  />
+                </Field>
+
+                <Field label="Teléfono">
+                  <input
+                    className="input-glass"
+                    value={createForm.telefono || ''}
+                    onChange={(e) => setCreateForm({ ...createForm, telefono: e.target.value })}
+                    disabled={createLoading}
+                    placeholder="Opcional"
+                  />
+                </Field>
+              </div>
+            </div>
+
+            <div
+              style={{
+                padding: '1rem 1.5rem',
+                borderTop: '1px solid rgba(255,255,255,0.05)',
+                display: 'flex',
+                justifyContent: 'flex-end',
+                gap: '0.5rem',
+              }}
+            >
+              <button className="btn-secondary" onClick={cancelarCreacion} disabled={createLoading}>
+                Cancelar
+              </button>
+              <button className="btn-primary" onClick={crearEstudianteYGenerarQR} disabled={createLoading}>
+                {createLoading ? (
+                  <span style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                    <Loader2 size={14} className="spin" />
+                    Creando...
+                  </span>
+                ) : (
+                  <span style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                    <Plus size={14} />
+                    Crear y Generar QR
+                  </span>
+                )}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  )
+}
+
+function Field({ label, children, full }: { label: string; children: React.ReactNode; full?: boolean }) {
+  return (
+    <div style={{ gridColumn: full ? '1 / -1' : undefined }}>
+      <label style={{ display: 'block', fontSize: '0.8125rem', color: '#cbd5e1', marginBottom: '0.375rem', fontWeight: 500 }}>
+        {label}
+      </label>
+      {children}
     </div>
   )
 }

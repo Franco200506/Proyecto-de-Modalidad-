@@ -46,7 +46,7 @@ export function AsistenciaRapidaView() {
     }
     setBuscando(true)
     try {
-      const e = await apiFetch<Estudiante>(`/api/estudiantes/carnet/${carnet.trim()}`)
+      const e = await apiFetch<Estudiante>(`/api/estudiantes?carnet=${encodeURIComponent(carnet.trim())}`)
       setEstudiante(e)
       if (e.estado !== 'activo') {
         setError(`El estudiante se encuentra en estado ${e.estado.toUpperCase()}. Registro no permitido.`)

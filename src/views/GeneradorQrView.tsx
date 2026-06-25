@@ -22,7 +22,7 @@ export function GeneradorQrView() {
     (async () => {
       setLoading(true)
       try {
-        const e = await apiFetch<Estudiante>(`/api/estudiantes/carnet/${carnet}`)
+        const e = await apiFetch<Estudiante>(`/api/estudiantes?carnet=${encodeURIComponent(carnet)}`)
         setEstudiante(e)
         const res = await apiFetch<{ qrDataUrl: string }>('/api/qr/generar', {
           method: 'POST',

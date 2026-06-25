@@ -23,3 +23,34 @@ Stage Summary:
 - Dev server: sin errores de runtime
 - Verificación Agent Browser: todas las vistas funcionan correctamente
 - Capturas guardadas en /home/z/my-project/download/: dashboard-redisenado.png, buscador-qr-generado.png, credential-card-v2.png
+
+---
+Task ID: carnet-flexible-creacion-modal
+Agent: Super Z (main agent)
+Task: Modificar el generador QR para aceptar cualquier formato de carnet (con/sin barra, con/sin letra, como sea) y abrir un modal de creación de estudiante cuando el carnet no exista.
+
+Work Log:
+- Backend: Eliminada la validación regex `^EST-\d{4}-\d{4}$` en POST /api/estudiantes. Ahora solo se valida que el carnet no esté vacío y que sea único en la BD.
+- Backend: Añadido soporte para búsqueda por query param en GET /api/estudiantes?carnet=XXX. Esto evita problemas con carnets que contienen caracteres especiales como `/` que rompen las rutas dinámicas.
+- Frontend - BuscadorQrView: Reescrita completamente la lógica de búsqueda:
+  * Eliminada la validación regex del carnet (acepta cualquier formato: números, letras, barras, guiones, etc.)
+  * Al recibir 404 (carnet no encontrado), abre automáticamente un modal de creación de estudiante
+  * El modal tiene el carnet pre-rellenado (deshabilitado) y campos para nombre, apellido, carrera, correo, teléfono, estado
+  * Al guardar, crea el estudiante (POST /api/estudiantes) y genera el QR en un solo flujo
+  * Manejo de errores: carnet duplicado, permisos insuficientes, error de red
+  * Aviso informativo en el modal: "El carnet XXX no está registrado. Completa los datos para crear el estudiante."
+- Frontend - EstudiantesView: Eliminada la validación regex del formulario de creación/edición. Actualizado el hint a "Cualquier formato es válido". Cambiada la búsqueda de unicidad para usar query param.
+- Frontend - AsistenciaRapidaView, LectorQrView, GeneradorQrView: Actualizadas las búsquedas por carnet para usar query param en lugar de ruta dinámica, asegurando compatibilidad con carnets que contienen `/`.
+
+Stage Summary:
+- Archivos modificados: 7 (estudiantes/route.ts, BuscadorQrView, EstudiantesView, AsistenciaRapidaView, LectorQrView, GeneradorQrView)
+- Validación de formato de carnet: eliminada completamente (antes regex EST-YYYY-NNNN, ahora cualquier string no vacío)
+- Nuevo flujo: carnet no existe → modal de creación → estudiante creado → QR generado (todo en una vista)
+- Búsqueda por query param: más robusta para carnets con caracteres especiales
+- Verificación Agent Browser: 
+  * carnet "EST-2026-0001" (existente) → muestra credencial directamente
+  * carnet "ABC/99-2026" (nuevo, con barra) → abre modal, crea estudiante, genera QR
+  * carnet "12345" (nuevo, solo números) → abre modal correctamente
+  * Estudiante "Pedro Ramirez" con carnet "ABC/99-2026" aparece en la lista de Estudiantes
+- Lint: pasa sin errores
+- Dev server: sin errores de runtime

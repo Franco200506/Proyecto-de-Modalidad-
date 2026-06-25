@@ -4,15 +4,31 @@ import { requireAuth, requireRole } from '@/lib/auth'
 
 // GET /api/estudiantes - list all
 // GET /api/estudiantes?stats=dashboard - dashboard aggregate
+// GET /api/estudiantes?carnet=XXX - find one by carnet (any format, including special chars)
 export async function GET(req: NextRequest) {
   const auth = requireAuth(req)
   if ('error' in auth) return auth.error
 
   const url = new URL(req.url)
   const stats = url.searchParams.get('stats')
+  const carnet = url.searchParams.get('carnet')
 
   if (stats === 'dashboard') {
     return getDashboard()
+  }
+
+  // Búsqueda por carnet vía query param (soporta cualquier formato de carnet)
+  if (carnet) {
+    try {
+      const estudiante = await db.estudiante.findUnique({ where: { carnet } })
+      if (!estudiante) {
+        return NextResponse.json({ error: 'Estudiante no encontrado' }, { status: 404 })
+      }
+      return NextResponse.json(estudiante)
+    } catch (err: any) {
+      console.error('[GET /api/estudiantes?carnet]', err)
+      return NextResponse.json({ error: 'Error interno' }, { status: 500 })
+    }
   }
 
   try {
@@ -132,14 +148,8 @@ export async function POST(req: NextRequest) {
       )
     }
 
-    // carnet regex validation
-    if (!/^EST-\d{4}-\d{4}$/.test(carnet)) {
-      return NextResponse.json(
-        { error: 'Formato de carnet inválido. Debe ser EST-YYYY-NNNN' },
-        { status: 400 }
-      )
-    }
-
+    // Carnet acepta cualquier formato: con/sin barra, con/sin letra, números, etc.
+    // Solo se valida unicidad en la base de datos.
     const exists = await db.estudiante.findUnique({ where: { carnet } })
     if (exists) {
       return NextResponse.json(

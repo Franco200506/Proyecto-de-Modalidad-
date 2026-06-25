@@ -90,9 +90,9 @@ export function EstudiantesView() {
 
   async function checkCarnetUnique(carnet: string): Promise<boolean> {
     if (editing) return true
-    if (!/^EST-\d{4}-\d{4}$/.test(carnet)) return false
+    if (!carnet.trim()) return false
     try {
-      const existing = await apiFetch<Estudiante>(`/api/estudiantes/carnet/${carnet}`)
+      const existing = await apiFetch<Estudiante>(`/api/estudiantes?carnet=${encodeURIComponent(carnet)}`)
       return !existing
     } catch {
       return true
@@ -103,10 +103,6 @@ export function EstudiantesView() {
     setFormError('')
     if (!form.carnet || !form.nombre || !form.apellido || !form.carrera || !form.correo) {
       setFormError('Faltan campos requeridos (carnet, nombre, apellido, carrera, correo)')
-      return
-    }
-    if (!/^EST-\d{4}-\d{4}$/.test(form.carnet)) {
-      setFormError('Formato de carnet inválido. Debe ser EST-YYYY-NNNN')
       return
     }
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(form.correo)) {
@@ -313,11 +309,11 @@ export function EstudiantesView() {
                     className="input-glass"
                     value={form.carnet}
                     onChange={(e) => setForm({ ...form, carnet: e.target.value.toUpperCase() })}
-                    placeholder="EST-2026-0001"
+                    placeholder="Ingrese el carnet"
                     disabled={!!editing || formLoading}
                     style={{ fontFamily: 'Courier New, monospace' }}
                   />
-                  <div style={{ fontSize: '0.6875rem', color: '#64748b', marginTop: '0.25rem' }}>Formato: EST-YYYY-NNNN</div>
+                  <div style={{ fontSize: '0.6875rem', color: '#64748b', marginTop: '0.25rem' }}>Cualquier formato es válido</div>
                 </Field>
                 <Field label="Estado">
                   <select className="input-glass" value={form.estado} onChange={(e) => setForm({ ...form, estado: e.target.value as any })} disabled={formLoading}>
