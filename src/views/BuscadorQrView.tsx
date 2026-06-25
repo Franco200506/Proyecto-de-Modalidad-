@@ -12,7 +12,8 @@ import { useState, useCallback } from 'react'
 import { apiFetch } from '@/lib/api-client'
 import type { Estudiante } from '@/lib/types'
 import { CARRERAS_DISPONIBLES } from '@/lib/types'
-import { CredentialCardV2, imprimirCredencialV2 } from '@/components/feature/CredentialCardV2'
+import { CredentialCardV2WithQR as CredentialCardV2, imprimirCredencialV2 } from '@/components/feature/CredentialCardV2'
+import { PhotoUploader, ColorPicker } from '@/components/feature/StudentFormFields'
 import {
   QrCode, Search, Download, Printer, RotateCcw, AlertCircle, Loader2,
   X, Plus, UserPlus,
@@ -40,7 +41,9 @@ export function BuscadorQrView() {
   function blankCreateForm(): Estudiante {
     return {
       carnet: '', nombre: '', apellido: '', carrera: CARRERAS_DISPONIBLES[0],
-      correo: '', telefono: '', estado: 'activo',
+      universidad: 'Universidad de Control',
+      correo: '', telefono: '', foto: null, color_tarjeta: 'azul',
+      estado: 'activo',
     }
   }
 
@@ -487,6 +490,16 @@ export function BuscadorQrView() {
                   />
                 </Field>
 
+                <Field label="Universidad" full>
+                  <input
+                    className="input-glass"
+                    value={createForm.universidad || ''}
+                    onChange={(e) => setCreateForm({ ...createForm, universidad: e.target.value })}
+                    disabled={createLoading}
+                    placeholder="Universidad de Control"
+                  />
+                </Field>
+
                 <Field label="Carrera *" full>
                   <select
                     className="input-glass"
@@ -518,6 +531,24 @@ export function BuscadorQrView() {
                     placeholder="Opcional"
                   />
                 </Field>
+
+                {/* Foto del estudiante */}
+                <div style={{ gridColumn: '1 / -1' }}>
+                  <PhotoUploader
+                    value={createForm.foto}
+                    onChange={(foto) => setCreateForm({ ...createForm, foto })}
+                    disabled={createLoading}
+                  />
+                </div>
+
+                {/* Color de tarjeta */}
+                <div style={{ gridColumn: '1 / -1' }}>
+                  <ColorPicker
+                    value={createForm.color_tarjeta}
+                    onChange={(color_tarjeta) => setCreateForm({ ...createForm, color_tarjeta })}
+                    disabled={createLoading}
+                  />
+                </div>
               </div>
             </div>
 

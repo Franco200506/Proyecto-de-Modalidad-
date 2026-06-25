@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react'
 import { apiFetch } from '@/lib/api-client'
 import type { Estudiante } from '@/lib/types'
 import { useNav } from '@/lib/nav'
-import { CredentialCardV2, imprimirCredencialV2 } from '@/components/feature/CredentialCardV2'
+import { CredentialCardV2WithQR as CredentialCardV2, imprimirCredencialV2 } from '@/components/feature/CredentialCardV2'
 import { ArrowLeft, Download, Printer, RefreshCw, QrCode } from 'lucide-react'
 
 export function GeneradorQrView() {

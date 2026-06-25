@@ -139,7 +139,7 @@ export async function POST(req: NextRequest) {
 
   try {
     const body = await req.json()
-    const { carnet, nombre, apellido, carrera, correo, telefono, estado } = body
+    const { carnet, nombre, apellido, carrera, universidad, correo, telefono, foto, color_tarjeta, estado } = body
 
     if (!carnet || !nombre || !apellido || !carrera || !correo) {
       return NextResponse.json(
@@ -164,8 +164,11 @@ export async function POST(req: NextRequest) {
         nombre,
         apellido,
         carrera,
+        universidad: universidad || 'Universidad de Control',
         correo,
         telefono: telefono || null,
+        foto: foto || null,
+        color_tarjeta: color_tarjeta || 'azul',
         estado: estado || 'activo',
         qr_generado: true,
       },

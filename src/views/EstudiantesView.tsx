@@ -4,7 +4,8 @@ import { apiFetch } from '@/lib/api-client'
 import type { Estudiante } from '@/lib/types'
 import { CARRERAS_DISPONIBLES } from '@/lib/types'
 import { useNav } from '@/lib/nav'
-import { CredentialCardV2, imprimirCredencialV2 } from '@/components/feature/CredentialCardV2'
+import { CredentialCardV2WithQR as CredentialCardV2, imprimirCredencialV2 } from '@/components/feature/CredentialCardV2'
+import { PhotoUploader, ColorPicker } from '@/components/feature/StudentFormFields'
 import {
   Plus, Search, QrCode, Pencil, Trash2, X, RefreshCw, Mail, Phone, Download, Printer, Users,
 } from 'lucide-react'
@@ -37,7 +38,9 @@ export function EstudiantesView() {
   function blankForm(): Estudiante {
     return {
       carnet: '', nombre: '', apellido: '', carrera: CARRERAS_DISPONIBLES[0],
-      correo: '', telefono: '', estado: 'activo',
+      universidad: 'Universidad de Control',
+      correo: '', telefono: '', foto: null, color_tarjeta: 'azul',
+      estado: 'activo',
     }
   }
 
@@ -331,12 +334,33 @@ export function EstudiantesView() {
                     {CARRERAS_DISPONIBLES.map((c) => <option key={c} value={c}>{c}</option>)}
                   </select>
                 </Field>
+                <Field label="Universidad" full>
+                  <input className="input-glass" value={form.universidad || ''} onChange={(e) => setForm({ ...form, universidad: e.target.value })} disabled={formLoading} placeholder="Universidad de Control" />
+                </Field>
                 <Field label="Correo *">
                   <input className="input-glass" type="email" value={form.correo} onChange={(e) => setForm({ ...form, correo: e.target.value })} disabled={formLoading} />
                 </Field>
                 <Field label="Teléfono">
                   <input className="input-glass" value={form.telefono || ''} onChange={(e) => setForm({ ...form, telefono: e.target.value })} disabled={formLoading} />
                 </Field>
+
+                {/* Foto del estudiante */}
+                <div style={{ gridColumn: '1 / -1' }}>
+                  <PhotoUploader
+                    value={form.foto}
+                    onChange={(foto) => setForm({ ...form, foto })}
+                    disabled={formLoading}
+                  />
+                </div>
+
+                {/* Color de tarjeta */}
+                <div style={{ gridColumn: '1 / -1' }}>
+                  <ColorPicker
+                    value={form.color_tarjeta}
+                    onChange={(color_tarjeta) => setForm({ ...form, color_tarjeta })}
+                    disabled={formLoading}
+                  />
+                </div>
               </div>
             </div>
             <div style={{ padding: '1rem 1.5rem', borderTop: '1px solid rgba(255,255,255,0.05)', display: 'flex', justifyContent: 'flex-end', gap: '0.5rem' }}>

@@ -28,8 +28,11 @@ model Estudiante {
   nombre         String
   apellido       String
   carrera        String
+  universidad    String    @default("Universidad de Control")
   correo         String
   telefono       String?
+  foto           String?   // base64 data URL de la foto del estudiante
+  color_tarjeta  String    @default("azul") // color del carnet: azul, verde, morado, rojo, naranja, gris
   estado         String    @default("activo") // 'activo' | 'inactivo' | 'suspendido'
   qr_generado    Boolean   @default(false)
   fecha_registro DateTime  @default(now())

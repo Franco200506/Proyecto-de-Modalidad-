@@ -54,3 +54,40 @@ Stage Summary:
   * Estudiante "Pedro Ramirez" con carnet "ABC/99-2026" aparece en la lista de Estudiantes
 - Lint: pasa sin errores
 - Dev server: sin errores de runtime
+
+---
+Task ID: foto-universidad-color-tarjeta
+Agent: Super Z (main agent)
+Task: Añadir opción de foto del alumno, campo universidad, y personalización de colores del carnet.
+
+Work Log:
+- Prisma schema: Añadidos 3 campos al modelo Estudiante:
+  * universidad: String @default("Universidad de Control")
+  * foto: String? (base64 data URL de la foto)
+  * color_tarjeta: String @default("azul") (8 colores disponibles)
+- Ejecutado bun run db:push para sincronizar schema con SQLite.
+- Backend API (POST /api/estudiantes): Actualizado para aceptar los nuevos campos universidad, foto, color_tarjeta. El PUT ya los pasa automáticamente vía spread.
+- Types (src/lib/types.ts): Añadidos los campos al interface Estudiante. Definido el tipo ColorTarjeta con 8 valores. Exportado el array COLORES_TARJETA con las paletas de cada color (from, to, chip).
+- CredentialCardV2 rediseñado: Ahora muestra foto del estudiante (72x72px) o iniciales si no hay foto. Añadido campo universidad configurable en el header. El color de fondo se obtiene dinámicamente del campo color_tarjeta del estudiante. Función imprimirCredencialV2 actualizada para incluir foto, universidad y color en la versión imprimible.
+- Nuevos componentes en StudentFormFields.tsx:
+  * PhotoUploader: carga de imagen con preview, validación de tipo y tamaño (máx 2MB), redimensionado automático a 200x200 cuadrado vía canvas, conversión a JPEG base64.
+  * ColorPicker: selector visual de 8 colores con swatches circulares, muestra el color seleccionado con borde azul y check blanco.
+- BuscadorQrView: Modal de creación actualizado con campos Universidad, PhotoUploader y ColorPicker. El blankCreateForm inicializa los nuevos campos con valores por defecto.
+- EstudiantesView: Formulario de crear/editar actualizado con los mismos campos nuevos.
+- GeneradorQrView: Actualizado el import para usar CredentialCardV2WithQR.
+- Reiniciado el dev server tras regenerar Prisma Client (el cliente anterior no reconocía los nuevos campos).
+
+Stage Summary:
+- Schema: 3 nuevos campos en modelo Estudiante (universidad, foto, color_tarjeta)
+- 8 colores disponibles: azul, verde, morado, rojo, naranja, gris, rosa, turquesa
+- Foto: opcional, se almacena como base64 JPEG 200x200 redimensionado automáticamente
+- Universidad: campo de texto libre, default "Universidad de Control"
+- Componentes reutilizables: PhotoUploader y ColorPicker compartidos entre BuscadorQrView y EstudiantesView
+- Verificación Agent Browser: 
+  * Modal de creación muestra todos los campos nuevos (universidad, subir foto, 8 colores)
+  * Creación exitosa de estudiante "Maria Lopez" con carnet "FOTO-002", universidad "Universidad Tecnológica", color morado
+  * Carnet generado muestra "UNIVERSIDAD TECNOLÓGICA", iniciales "ML" (sin foto), nombre, carrera
+  * Estudiante aparece en la lista de Estudiantes
+  * Botón Ver QR muestra el carnet con el color seleccionado
+- Lint: pasa sin errores
+- Capturas: carnet-con-color-morado.png, carnet-maria-morado.png en /home/z/my-project/download/
