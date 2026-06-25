@@ -9,6 +9,7 @@ import { LoginView } from '@/views/LoginView'
 import { DashboardView } from '@/views/DashboardView'
 import { EstudiantesView } from '@/views/EstudiantesView'
 import { GeneradorQrView } from '@/views/GeneradorQrView'
+import { BuscadorQrView } from '@/views/BuscadorQrView'
 import { ReportesView } from '@/views/ReportesView'
 import { LectorQrView } from '@/views/LectorQrView'
 import { AsistenciaRapidaView } from '@/views/AsistenciaRapidaView'
@@ -36,7 +37,7 @@ function AppShell() {
   // Guard against role-restricted views
   useEffect(() => {
     if (!user) return
-    const adminViews = ['admin-dashboard', 'admin-estudiantes', 'admin-generador-qr', 'admin-reportes']
+    const adminViews = ['admin-dashboard', 'admin-estudiantes', 'admin-generador-qr', 'admin-buscador-qr', 'admin-reportes']
     const guardiaViews = ['guardia-lector', 'guardia-asistencia-rapida']
     if (adminViews.includes(view) && !hasRole('admin')) {
       // Non-admin trying to access admin view → bounce to guardia
@@ -65,6 +66,7 @@ function AppShell() {
     case 'admin-dashboard': content = <DashboardView />; break
     case 'admin-estudiantes': content = <EstudiantesView />; break
     case 'admin-generador-qr': content = <GeneradorQrView />; break
+    case 'admin-buscador-qr': content = <BuscadorQrView />; break
     case 'admin-reportes': content = <ReportesView />; break
     case 'guardia-lector': content = <LectorQrView />; break
     case 'guardia-asistencia-rapida': content = <AsistenciaRapidaView />; break

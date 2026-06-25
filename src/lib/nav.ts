@@ -8,6 +8,7 @@ export type ViewKey =
   | 'admin-dashboard'
   | 'admin-estudiantes'
   | 'admin-generador-qr'
+  | 'admin-buscador-qr'
   | 'admin-reportes'
   | 'guardia-lector'
   | 'guardia-asistencia-rapida'

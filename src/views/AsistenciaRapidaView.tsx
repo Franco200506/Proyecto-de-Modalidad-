@@ -3,7 +3,7 @@ import { useEffect, useState, useCallback } from 'react'
 import { apiFetch } from '@/lib/api-client'
 import type { Estudiante, Asistencia } from '@/lib/types'
 import {
-  Zap, Search, RefreshCw, LogIn, LogOut, CheckCircle, XCircle, User,
+  Zap, Search, RefreshCw, LogIn, LogOut, CheckCircle, XCircle, User, Clock,
 } from 'lucide-react'
 
 type RegistroHoy = Asistencia
@@ -67,7 +67,7 @@ export function AsistenciaRapidaView() {
         method: 'POST',
         body: JSON.stringify({ carnet: estudiante.carnet, tipo, metodo: 'manual' }),
       })
-      setSuccess(`✓ ${asistencia.tipo.toUpperCase()} registrada para ${estudiante.nombre} ${estudiante.apellido} a las ${new Date(asistencia.fecha_hora).toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true })}`)
+      setSuccess(`${asistencia.tipo.toUpperCase()} registrada para ${estudiante.nombre} ${estudiante.apellido} a las ${new Date(asistencia.fecha_hora).toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true })}`)
       setCarnet('')
       setEstudiante(null)
       await cargarHistorial()
@@ -83,7 +83,7 @@ export function AsistenciaRapidaView() {
   return (
     <div style={{ padding: '1.5rem' }} className="fade-in">
       <h1 style={{ fontSize: '1.5rem', fontWeight: 700, color: '#f8fafc', margin: '0 0 1.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-        <Zap size={28} className="text-amber-400" /> ⚡ Registro Rápido (Manual)
+        <Zap size={28} className="text-amber-400" /> Registro Rápido (Manual)
       </h1>
 
       <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1.2fr) minmax(0, 1fr)', gap: '1rem' }} className="rapida-grid">
@@ -168,7 +168,7 @@ export function AsistenciaRapidaView() {
         {/* History card */}
         <div className="glass-card" style={{ padding: '1.25rem' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
-            <h3 style={{ margin: 0, fontSize: '1rem', fontWeight: 600, color: '#f8fafc' }}>🕒 Registros Manuales de Hoy</h3>
+            <h3 style={{ margin: 0, fontSize: '1rem', fontWeight: 600, color: '#f8fafc', display: 'flex', alignItems: 'center', gap: '0.5rem' }}><Clock size={16} className="text-blue-400" /> Registros Manuales de Hoy</h3>
             <button className="btn-secondary" onClick={cargarHistorial} style={{ padding: '0.375rem 0.5rem', display: 'flex', alignItems: 'center', gap: '0.25rem', fontSize: '0.75rem' }}>
               <RefreshCw size={14} className={loadingHist ? 'spin' : ''} /> Recargar
             </button>

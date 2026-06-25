@@ -4,8 +4,9 @@ import { apiFetch } from '@/lib/api-client'
 import type { Estudiante } from '@/lib/types'
 import { CARRERAS_DISPONIBLES } from '@/lib/types'
 import { useNav } from '@/lib/nav'
+import { CredentialCardV2, imprimirCredencialV2 } from '@/components/feature/CredentialCardV2'
 import {
-  Plus, Search, QrCode, Pencil, Trash2, X, RefreshCw, Mail, Phone, Download, Printer,
+  Plus, Search, QrCode, Pencil, Trash2, X, RefreshCw, Mail, Phone, Download, Printer, Users,
 } from 'lucide-react'
 
 const ESTADOS = ['activo', 'inactivo', 'suspendido'] as const
@@ -88,13 +89,12 @@ export function EstudiantesView() {
   }
 
   async function checkCarnetUnique(carnet: string): Promise<boolean> {
-    if (editing) return true // can't change carnet when editing
+    if (editing) return true
     if (!/^EST-\d{4}-\d{4}$/.test(carnet)) return false
     try {
       const existing = await apiFetch<Estudiante>(`/api/estudiantes/carnet/${carnet}`)
       return !existing
     } catch {
-      // 404 means unique
       return true
     }
   }
@@ -116,7 +116,6 @@ export function EstudiantesView() {
     setFormLoading(true)
     try {
       if (!editing) {
-        // Check uniqueness client-side first
         const unique = await checkCarnetUnique(form.carnet)
         if (!unique) {
           setFormError(`Ya existe un estudiante con carnet ${form.carnet}`)
@@ -176,67 +175,16 @@ export function EstudiantesView() {
     a.click()
   }
 
-  function imprimirCredencial() {
-    if (!qrDataUrl || !qrEstudiante) return
-    const w = window.open('', '_blank', 'width=600,height=800')
-    if (!w) return
-    const e = qrEstudiante
-    w.document.write(`
-      <!DOCTYPE html>
-      <html>
-      <head>
-        <title>Credencial ${e.carnet}</title>
-        <style>
-          * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', -apple-system, sans-serif; }
-          body { padding: 40px; background: #f1f5f9; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
-          .credential {
-            width: 350px; border-radius: 16px; overflow: hidden;
-            background: linear-gradient(135deg, #1e3a8a, #0f172a);
-            color: white; box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-          }
-          .credential-header { padding: 20px; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.1); }
-          .credential-header h2 { font-size: 14px; letter-spacing: 0.15em; font-weight: 700; }
-          .credential-header p { font-size: 11px; color: rgba(255,255,255,0.7); margin-top: 4px; }
-          .credential-body { padding: 24px; text-align: center; }
-          .qr-container { background: white; padding: 12px; border-radius: 12px; display: inline-block; margin-bottom: 16px; }
-          .qr-container img { width: 200px; height: 200px; display: block; }
-          .student-name { font-size: 18px; font-weight: 700; margin-bottom: 4px; }
-          .student-carrera { font-size: 12px; color: rgba(255,255,255,0.8); margin-bottom: 8px; }
-          .student-carnet { font-size: 14px; font-family: 'Courier New', monospace; color: #60a5fa; margin-bottom: 8px; }
-          .student-estado { display: inline-block; padding: 3px 10px; border-radius: 12px; font-size: 10px; font-weight: 600; text-transform: uppercase; background: ${e.estado === 'activo' ? 'rgba(16,185,129,0.2)' : e.estado === 'suspendido' ? 'rgba(239,68,68,0.2)' : 'rgba(100,116,139,0.2)'}; color: ${e.estado === 'activo' ? '#34d399' : e.estado === 'suspendido' ? '#f87171' : '#94a3b8'}; }
-          @media print { body { background: white; padding: 0; } }
-        </style>
-      </head>
-      <body>
-        <div class="credential">
-          <div class="credential-header">
-            <h2>CREDENCIAL ESTUDIANTIL</h2>
-            <p>Universidad de Control</p>
-          </div>
-          <div class="credential-body">
-            <div class="qr-container"><img src="${qrDataUrl}" alt="QR" /></div>
-            <div class="student-name">${e.nombre} ${e.apellido}</div>
-            <div class="student-carrera">${e.carrera}</div>
-            <div class="student-carnet">${e.carnet}</div>
-            <span class="student-estado">${e.estado}</span>
-          </div>
-        </div>
-        <script>window.onload = () => { window.print(); }</script>
-      </body>
-      </html>
-    `)
-    w.document.close()
-  }
-
   return (
-    <div style={{ padding: '1.5rem' }} className="fade-in">
-      {/* Header */}
-      <div style={{ marginBottom: '1.5rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
+    <div style={{ padding: '2rem' }} className="fade-in">
+      {/* Header limpio sin emojis */}
+      <div style={{ marginBottom: '1.5rem', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '1rem' }}>
         <div>
-          <h1 style={{ fontSize: '1.5rem', fontWeight: 700, color: '#f8fafc', margin: 0 }}>
-            👥 Gestión de Estudiantes
+          <h1 style={{ fontSize: '1.75rem', fontWeight: 600, color: '#f8fafc', margin: 0, display: 'flex', alignItems: 'center', gap: '0.625rem', letterSpacing: '-0.025em' }}>
+            <Users size={26} className="text-blue-400" />
+            Gestión de Estudiantes
           </h1>
-          <p style={{ fontSize: '0.875rem', color: '#94a3b8', margin: '0.25rem 0 0' }}>
+          <p style={{ fontSize: '0.875rem', color: '#64748b', margin: '0.375rem 0 0' }}>
             Administra los estudiantes registrados en el sistema
           </p>
         </div>
@@ -279,13 +227,13 @@ export function EstudiantesView() {
       )}
 
       {/* Table */}
-      <div className="glass-card" style={{ padding: '1.25rem' }}>
+      <div className="glass-card" style={{ padding: '1.5rem' }}>
         {loading ? (
           <div style={{ padding: '2rem', textAlign: 'center', color: '#64748b' }}>
             <RefreshCw size={24} className="spin" style={{ margin: '0 auto' }} />
           </div>
         ) : filtered.length === 0 ? (
-          <div style={{ padding: '2rem', textAlign: 'center', color: '#64748b' }}>
+          <div style={{ padding: '2.5rem', textAlign: 'center', color: '#64748b', fontSize: '0.875rem' }}>
             No se encontraron estudiantes
           </div>
         ) : (
@@ -308,7 +256,7 @@ export function EstudiantesView() {
                     <td>
                       <div style={{ fontWeight: 500, color: '#f8fafc' }}>{e.apellido}, {e.nombre}</div>
                     </td>
-                    <td>{e.carrera}</td>
+                    <td style={{ color: '#cbd5e1' }}>{e.carrera}</td>
                     <td>
                       <div style={{ fontSize: '0.8125rem', display: 'flex', alignItems: 'center', gap: '0.25rem', color: '#94a3b8' }}>
                         <Mail size={12} /> {e.correo}
@@ -341,13 +289,13 @@ export function EstudiantesView() {
         )}
       </div>
 
-      {/* Form Modal */}
+      {/* Form Modal - sin emojis */}
       {showForm && (
         <div className="modal-backdrop" onClick={() => !formLoading && setShowForm(false)}>
           <div className="glass-card-strong slide-in" style={{ maxWidth: 540, width: '100%', maxHeight: '90vh', overflowY: 'auto' }} onClick={(e) => e.stopPropagation()}>
             <div style={{ padding: '1.25rem 1.5rem', borderBottom: '1px solid rgba(255,255,255,0.05)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <h3 style={{ margin: 0, fontSize: '1.125rem', fontWeight: 700, color: '#f8fafc' }}>
-                {editing ? '✏️ Editar Estudiante' : '➕ Nuevo Estudiante'}
+              <h3 style={{ margin: 0, fontSize: '1.125rem', fontWeight: 700, color: '#f8fafc', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                {editing ? <><Pencil size={18} className="text-blue-400" /> Editar Estudiante</> : <><Plus size={18} className="text-blue-400" /> Nuevo Estudiante</>}
               </h3>
               <button onClick={() => !formLoading && setShowForm(false)} style={{ background: 'none', border: 'none', color: '#94a3b8', cursor: 'pointer' }}>
                 <X size={20} />
@@ -405,23 +353,26 @@ export function EstudiantesView() {
         </div>
       )}
 
-      {/* QR Preview Modal */}
+      {/* QR Preview Modal con CredentialCardV2 */}
       {showQR && qrEstudiante && (
         <div className="modal-backdrop" onClick={() => setShowQR(false)}>
-          <div className="glass-card-strong slide-in" style={{ maxWidth: 420, width: '100%' }} onClick={(e) => e.stopPropagation()}>
+          <div className="glass-card-strong slide-in" style={{ maxWidth: 600, width: '100%' }} onClick={(e) => e.stopPropagation()}>
             <div style={{ padding: '1.25rem 1.5rem', borderBottom: '1px solid rgba(255,255,255,0.05)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <h3 style={{ margin: 0, fontSize: '1.125rem', fontWeight: 700, color: '#f8fafc' }}>🖼️ Código QR del Estudiante</h3>
+              <h3 style={{ margin: 0, fontSize: '1.125rem', fontWeight: 700, color: '#f8fafc', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                <QrCode size={18} className="text-blue-400" />
+                Credencial del Estudiante
+              </h3>
               <button onClick={() => setShowQR(false)} style={{ background: 'none', border: 'none', color: '#94a3b8', cursor: 'pointer' }}>
                 <X size={20} />
               </button>
             </div>
-            <div style={{ padding: '1.5rem' }}>
-              <CredentialCard estudiante={qrEstudiante} qrDataUrl={qrDataUrl} />
-              <div style={{ display: 'flex', gap: '0.5rem', marginTop: '1rem' }}>
+            <div style={{ padding: '1.5rem', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+              <CredentialCardV2 estudiante={qrEstudiante} qrDataUrl={qrDataUrl} />
+              <div style={{ display: 'flex', gap: '0.5rem', marginTop: '1.5rem', width: '100%' }}>
                 <button className="btn-secondary" onClick={descargarQR} disabled={!qrDataUrl} style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.375rem' }}>
                   <Download size={16} /> Descargar QR
                 </button>
-                <button className="btn-primary" onClick={imprimirCredencial} disabled={!qrDataUrl} style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.375rem' }}>
+                <button className="btn-primary" onClick={() => imprimirCredencialV2(qrEstudiante, qrDataUrl)} disabled={!qrDataUrl} style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.375rem' }}>
                   <Printer size={16} /> Imprimir Carnet
                 </button>
               </div>
@@ -445,52 +396,6 @@ function Field({ label, children, full }: { label: string; children: React.React
     <div style={{ gridColumn: full ? '1 / -1' : undefined }}>
       <label style={{ display: 'block', fontSize: '0.8125rem', color: '#cbd5e1', marginBottom: '0.375rem', fontWeight: 500 }}>{label}</label>
       {children}
-    </div>
-  )
-}
-
-export function CredentialCard({ estudiante, qrDataUrl }: { estudiante: Estudiante; qrDataUrl: string }) {
-  return (
-    <div
-      style={{
-        background: 'linear-gradient(135deg, #1e3a8a, #0f172a)',
-        borderRadius: 16,
-        overflow: 'hidden',
-        color: 'white',
-        boxShadow: '0 8px 25px rgba(0,0,0,0.3)',
-      }}
-    >
-      <div style={{ padding: '1rem', textAlign: 'center', borderBottom: '1px solid rgba(255,255,255,0.1)' }}>
-        <div style={{ fontSize: '0.75rem', letterSpacing: '0.15em', fontWeight: 700 }}>CREDENCIAL ESTUDIANTIL</div>
-        <div style={{ fontSize: '0.6875rem', color: 'rgba(255,255,255,0.7)', marginTop: 4 }}>Universidad de Control</div>
-      </div>
-      <div style={{ padding: '1.25rem', textAlign: 'center' }}>
-        <div
-          style={{
-            background: 'white',
-            padding: '0.5rem',
-            borderRadius: 12,
-            display: 'inline-block',
-            marginBottom: '0.75rem',
-            width: 120,
-            height: 120,
-          }}
-        >
-          {qrDataUrl ? (
-            <img src={qrDataUrl} alt="QR" style={{ width: '100%', height: '100%', display: 'block' }} />
-          ) : (
-            <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#94a3b8' }}>
-              <RefreshCw size={20} className="spin" />
-            </div>
-          )}
-        </div>
-        <div style={{ fontSize: '1rem', fontWeight: 700, marginBottom: 4 }}>
-          {estudiante.nombre} {estudiante.apellido}
-        </div>
-        <div style={{ fontSize: '0.75rem', color: 'rgba(255,255,255,0.8)', marginBottom: 6 }}>{estudiante.carrera}</div>
-        <div style={{ fontSize: '0.8125rem', fontFamily: 'Courier New, monospace', color: '#60a5fa', marginBottom: 6 }}>{estudiante.carnet}</div>
-        <span className={`badge badge-${estudiante.estado}`}>{estudiante.estado}</span>
-      </div>
     </div>
   )
 }

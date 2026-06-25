@@ -2,7 +2,10 @@
 import { useEffect, useState, useCallback } from 'react'
 import { apiFetch } from '@/lib/api-client'
 import type { DashboardStats } from '@/lib/types'
-import { Users, CheckCircle, XCircle, TrendingUp, RefreshCw, LogIn, LogOut } from 'lucide-react'
+import {
+  Users, UserCheck, UserX, Percent, RefreshCw, LogIn, LogOut,
+  CalendarDays, GraduationCap, Clock,
+} from 'lucide-react'
 import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
   PieChart, Pie, Cell, Legend,
@@ -60,75 +63,99 @@ export function DashboardView() {
 
   if (!stats) return null
 
+  // Periodo actual para el subtítulo
+  const periodo = new Date().toLocaleDateString('es-ES', { month: 'long', year: 'numeric' })
+
   return (
-    <div style={{ padding: '1.5rem' }} className="fade-in">
-      {/* Header */}
-      <div style={{ marginBottom: '1.5rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
+    <div style={{ padding: '2rem' }} className="fade-in">
+      {/* Encabezado limpio y espacioso */}
+      <div style={{ marginBottom: '2rem', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '1rem' }}>
         <div>
-          <h1 style={{ fontSize: '1.5rem', fontWeight: 700, color: '#f8fafc', margin: 0, display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            📊 Panel de Control Administrativo
+          <h1 style={{ fontSize: '1.75rem', fontWeight: 600, color: '#f8fafc', margin: 0, letterSpacing: '-0.025em' }}>
+            Panel de Control
           </h1>
-          <p style={{ fontSize: '0.875rem', color: '#94a3b8', margin: '0.25rem 0 0' }}>
-            Resumen general del sistema de asistencia
+          <p style={{ fontSize: '0.875rem', color: '#64748b', margin: '0.375rem 0 0', textTransform: 'capitalize' }}>
+            Resumen de actividad — {periodo}
           </p>
         </div>
-        <button className="btn-secondary" onClick={load} style={{ display: 'flex', alignItems: 'center', gap: '0.375rem' }}>
+        <button
+          className="btn-secondary"
+          onClick={load}
+          style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', padding: '0.625rem 1.125rem' }}
+        >
           <RefreshCw size={16} className={loading ? 'spin' : ''} />
-          Actualizar
+          <span style={{ fontSize: '0.875rem' }}>Actualizar</span>
         </button>
       </div>
 
-      {/* Stat cards */}
+      {/* KPIs rediseñados: padding 1.75rem, número 2.5rem, icono 48x48 */}
       <div
         style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
-          gap: '1rem',
-          marginBottom: '1.5rem',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
+          gap: '1.5rem',
+          marginBottom: '2rem',
         }}
       >
-        <StatCard
-          icon={<Users size={20} />}
+        <KpiCard
+          icon={<Users size={22} />}
           label="Total Estudiantes"
           value={stats.totalEstudiantes}
           color="#3b82f6"
-          glowColor="rgba(59, 130, 246, 0.15)"
+          accentLine="rgba(59, 130, 246, 0.4)"
         />
-        <StatCard
-          icon={<CheckCircle size={20} />}
+        <KpiCard
+          icon={<UserCheck size={22} />}
           label="Presentes Hoy"
           value={stats.presentesHoy}
           color="#10b981"
-          glowColor="rgba(16, 185, 129, 0.15)"
+          accentLine="rgba(16, 185, 129, 0.4)"
         />
-        <StatCard
-          icon={<XCircle size={20} />}
+        <KpiCard
+          icon={<UserX size={22} />}
           label="Ausentes Hoy"
           value={stats.ausentesHoy}
           color="#ef4444"
-          glowColor="rgba(239, 68, 68, 0.15)"
+          accentLine="rgba(239, 68, 68, 0.4)"
         />
+
+        {/* KPI Tasa de Asistencia con barra de progreso */}
         <div
           className="glass-card"
-          style={{ padding: '1.25rem', boxShadow: '0 8px 25px rgba(245, 158, 11, 0.15)' }}
+          style={{
+            padding: '1.75rem',
+            position: 'relative',
+            overflow: 'hidden',
+          }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.625rem', marginBottom: '0.75rem' }}>
+          {/* Línea de acento inferior */}
+          <div style={{
+            position: 'absolute', bottom: 0, left: 0, right: 0, height: 2,
+            background: 'linear-gradient(90deg, #f59e0b, transparent)',
+          }} />
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.875rem', marginBottom: '1rem' }}>
             <div
               style={{
-                width: 36, height: 36, borderRadius: 8,
-                background: 'rgba(245, 158, 11, 0.15)',
+                width: 48, height: 48, borderRadius: 12,
+                background: 'rgba(245, 158, 11, 0.12)',
+                border: '1px solid rgba(245, 158, 11, 0.2)',
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
                 color: '#f59e0b',
               }}
             >
-              <TrendingUp size={20} />
+              <Percent size={22} />
             </div>
-            <span style={{ fontSize: '0.8125rem', color: '#94a3b8', fontWeight: 500 }}>Tasa de Asistencia</span>
+            <span style={{
+              fontSize: '0.6875rem', color: '#94a3b8', fontWeight: 600,
+              textTransform: 'uppercase', letterSpacing: '0.08em',
+            }}>
+              Tasa de Asistencia
+            </span>
           </div>
-          <div style={{ fontSize: '1.75rem', fontWeight: 700, color: '#f8fafc', marginBottom: '0.5rem' }}>
-            {stats.porcentajeAsistencia}%
+          <div style={{ fontSize: '2.5rem', fontWeight: 700, color: '#f8fafc', marginBottom: '0.75rem', lineHeight: 1 }}>
+            {stats.porcentajeAsistencia}<span style={{ fontSize: '1.5rem', color: '#94a3b8', marginLeft: '0.125rem' }}>%</span>
           </div>
-          <div className="progress-bar-track">
+          <div className="progress-bar-track" style={{ height: 6 }}>
             <div
               className="progress-bar-fill"
               style={{
@@ -140,57 +167,66 @@ export function DashboardView() {
         </div>
       </div>
 
-      {/* Charts grid */}
+      {/* Gráficos: rejilla 1:1, altura 320px, padding 1.5rem */}
       <div
         style={{
           display: 'grid',
-          gridTemplateColumns: 'minmax(0, 2fr) minmax(0, 1fr)',
-          gap: '1rem',
-          marginBottom: '1.5rem',
+          gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr)',
+          gap: '1.5rem',
+          marginBottom: '2rem',
         }}
         className="charts-grid"
       >
-        <div className="glass-card" style={{ padding: '1.25rem' }}>
-          <h3 style={{ fontSize: '1rem', fontWeight: 600, color: '#f8fafc', margin: '0 0 1rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            📅 Asistencia Semanal (Entradas)
-          </h3>
-          <div style={{ height: 280 }}>
+        <div className="glass-card" style={{ padding: '1.5rem' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.625rem', marginBottom: '1.5rem' }}>
+            <CalendarDays size={18} className="text-blue-400" />
+            <h3 style={{ fontSize: '1rem', fontWeight: 600, color: '#f8fafc', margin: 0 }}>
+              Asistencia Semanal
+            </h3>
+            <span style={{ fontSize: '0.75rem', color: '#64748b', marginLeft: 'auto' }}>Entradas</span>
+          </div>
+          <div style={{ height: 320 }}>
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={stats.asistenciaSemanal}>
-                <CartesianGrid strokeDasharray="3 3" stroke="rgba(255, 255, 255, 0.05)" />
-                <XAxis dataKey="dia" stroke="#94a3b8" fontSize={12} />
-                <YAxis stroke="#94a3b8" fontSize={12} allowDecimals={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="rgba(255, 255, 255, 0.04)" vertical={false} />
+                <XAxis dataKey="dia" stroke="#64748b" fontSize={11} tickLine={false} axisLine={false} />
+                <YAxis stroke="#64748b" fontSize={11} allowDecimals={false} tickLine={false} axisLine={false} width={28} />
                 <Tooltip
                   contentStyle={{
                     background: 'rgba(15, 23, 42, 0.95)',
-                    border: '1px solid rgba(255, 255, 255, 0.1)',
+                    border: '1px solid rgba(255, 255, 255, 0.08)',
                     borderRadius: 8,
                     color: '#f8fafc',
+                    fontSize: 12,
                   }}
-                  cursor={{ fill: 'rgba(59, 130, 246, 0.1)' }}
+                  cursor={{ fill: 'rgba(59, 130, 246, 0.08)' }}
                 />
                 <Bar
                   dataKey="cantidad"
-                  fill="rgba(59, 130, 246, 0.45)"
+                  fill="rgba(59, 130, 246, 0.5)"
                   stroke="#3b82f6"
                   strokeWidth={1.5}
                   radius={[6, 6, 0, 0]}
+                  maxBarSize={48}
                 />
               </BarChart>
             </ResponsiveContainer>
           </div>
         </div>
 
-        <div className="glass-card" style={{ padding: '1.25rem' }}>
-          <h3 style={{ fontSize: '1rem', fontWeight: 600, color: '#f8fafc', margin: '0 0 1rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            🎓 Distribución por Carrera
-          </h3>
+        <div className="glass-card" style={{ padding: '1.5rem' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.625rem', marginBottom: '1.5rem' }}>
+            <GraduationCap size={18} className="text-blue-400" />
+            <h3 style={{ fontSize: '1rem', fontWeight: 600, color: '#f8fafc', margin: 0 }}>
+              Distribución por Carrera
+            </h3>
+          </div>
           {stats.distribucionCarreras.length === 0 ? (
-            <div style={{ height: 280, display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#64748b', fontSize: '0.875rem' }}>
-              Sin datos
+            <div style={{ height: 320, display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#64748b', fontSize: '0.875rem' }}>
+              Sin datos disponibles
             </div>
           ) : (
-            <div style={{ height: 280 }}>
+            <div style={{ height: 320 }}>
               <ResponsiveContainer width="100%" height="100%">
                 <PieChart>
                   <Pie
@@ -199,12 +235,12 @@ export function DashboardView() {
                     nameKey="carrera"
                     cx="50%"
                     cy="50%"
-                    outerRadius={80}
-                    innerRadius={40}
+                    outerRadius={95}
+                    innerRadius={50}
                     paddingAngle={2}
                   >
                     {stats.distribucionCarreras.map((_, idx) => (
-                      <Cell key={idx} fill={PIE_COLORS[idx % PIE_COLORS.length]} fillOpacity={0.65} stroke={PIE_COLORS[idx % PIE_COLORS.length]} strokeWidth={1.5} />
+                      <Cell key={idx} fill={PIE_COLORS[idx % PIE_COLORS.length]} fillOpacity={0.7} stroke={PIE_COLORS[idx % PIE_COLORS.length]} strokeWidth={1.5} />
                     ))}
                   </Pie>
                   <Legend
@@ -214,9 +250,10 @@ export function DashboardView() {
                   <Tooltip
                     contentStyle={{
                       background: 'rgba(15, 23, 42, 0.95)',
-                      border: '1px solid rgba(255, 255, 255, 0.1)',
+                      border: '1px solid rgba(255, 255, 255, 0.08)',
                       borderRadius: 8,
                       color: '#f8fafc',
+                      fontSize: 12,
                     }}
                   />
                 </PieChart>
@@ -226,20 +263,27 @@ export function DashboardView() {
         </div>
       </div>
 
-      {/* Recent registrations table */}
-      <div className="glass-card" style={{ padding: '1.25rem' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
-          <h3 style={{ fontSize: '1rem', fontWeight: 600, color: '#f8fafc', margin: 0 }}>
-            🕒 Últimos Registros de Asistencia
-          </h3>
-          <button className="btn-secondary" onClick={load} style={{ display: 'flex', alignItems: 'center', gap: '0.375rem', fontSize: '0.8125rem' }}>
+      {/* Tabla de últimos registros rediseñada */}
+      <div className="glass-card" style={{ padding: '1.5rem' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.625rem' }}>
+            <Clock size={18} className="text-blue-400" />
+            <h3 style={{ fontSize: '1rem', fontWeight: 600, color: '#f8fafc', margin: 0 }}>
+              Últimos Registros de Asistencia
+            </h3>
+          </div>
+          <button
+            className="btn-secondary"
+            onClick={load}
+            style={{ display: 'flex', alignItems: 'center', gap: '0.375rem', fontSize: '0.8125rem', padding: '0.5rem 0.875rem' }}
+          >
             <RefreshCw size={14} className={loading ? 'spin' : ''} />
             Actualizar
           </button>
         </div>
 
         {stats.ultimosRegistros.length === 0 ? (
-          <div style={{ padding: '2rem', textAlign: 'center', color: '#64748b' }}>
+          <div style={{ padding: '2.5rem', textAlign: 'center', color: '#64748b', fontSize: '0.875rem' }}>
             No hay registros recientes
           </div>
         ) : (
@@ -251,15 +295,15 @@ export function DashboardView() {
                   <th>Nombre Completo</th>
                   <th>Carrera</th>
                   <th>Acción</th>
-                  <th>Fecha y Hora</th>
+                  <th style={{ textAlign: 'right' }}>Fecha y Hora</th>
                 </tr>
               </thead>
               <tbody>
                 {stats.ultimosRegistros.map((r) => (
                   <tr key={r.id}>
                     <td><span className="badge badge-carnet">{r.carnet}</span></td>
-                    <td>{r.nombre_completo}</td>
-                    <td>{r.carrera}</td>
+                    <td style={{ color: '#f8fafc', fontWeight: 500 }}>{r.nombre_completo}</td>
+                    <td style={{ color: '#cbd5e1' }}>{r.carrera}</td>
                     <td>
                       {r.tipo === 'entrada' ? (
                         <span className="badge badge-entrada" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}>
@@ -271,7 +315,9 @@ export function DashboardView() {
                         </span>
                       )}
                     </td>
-                    <td style={{ fontSize: '0.8125rem', color: '#94a3b8' }}>{formatDateTime(r.fecha_hora)}</td>
+                    <td style={{ fontSize: '0.8125rem', color: '#64748b', textAlign: 'right', fontFamily: 'Courier New, monospace' }}>
+                      {formatDateTime(r.fecha_hora)}
+                    </td>
                   </tr>
                 ))}
               </tbody>
@@ -291,29 +337,42 @@ export function DashboardView() {
   )
 }
 
-function StatCard({ icon, label, value, color, glowColor }: {
+function KpiCard({ icon, label, value, color, accentLine }: {
   icon: React.ReactNode
   label: string
   value: number
   color: string
-  glowColor: string
+  accentLine: string
 }) {
   return (
-    <div className="glass-card" style={{ padding: '1.25rem', boxShadow: `0 8px 25px ${glowColor}` }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: '0.625rem', marginBottom: '0.75rem' }}>
+    <div className="glass-card" style={{ padding: '1.75rem', position: 'relative', overflow: 'hidden' }}>
+      {/* Línea de acento inferior */}
+      <div style={{
+        position: 'absolute', bottom: 0, left: 0, right: 0, height: 2,
+        background: `linear-gradient(90deg, ${accentLine}, transparent)`,
+      }} />
+      <div style={{ display: 'flex', alignItems: 'center', gap: '0.875rem', marginBottom: '1rem' }}>
         <div
           style={{
-            width: 36, height: 36, borderRadius: 8,
-            background: `${color}22`,
+            width: 48, height: 48, borderRadius: 12,
+            background: `${color}14`,
+            border: `1px solid ${color}33`,
             display: 'flex', alignItems: 'center', justifyContent: 'center',
             color,
           }}
         >
           {icon}
         </div>
-        <span style={{ fontSize: '0.8125rem', color: '#94a3b8', fontWeight: 500 }}>{label}</span>
+        <span style={{
+          fontSize: '0.6875rem', color: '#94a3b8', fontWeight: 600,
+          textTransform: 'uppercase', letterSpacing: '0.08em',
+        }}>
+          {label}
+        </span>
       </div>
-      <div style={{ fontSize: '1.75rem', fontWeight: 700, color: '#f8fafc' }}>{value}</div>
+      <div style={{ fontSize: '2.5rem', fontWeight: 700, color: '#f8fafc', lineHeight: 1 }}>
+        {value}
+      </div>
     </div>
   )
 }

@@ -3,7 +3,7 @@ import { useEffect, useState, useCallback } from 'react'
 import { apiFetch } from '@/lib/api-client'
 import type { ReportePorcentajeItem } from '@/lib/types'
 import { CARRERAS_DISPONIBLES } from '@/lib/types'
-import { Search, RefreshCw, Download, LogIn, LogOut } from 'lucide-react'
+import { Search, RefreshCw, Download, LogIn, LogOut, FolderClock, Clock, BarChart3 } from 'lucide-react'
 
 interface ReporteGeneralItem {
   id: number
@@ -21,18 +21,19 @@ export function ReportesView() {
   const [tab, setTab] = useState<'general' | 'porcentaje'>('general')
 
   return (
-    <div style={{ padding: '1.5rem' }} className="fade-in">
-      <h1 style={{ fontSize: '1.5rem', fontWeight: 700, color: '#f8fafc', margin: '0 0 0.5rem' }}>
-        📁 Reportes de Asistencia
+    <div style={{ padding: '2rem' }} className="fade-in">
+      <h1 style={{ fontSize: '1.75rem', fontWeight: 600, color: '#f8fafc', margin: '0 0 0.5rem', display: 'flex', alignItems: 'center', gap: '0.625rem', letterSpacing: '-0.025em' }}>
+        <FolderClock size={26} className="text-blue-400" />
+        Reportes de Asistencia
       </h1>
-      <p style={{ fontSize: '0.875rem', color: '#94a3b8', margin: '0 0 1.5rem' }}>
+      <p style={{ fontSize: '0.875rem', color: '#64748b', margin: '0 0 1.5rem' }}>
         Consulta y exporta reportes de asistencia
       </p>
 
       {/* Tab buttons */}
       <div style={{ display: 'flex', gap: '0.5rem', marginBottom: '1rem', borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
-        <TabButton active={tab === 'general'} onClick={() => setTab('general')}>🕒 Historial General</TabButton>
-        <TabButton active={tab === 'porcentaje'} onClick={() => setTab('porcentaje')}>📊 Porcentaje por Estudiante</TabButton>
+        <TabButton active={tab === 'general'} onClick={() => setTab('general')} icon={<Clock size={14} />}>Historial General</TabButton>
+        <TabButton active={tab === 'porcentaje'} onClick={() => setTab('porcentaje')} icon={<BarChart3 size={14} />}>Porcentaje por Estudiante</TabButton>
       </div>
 
       {tab === 'general' ? <GeneralReport /> : <PorcentajeReport />}
@@ -40,7 +41,7 @@ export function ReportesView() {
   )
 }
 
-function TabButton({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) {
+function TabButton({ active, onClick, children, icon }: { active: boolean; onClick: () => void; children: React.ReactNode; icon?: React.ReactNode }) {
   return (
     <button
       onClick={onClick}
@@ -54,8 +55,12 @@ function TabButton({ active, onClick, children }: { active: boolean; onClick: ()
         cursor: 'pointer',
         fontSize: '0.875rem',
         transition: 'color 0.2s',
+        display: 'inline-flex',
+        alignItems: 'center',
+        gap: '0.375rem',
       }}
     >
+      {icon}
       {children}
     </button>
   )

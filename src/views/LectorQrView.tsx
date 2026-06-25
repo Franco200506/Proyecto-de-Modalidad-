@@ -159,7 +159,7 @@ export function LectorQrView() {
   return (
     <div style={{ padding: '1.5rem' }} className="fade-in">
       <h1 style={{ fontSize: '1.5rem', fontWeight: 700, color: '#f8fafc', margin: '0 0 1.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-        <ScanLine size={28} className="text-blue-400" /> 📷 Lector de Códigos QR
+        <ScanLine size={28} className="text-blue-400" /> Lector de Códigos QR
       </h1>
 
       <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr)', gap: '1rem' }} className="lector-grid">
