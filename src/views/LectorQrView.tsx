@@ -520,7 +520,7 @@ export function LectorQrView() {
               Historial de Hoy
             </h3>
             <span style={{
-              fontSize: '0.75rem', color: '#000000', background: '#B0E5F5',
+              fontSize: '0.75rem', color: '#000000', background: '#FFFFFF',
               padding: '0.25rem 0.625rem', borderRadius: 12, fontWeight: 600,
             }}>
               {historial.length} {historial.length === 1 ? 'registro' : 'registros'}

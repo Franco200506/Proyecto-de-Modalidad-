@@ -3,10 +3,8 @@ import { useAuth } from '@/context/AuthContext'
 import { GraduationCap, LogOut } from 'lucide-react'
 
 // Paleta corporativa
-const AZUL = '#009DD5'
-const AZUL_OSCURO = '#007BA8'
-const AZUL_CLARO = '#4DBBE5'
 const VERDE = '#5AB24B'
+const VERDE_OSCURO = '#3F8A33'
 const NEGRO = '#000000'
 
 export function Header() {
@@ -19,8 +17,8 @@ export function Header() {
     <header
       style={{
         height: 70,
-        background: AZUL,
-        borderBottom: `2px solid ${VERDE}`,
+        background: '#FFFFFF',
+        borderBottom: `3px solid ${VERDE}`,
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'space-between',
@@ -29,7 +27,7 @@ export function Header() {
       }}
     >
       <div style={{ display: 'flex', alignItems: 'center', gap: '0.625rem' }}>
-        <GraduationCap size={24} style={{ color: NEGRO }} />
+        <GraduationCap size={24} style={{ color: VERDE }} />
         <h1
           style={{
             fontSize: '1.125rem',

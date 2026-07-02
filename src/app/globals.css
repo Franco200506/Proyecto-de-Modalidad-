@@ -66,30 +66,31 @@
   --uni-gris-claro: #A8A7A7;
   --uni-negro: #000000;
 
-  /* Tema: azul con botones verdes y texto negro */
-  --background: #009DD5;
+  /* Tema: sidebar azul+verde, contenido blanco, botones verdes, texto negro */
+  --background: #FFFFFF;
   --foreground: #000000;
-  --card: #4DBBE5;
+  --card: #FFFFFF;
   --card-foreground: #000000;
-  --popover: #4DBBE5;
+  --popover: #FFFFFF;
   --popover-foreground: #000000;
   --primary: #5AB24B;
   --primary-foreground: #000000;
-  --secondary: #007BA8;
+  --secondary: #F0F2F4;
   --secondary-foreground: #000000;
-  --muted: #B0E5F5;
+  --muted: #F0F2F4;
   --muted-foreground: #000000;
   --accent: #5AB24B;
   --accent-foreground: #000000;
   --destructive: #DC3545;
-  --border: #007BA8;
-  --input: #B0E5F5;
+  --border: #D0D3D6;
+  --input: #FFFFFF;
   --ring: #5AB24B;
   --chart-1: #5AB24B;
-  --chart-2: #007BA8;
+  --chart-2: #009DD5;
   --chart-3: #706F6F;
   --chart-4: #8FCB82;
   --chart-5: #4DBBE5;
+  /* Sidebar se mantiene azul+verde */
   --sidebar: #009DD5;
   --sidebar-foreground: #000000;
   --sidebar-primary: #5AB24B;
@@ -101,23 +102,23 @@
 }
 
 .dark {
-  --background: #009DD5;
+  --background: #FFFFFF;
   --foreground: #000000;
-  --card: #4DBBE5;
+  --card: #FFFFFF;
   --card-foreground: #000000;
-  --popover: #4DBBE5;
+  --popover: #FFFFFF;
   --popover-foreground: #000000;
   --primary: #5AB24B;
   --primary-foreground: #000000;
-  --secondary: #007BA8;
+  --secondary: #F0F2F4;
   --secondary-foreground: #000000;
-  --muted: #B0E5F5;
+  --muted: #F0F2F4;
   --muted-foreground: #000000;
   --accent: #5AB24B;
   --accent-foreground: #000000;
   --destructive: #DC3545;
-  --border: #007BA8;
-  --input: #B0E5F5;
+  --border: #D0D3D6;
+  --input: #FFFFFF;
   --ring: #5AB24B;
   --sidebar: #009DD5;
   --sidebar-foreground: #000000;
@@ -144,26 +145,26 @@
   }
   /* Custom scrollbar */
   ::-webkit-scrollbar { width: 8px; height: 8px; }
-  ::-webkit-scrollbar-track { background: #007BA8; }
+  ::-webkit-scrollbar-track { background: #F0F2F4; }
   ::-webkit-scrollbar-thumb { background: #5AB24B; border-radius: 4px; }
   ::-webkit-scrollbar-thumb:hover { background: #3F8A33; }
 }
 
 /* ============================================================
-   TARJETAS Y SUPERFICIES — azul claro sobre fondo azul
+   TARJETAS Y SUPERFICIES — blancas sobre fondo blanco
    ============================================================ */
 .glass-card {
-  background: #4DBBE5;
-  border: 1px solid #007BA8;
+  background: #FFFFFF;
+  border: 1px solid #D0D3D6;
   border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 
 .glass-card-strong {
-  background: #B0E5F5;
-  border: 1px solid #007BA8;
+  background: #FFFFFF;
+  border: 1px solid #D0D3D6;
   border-radius: 16px;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.12);
 }
 
 /* ============================================================
@@ -187,9 +188,9 @@
 .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
 
 .btn-secondary {
-  background: #B0E5F5;
+  background: #FFFFFF;
   color: #000000;
-  border: 1px solid #007BA8;
+  border: 1px solid #5AB24B;
   border-radius: 8px;
   padding: 0.625rem 1.25rem;
   font-weight: 600;
@@ -197,8 +198,8 @@
   transition: all 0.2s;
 }
 .btn-secondary:hover {
-  background: #4DBBE5;
-  border-color: #5AB24B;
+  background: #F0F2F4;
+  border-color: #3F8A33;
 }
 
 .btn-success {
@@ -232,11 +233,11 @@
 }
 
 /* ============================================================
-   INPUTS — fondo azul muy claro, texto negro
+   INPUTS — fondo blanco, texto negro
    ============================================================ */
 .input-glass {
-  background: #B0E5F5;
-  border: 1px solid #007BA8;
+  background: #FFFFFF;
+  border: 1px solid #D0D3D6;
   color: #000000;
   border-radius: 8px;
   padding: 0.625rem 0.875rem;
@@ -249,8 +250,8 @@
   border-color: #5AB24B;
   box-shadow: 0 0 0 3px rgba(90, 178, 75, 0.2);
 }
-.input-glass::placeholder { color: #4A4949; }
-.input-glass:disabled { background: #4DBBE5; opacity: 0.7; cursor: not-allowed; }
+.input-glass::placeholder { color: #706F6F; }
+.input-glass:disabled { background: #F0F2F4; opacity: 0.7; cursor: not-allowed; }
 
 /* ============================================================
    BADGES — texto negro
@@ -290,16 +291,16 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  border-bottom: 2px solid #007BA8;
-  background: #5AB24B;
+  border-bottom: 2px solid #5AB24B;
+  background: #F0F2F4;
 }
 .custom-table tbody td {
   padding: 0.75rem 1rem;
   color: #000000;
-  border-bottom: 1px solid #007BA8;
+  border-bottom: 1px solid #E0E2E5;
   font-size: 0.875rem;
 }
-.custom-table tbody tr:hover { background: #B0E5F5; }
+.custom-table tbody tr:hover { background: #F0F2F4; }
 
 /* ============================================================
    ANIMACIONES

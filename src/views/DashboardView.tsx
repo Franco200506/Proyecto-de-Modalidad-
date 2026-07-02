@@ -200,7 +200,7 @@ export function DashboardView() {
                 <Tooltip
                   contentStyle={{
                     background: 'rgba(15, 23, 42, 0.95)',
-                    border: '1px solid #007BA8',
+                    border: '1px solid #D0D3D6',
                     borderRadius: 8,
                     color: '#000000',
                     fontSize: 12,
@@ -256,7 +256,7 @@ export function DashboardView() {
                   <Tooltip
                     contentStyle={{
                       background: 'rgba(15, 23, 42, 0.95)',
-                      border: '1px solid #007BA8',
+                      border: '1px solid #D0D3D6',
                       borderRadius: 8,
                       color: '#000000',
                       fontSize: 12,

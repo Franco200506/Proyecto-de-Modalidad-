@@ -26,7 +26,7 @@ export default function RootLayout({
     <html lang="es" suppressHydrationWarning>
       <body
         className={`${inter.variable} antialiased`}
-        style={{ background: "#009DD5", color: "#000000" }}
+        style={{ background: "#FFFFFF", color: "#000000" }}
       >
         {children}
         <Toaster />

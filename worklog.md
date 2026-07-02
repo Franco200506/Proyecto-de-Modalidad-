@@ -365,3 +365,53 @@ Stage Summary:
 - Lint: pasa sin errores
 - Dev server: sin errores de runtime
 - Capturas: login-azul-verde-negro.png, dashboard-azul-verde-negro.png, guardia-azul-verde-negro.png
+
+---
+Task ID: sidebar-azulverde-contenido-blanco
+Agent: Super Z (main agent)
+Task: Dejar solo el sidebar (menú) en azul y verde, y poner todo el contenido de la derecha (header + área principal + footer) en blanco.
+
+Work Log:
+- globals.css actualizado:
+  * --background: #FFFFFF (blanco, antes #009DD5)
+  * --card: #FFFFFF (blanco, antes #4DBBE5)
+  * --popover: #FFFFFF (blanco)
+  * --secondary: #F0F2F4 (gris muy claro)
+  * --muted: #F0F2F4
+  * --border: #D0D3D6 (gris claro)
+  * --input: #FFFFFF (blanco)
+  * Sidebar se mantiene: --sidebar: #009DD5 (azul), --sidebar-accent: #4DBBE5, --sidebar-primary: #5AB24B (verde)
+  * Botones se mantienen verdes: --primary: #5AB24B
+  * Texto se mantiene negro: --foreground: #000000
+- Clases actualizadas para contenido blanco:
+  * .glass-card: background #FFFFFF, border #D0D3D6 (antes azul claro con borde azul oscuro)
+  * .glass-card-strong: background #FFFFFF, border #D0D3D6
+  * .btn-secondary: background #FFFFFF, border verde (antes azul claro)
+  * .input-glass: background #FFFFFF, border #D0D3D6 (antes azul claro)
+  * .custom-table thead: background #F0F2F4 (gris claro), border-bottom verde (antes verde sólido)
+  * .custom-table tbody tr:hover: background #F0F2F4 (antes azul claro)
+  * Scrollbar track: #F0F2F4 (antes azul oscuro)
+- page.tsx: fondo del main cambiado de #009DD5 a #FFFFFF
+- layout.tsx: body background cambiado a #FFFFFF
+- Header reescrito: background blanco, border-bottom verde 3px, icono verde
+- Footer reescrito: background blanco, border-top gris claro
+- Reemplazo masivo en vistas y componentes:
+  * background: '#4DBBE5' → '#FFFFFF' (tarjetas azul claro → blanco)
+  * background: '#B0E5F5' → '#FFFFFF' (fondos azul muy claro → blanco)
+  * background: '#009DD5' → '#FFFFFF' (fondos azul → blanco)
+  * border '1px solid #007BA8' → '1px solid #D0D3D6' (bordes azul oscuro → gris claro)
+  * border '2px solid #007BA8' → '2px solid #D0D3D6'
+- Sidebar se mantiene SIN cambios: azul #009DD5 con links verdes cuando activos, logo verde
+- Verificación con Agent Browser:
+  * Login: card blanca con borde verde sobre gradiente azul, botón verde, texto negro
+  * Dashboard admin: sidebar azul+verde, contenido blanco (header blanco, KPIs blancos con bordes, tablas con cabeceras gris claro)
+  * Vista guardia: sidebar azul+verde con "SEGURIDAD", contenido blanco con KPIs blancos, historial con tabla gris claro
+
+Stage Summary:
+- Sidebar (menú izquierdo): mantiene AZUL (#009DD5) + VERDE (#5AB24B) — donde el usuario elige qué vista tocar
+- Contenido (parte derecha): todo en BLANCO (#FFFFFF) — header, área principal, footer, tarjetas, inputs, tablas
+- Botones: siguen VERDES (#5AB24B)
+- Texto: sigue NEGRO (#000000)
+- Bordes: gris claro (#D0D3D6)
+- Lint: pasa sin errores
+- Capturas: login-blanco-final.png, dashboard-blanco-final.png, guardia-blanco-final.png

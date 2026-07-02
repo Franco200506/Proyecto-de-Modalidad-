@@ -4,8 +4,8 @@ export function Footer() {
     <footer
       style={{
         height: 40,
-        background: '#009DD5',
-        borderTop: '1px solid #007BA8',
+        background: '#FFFFFF',
+        borderTop: '1px solid #D0D3D6',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',

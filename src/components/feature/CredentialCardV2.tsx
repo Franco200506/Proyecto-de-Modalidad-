@@ -219,7 +219,7 @@ export function CredentialCardV2({ estudiante }: CredentialCardV2Props) {
         >
           <div style={{
             position: 'absolute', top: '50%', left: 0, right: 0, height: 1,
-            background: '#B0E5F5',
+            background: '#FFFFFF',
           }} />
         </div>
       </div>
@@ -422,7 +422,7 @@ export function CredentialCardV2WithQR({ estudiante, qrDataUrl }: { estudiante: 
           background: 'linear-gradient(180deg, #1a1a1a 0%, #0a0a0a 50%, #1a1a1a 100%)',
           position: 'relative',
         }}>
-          <div style={{ position: 'absolute', top: '50%', left: 0, right: 0, height: 1, background: '#B0E5F5' }} />
+          <div style={{ position: 'absolute', top: '50%', left: 0, right: 0, height: 1, background: '#FFFFFF' }} />
         </div>
       </div>
 

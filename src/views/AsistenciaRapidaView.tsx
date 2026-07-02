@@ -150,7 +150,7 @@ export function AsistenciaRapidaView() {
                     onClick={() => registrarAsistenciaManual('salida')}
                     style={{
                       flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.375rem',
-                      background: '#007BA8', color: '#000000',
+                      background: '#FFFFFF', color: '#000000',
                       border: '1px solid rgba(255, 255, 255, 0.1)', borderRadius: 8,
                       padding: '0.625rem 1.25rem', fontWeight: 600, cursor: 'pointer', transition: 'all 0.2s',
                     }}
