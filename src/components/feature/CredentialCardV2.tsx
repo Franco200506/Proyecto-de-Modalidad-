@@ -303,7 +303,6 @@ function QrImage({ estudiante }: { estudiante: Estudiante }) {
  * Versión que acepta qrDataUrl como prop (la que se usa realmente)
  */
 export function CredentialCardV2WithQR({ estudiante, qrDataUrl }: { estudiante: Estudiante; qrDataUrl: string }) {
-  const palette = getPalette(estudiante.color_tarjeta)
   const estadoColor = ESTADO_COLORS[estudiante.estado] || ESTADO_COLORS.activo
   const estadoLabel = ESTADO_LABELS[estudiante.estado] || 'ACTIVO'
   const universidad = estudiante.universidad || 'Universidad de Control'
@@ -314,157 +313,145 @@ export function CredentialCardV2WithQR({ estudiante, qrDataUrl }: { estudiante: 
       style={{
         width: 540,
         height: 340,
-        borderRadius: 16,
-        background: `linear-gradient(135deg, ${palette.from} 0%, ${palette.to} 100%)`,
-        boxShadow: '0 20px 60px rgba(0, 0, 0, 0.4), 0 0 0 1px #007BA8',
+        borderRadius: 12,
+        background: '#FFFFFF',
+        border: '1px solid #D0D3D6',
+        boxShadow: '0 4px 20px rgba(0, 0, 0, 0.1)',
         position: 'relative',
         overflow: 'hidden',
         display: 'flex',
         fontFamily: "'Inter', sans-serif",
-        color: 'white',
+        color: '#4A4949',
       }}
     >
-      <div
-        style={{
-          position: 'absolute',
-          top: '-50%',
-          right: '-20%',
-          width: '60%',
-          height: '200%',
-          background: 'radial-gradient(circle, rgba(255,255,255,0.04) 0%, transparent 70%)',
-          transform: 'rotate(-15deg)',
-        }}
-      />
+      {/* Banda superior verde corporativa */}
+      <div style={{
+        position: 'absolute', top: 0, left: 0, right: 0, height: 4,
+        background: '#5AB24B',
+      }} />
 
-      {/* Zona izquierda */}
-      <div style={{ width: 324, padding: '24px 20px 0 24px', display: 'flex', flexDirection: 'column', position: 'relative', zIndex: 1 }}>
-        {/* Header universidad */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1rem' }}>
-          <div style={{
-            width: 30, height: 30, borderRadius: '50%',
-            background: 'rgba(255, 255, 255, 0.12)',
-            border: '1px solid rgba(255, 255, 255, 0.25)',
-            display: 'flex', alignItems: 'center', justifyContent: 'center',
-            flexShrink: 0,
-          }}>
-            <GraduationCap size={16} color="white" />
-          </div>
-          <div style={{ minWidth: 0, flex: 1 }}>
-            <div style={{
-              fontSize: 9, fontWeight: 700, letterSpacing: '0.1em', color: 'white',
-              whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis',
-            }}>
-              {universidad.toUpperCase()}
-            </div>
-            <div style={{
-              fontSize: 8, fontWeight: 400, color: 'rgba(255, 255, 255, 0.6)',
-              letterSpacing: '0.05em',
-            }}>
-              CREDENCIAL ESTUDIANTIL
-            </div>
-          </div>
-        </div>
-
-        {/* Foto + datos */}
-        <div style={{ display: 'flex', gap: '0.75rem', marginBottom: '0.875rem', alignItems: 'flex-start' }}>
-          <div style={{
-            width: 72, height: 72, borderRadius: 8,
-            overflow: 'hidden', flexShrink: 0,
-            background: estudiante.foto ? 'white' : 'rgba(255, 255, 255, 0.15)',
-            border: '2px solid rgba(255, 255, 255, 0.3)',
-            display: 'flex', alignItems: 'center', justifyContent: 'center',
-          }}>
-            {estudiante.foto ? (
-              <img src={estudiante.foto} alt={`Foto ${estudiante.nombre}`} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
-            ) : (
-              <span style={{ fontSize: 26, fontWeight: 700, color: 'white', letterSpacing: '0.05em' }}>
-                {iniciales}
-              </span>
-            )}
-          </div>
-          <div style={{ flex: 1, minWidth: 0 }}>
-            <div style={{ fontSize: 9, fontWeight: 600, color: 'rgba(255, 255, 255, 0.5)', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: '0.125rem' }}>
-              ESTUDIANTE
-            </div>
-            <div style={{ fontSize: 19, fontWeight: 700, color: 'white', lineHeight: 1.15, marginBottom: '0.25rem', wordBreak: 'break-word' }}>
-              {estudiante.nombre} {estudiante.apellido}
-            </div>
-            <div style={{ fontSize: 11, fontWeight: 500, color: 'rgba(255, 255, 255, 0.8)', lineHeight: 1.3 }}>
-              {estudiante.carrera}
-            </div>
-          </div>
-        </div>
-
-        {/* Chip */}
+      {/* Zona izquierda: foto */}
+      <div style={{
+        width: 140,
+        padding: '32px 16px 16px 28px',
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'center',
+      }}>
+        {/* Universidad */}
         <div style={{
-          width: 40, height: 30, borderRadius: 5,
-          background: `linear-gradient(135deg, ${palette.chip} 0%, #b8860b 50%, ${palette.chip} 100%)`,
-          marginBottom: '0.75rem', position: 'relative',
-          boxShadow: 'inset 0 1px 2px rgba(255, 255, 255, 0.3), inset 0 -1px 2px rgba(0, 0, 0, 0.3)',
+          fontSize: 8, fontWeight: 700, color: '#706F6F',
+          letterSpacing: '0.08em', textTransform: 'uppercase',
+          textAlign: 'center', marginBottom: 16, lineHeight: 1.3,
+          whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis',
+          width: '100%',
         }}>
-          <div style={{ position: 'absolute', top: '50%', left: 0, right: 0, height: 1, background: 'rgba(0, 0, 0, 0.2)' }} />
-          <div style={{ position: 'absolute', top: 0, bottom: 0, left: '50%', width: 1, background: 'rgba(0, 0, 0, 0.2)' }} />
+          {universidad.toUpperCase()}
+        </div>
+
+        {/* Foto */}
+        <div style={{
+          width: 92, height: 92, borderRadius: 6,
+          overflow: 'hidden', flexShrink: 0,
+          background: estudiante.foto ? '#FFFFFF' : '#F0F2F4',
+          border: '1px solid #D0D3D6',
+          display: 'flex', alignItems: 'center', justifyContent: 'center',
+        }}>
+          {estudiante.foto ? (
+            <img src={estudiante.foto} alt={`Foto ${estudiante.nombre}`} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+          ) : (
+            <span style={{ fontSize: 32, fontWeight: 700, color: '#706F6F', letterSpacing: '0.05em' }}>
+              {iniciales}
+            </span>
+          )}
+        </div>
+      </div>
+
+      {/* Zona centro: datos */}
+      <div style={{
+        flex: 1, padding: '32px 16px 16px 8px',
+        display: 'flex', flexDirection: 'column', justifyContent: 'center',
+        minWidth: 0,
+      }}>
+        {/* Etiqueta */}
+        <div style={{
+          fontSize: 8, fontWeight: 600, color: '#A8A7A7',
+          letterSpacing: '0.1em', textTransform: 'uppercase',
+          marginBottom: 6,
+        }}>
+          CREDENCIAL ESTUDIANTIL
+        </div>
+
+        {/* Nombre */}
+        <div style={{
+          fontSize: 17, fontWeight: 700, color: '#4A4949',
+          lineHeight: 1.2, marginBottom: 4, wordBreak: 'break-word',
+        }}>
+          {estudiante.nombre}
+        </div>
+        <div style={{
+          fontSize: 17, fontWeight: 700, color: '#4A4949',
+          lineHeight: 1.2, marginBottom: 12, wordBreak: 'break-word',
+        }}>
+          {estudiante.apellido}
+        </div>
+
+        {/* Carrera */}
+        <div style={{
+          fontSize: 10, fontWeight: 500, color: '#706F6F',
+          lineHeight: 1.3, marginBottom: 10,
+        }}>
+          {estudiante.carrera}
         </div>
 
         {/* Carnet */}
         <div style={{
-          fontSize: 15, fontWeight: 500, fontFamily: "'Courier New', monospace",
-          color: '#4DBBE5', letterSpacing: '0.15em', marginBottom: '0.25rem',
+          fontSize: 13, fontWeight: 600,
+          fontFamily: 'Courier New, monospace',
+          color: '#009DD5', letterSpacing: '0.1em',
         }}>
           {estudiante.carnet}
         </div>
-
-        <div style={{ flex: 1 }} />
-
-        {/* Banda magnética */}
-        <div style={{
-          height: 24, margin: '0 -24px 0 -24px',
-          background: 'linear-gradient(180deg, #1a1a1a 0%, #0a0a0a 50%, #1a1a1a 100%)',
-          position: 'relative',
-        }}>
-          <div style={{ position: 'absolute', top: '50%', left: 0, right: 0, height: 1, background: '#FFFFFF' }} />
-        </div>
       </div>
 
-      {/* Zona derecha */}
+      {/* Zona derecha: QR + estado */}
       <div style={{
-        width: 216, padding: '24px 20px 20px 12px',
-        display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'space-between',
-        position: 'relative', zIndex: 1,
+        width: 170,
+        padding: '28px 20px 20px 8px',
+        display: 'flex', flexDirection: 'column',
+        alignItems: 'center', justifyContent: 'space-between',
       }}>
+        {/* QR */}
         <div style={{
-          fontSize: 8, fontWeight: 600, color: 'rgba(255, 255, 255, 0.5)',
-          letterSpacing: '0.12em', textTransform: 'uppercase', textAlign: 'center', lineHeight: 1.4,
-        }}>
-          ESCANEAR PARA<br />REGISTRAR ASISTENCIA
-        </div>
-
-        <div style={{
-          background: 'white', padding: 10, borderRadius: 10,
-          boxShadow: '0 4px 12px rgba(0, 0, 0, 0.3)',
+          background: '#FFFFFF',
+          border: '1px solid #D0D3D6',
+          padding: 6, borderRadius: 6,
           display: 'flex', alignItems: 'center', justifyContent: 'center',
         }}>
           {qrDataUrl ? (
-            <img src={qrDataUrl} alt={`QR ${estudiante.carnet}`} style={{ width: 130, height: 130, display: 'block' }} />
+            <img src={qrDataUrl} alt={`QR ${estudiante.carnet}`} style={{ width: 110, height: 110, display: 'block' }} />
           ) : (
             <div style={{
-              width: 130, height: 130,
+              width: 110, height: 110,
               display: 'flex', alignItems: 'center', justifyContent: 'center',
-              color: '#000000', fontSize: 11,
+              color: '#A8A7A7', fontSize: 10,
             }}>
               Generando QR...
             </div>
           )}
         </div>
 
+        {/* Estado */}
         <div style={{
-          display: 'inline-flex', alignItems: 'center', gap: '0.375rem',
-          padding: '0.375rem 0.875rem', borderRadius: 12,
-          background: `${estadoColor}22`, border: `1px solid ${estadoColor}55`,
-          color: estadoColor, fontSize: 10, fontWeight: 700,
-          letterSpacing: '0.1em', textTransform: 'uppercase',
+          display: 'inline-flex', alignItems: 'center', gap: 5,
+          padding: '4px 10px', borderRadius: 10,
+          background: `${estadoColor}15`, border: `1px solid ${estadoColor}44`,
+          color: estadoColor, fontSize: 9, fontWeight: 700,
+          letterSpacing: '0.08em', textTransform: 'uppercase',
+          marginTop: 12,
         }}>
-          <span style={{ width: 6, height: 6, borderRadius: '50%', background: estadoColor, display: 'inline-block' }} />
+          <span style={{ width: 5, height: 5, borderRadius: '50%', background: estadoColor, display: 'inline-block' }} />
           {estadoLabel}
         </div>
       </div>
@@ -484,14 +471,13 @@ export function imprimirCredencialV2(estudiante: Estudiante, qrDataUrl: string) 
   const w = window.open('', '_blank', 'width=720,height=520')
   if (!w) return
 
-  const palette = getPalette(estudiante.color_tarjeta)
   const estadoColor = ESTADO_COLORS[estudiante.estado] || ESTADO_COLORS.activo
   const estadoLabel = ESTADO_LABELS[estudiante.estado] || 'ACTIVO'
   const universidad = estudiante.universidad || 'Universidad de Control'
   const iniciales = getIniciales(estudiante.nombre, estudiante.apellido)
   const fotoHtml = estudiante.foto
     ? `<img src="${estudiante.foto}" alt="Foto" style="width:100%;height:100%;object-fit:cover;display:block;" />`
-    : `<span style="font-size:26px;font-weight:700;color:white;letter-spacing:0.05em;">${iniciales}</span>`
+    : `<span style="font-size:32px;font-weight:700;color:#706F6F;letter-spacing:0.05em;">${iniciales}</span>`
 
   w.document.write(`
     <!DOCTYPE html>
@@ -502,16 +488,13 @@ export function imprimirCredencialV2(estudiante: Estudiante, qrDataUrl: string) 
       <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
       <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        /* Configuración de página para impresión — sin márgenes */
         @page {
           size: landscape;
           margin: 0;
         }
         html, body {
-          width: 100%;
-          height: 100%;
+          width: 100%; height: 100%;
           font-family: 'Inter', sans-serif;
-          /* Forzar impresión de colores de fondo */
           -webkit-print-color-adjust: exact !important;
           print-color-adjust: exact !important;
           color-adjust: exact !important;
@@ -527,202 +510,147 @@ export function imprimirCredencialV2(estudiante: Estudiante, qrDataUrl: string) 
         .card {
           width: 540px;
           height: 340px;
-          border-radius: 16px;
-          background: linear-gradient(135deg, ${palette.from} 0%, ${palette.to} 100%);
-          box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+          border-radius: 12px;
+          background: #FFFFFF;
+          border: 1px solid #D0D3D6;
+          box-shadow: 0 4px 20px rgba(0,0,0,0.1);
           position: relative;
           overflow: hidden;
           display: flex;
-          color: white;
-          /* Forzar impresión del fondo */
+          color: #4A4949;
           -webkit-print-color-adjust: exact !important;
           print-color-adjust: exact !important;
         }
-        .card::before {
-          content: '';
+        /* Banda superior verde */
+        .top-band {
           position: absolute;
-          top: -50%; right: -20%; width: 60%; height: 200%;
-          background: radial-gradient(circle, rgba(255,255,255,0.06) 0%, transparent 70%);
-          transform: rotate(-15deg);
-        }
-        /* Banda lateral verde que identifica la credencial */
-        .card::after {
-          content: '';
-          position: absolute;
-          left: 0; top: 0; bottom: 0;
-          width: 6px;
+          top: 0; left: 0; right: 0;
+          height: 4px;
           background: #5AB24B;
         }
+        /* Zona izquierda: foto */
         .left {
-          width: 324px;
-          padding: 20px 16px 0 22px;
+          width: 140px;
+          padding: 32px 16px 16px 28px;
           display: flex;
           flex-direction: column;
-          position: relative;
-          z-index: 1;
-        }
-        .header {
-          display: flex;
-          align-items: center;
-          gap: 10px;
-          margin-bottom: 14px;
-        }
-        .logo {
-          width: 36px; height: 36px;
-          border-radius: 50%;
-          background: rgba(255,255,255,0.2);
-          border: 2px solid rgba(255,255,255,0.4);
-          display: flex;
           align-items: center;
           justify-content: center;
-          flex-shrink: 0;
-          font-size: 16px;
-          font-weight: 800;
-          color: white;
         }
         .uni-name {
-          font-size: 11px;
-          font-weight: 800;
+          font-size: 8px;
+          font-weight: 700;
+          color: #706F6F;
           letter-spacing: 0.08em;
-          color: white;
+          text-transform: uppercase;
+          text-align: center;
+          margin-bottom: 16px;
+          line-height: 1.3;
           white-space: nowrap;
           overflow: hidden;
           text-overflow: ellipsis;
-          text-shadow: 0 1px 2px rgba(0,0,0,0.3);
-        }
-        .uni-sub {
-          font-size: 9px;
-          font-weight: 600;
-          color: rgba(255,255,255,0.85);
-          letter-spacing: 0.05em;
-        }
-        .photo-row {
-          display: flex;
-          gap: 14px;
-          margin-bottom: 14px;
-          align-items: center;
+          width: 100%;
         }
         .photo {
-          width: 80px; height: 80px;
-          border-radius: 8px;
+          width: 92px; height: 92px;
+          border-radius: 6px;
           overflow: hidden;
           flex-shrink: 0;
-          background: ${estudiante.foto ? 'white' : 'rgba(255,255,255,0.2)'};
-          border: 3px solid rgba(255,255,255,0.5);
+          background: ${estudiante.foto ? '#FFFFFF' : '#F0F2F4'};
+          border: 1px solid #D0D3D6;
           display: flex;
           align-items: center;
           justify-content: center;
-          box-shadow: 0 2px 8px rgba(0,0,0,0.2);
         }
-        .info { flex: 1; min-width: 0; }
+        /* Zona centro: datos */
+        .center {
+          flex: 1;
+          padding: 32px 16px 16px 8px;
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          min-width: 0;
+        }
         .label {
-          font-size: 9px;
-          font-weight: 700;
-          color: rgba(255,255,255,0.7);
+          font-size: 8px;
+          font-weight: 600;
+          color: #A8A7A7;
           letter-spacing: 0.1em;
           text-transform: uppercase;
-          margin-bottom: 3px;
+          margin-bottom: 6px;
         }
         .name {
-          font-size: 18px;
-          font-weight: 800;
-          line-height: 1.15;
+          font-size: 17px;
+          font-weight: 700;
+          color: #4A4949;
+          line-height: 1.2;
           margin-bottom: 4px;
           word-break: break-word;
-          text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+        }
+        .name-last {
+          font-size: 17px;
+          font-weight: 700;
+          color: #4A4949;
+          line-height: 1.2;
+          margin-bottom: 12px;
+          word-break: break-word;
         }
         .carrera {
-          font-size: 11px;
-          font-weight: 600;
-          color: rgba(255,255,255,0.9);
+          font-size: 10px;
+          font-weight: 500;
+          color: #706F6F;
           line-height: 1.3;
-        }
-        .chip {
-          width: 42px; height: 32px;
-          border-radius: 6px;
-          background: linear-gradient(135deg, ${palette.chip} 0%, #b8860b 50%, ${palette.chip} 100%);
           margin-bottom: 10px;
-          position: relative;
-          box-shadow: inset 0 1px 2px rgba(255,255,255,0.3), inset 0 -1px 2px rgba(0,0,0,0.3);
         }
-        .chip::before, .chip::after {
-          content: '';
-          position: absolute;
-          background: rgba(0,0,0,0.2);
-        }
-        .chip::before { top: 50%; left: 0; right: 0; height: 1px; }
-        .chip::after { top: 0; bottom: 0; left: 50%; width: 1px; }
         .carnet {
-          font-size: 16px;
-          font-weight: 700;
+          font-size: 13px;
+          font-weight: 600;
           font-family: 'Courier New', monospace;
-          color: #4DBBE5;
-          letter-spacing: 0.15em;
-          margin-bottom: 4px;
-          text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+          color: #009DD5;
+          letter-spacing: 0.1em;
         }
-        .spacer { flex: 1; }
-        .stripe {
-          height: 26px;
-          margin: 0 -22px;
-          background: linear-gradient(180deg, #1a1a1a 0%, #0a0a0a 50%, #1a1a1a 100%);
-          position: relative;
-        }
-        .stripe::after {
-          content: '';
-          position: absolute;
-          top: 50%; left: 0; right: 0; height: 1px;
-          background: rgba(255,255,255,0.06);
-        }
+        /* Zona derecha: QR + estado */
         .right {
-          width: 216px;
-          padding: 20px 18px 18px 10px;
+          width: 170px;
+          padding: 28px 20px 20px 8px;
           display: flex;
           flex-direction: column;
           align-items: center;
           justify-content: space-between;
-          position: relative;
-          z-index: 1;
-        }
-        .hint {
-          font-size: 9px;
-          font-weight: 700;
-          color: rgba(255,255,255,0.7);
-          letter-spacing: 0.1em;
-          text-transform: uppercase;
-          text-align: center;
-          line-height: 1.4;
         }
         .qr-box {
-          background: white;
-          padding: 8px;
-          border-radius: 10px;
-          box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+          background: #FFFFFF;
+          border: 1px solid #D0D3D6;
+          padding: 6px;
+          border-radius: 6px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
         }
         .qr-box img {
-          width: 130px; height: 130px;
+          width: 110px; height: 110px;
           display: block;
         }
         .estado {
           display: inline-flex;
           align-items: center;
-          gap: 6px;
-          padding: 5px 12px;
-          border-radius: 12px;
-          background: ${estadoColor}33;
-          border: 1px solid ${estadoColor}77;
+          gap: 5px;
+          padding: 4px 10px;
+          border-radius: 10px;
+          background: ${estadoColor}15;
+          border: 1px solid ${estadoColor}44;
           color: ${estadoColor};
-          font-size: 10px;
-          font-weight: 800;
-          letter-spacing: 0.1em;
+          font-size: 9px;
+          font-weight: 700;
+          letter-spacing: 0.08em;
           text-transform: uppercase;
+          margin-top: 12px;
         }
         .estado .dot {
-          width: 6px; height: 6px;
+          width: 5px; height: 5px;
           border-radius: 50%;
           background: ${estadoColor};
         }
-        /* Estilos específicos para impresión */
         @media print {
           body {
             background: white;
@@ -740,29 +668,19 @@ export function imprimirCredencialV2(estudiante: Estudiante, qrDataUrl: string) 
     </head>
     <body>
       <div class="card">
+        <div class="top-band"></div>
         <div class="left">
-          <div class="header">
-            <div class="logo">U</div>
-            <div>
-              <div class="uni-name">${universidad.toUpperCase()}</div>
-              <div class="uni-sub">CREDENCIAL ESTUDIANTIL</div>
-            </div>
-          </div>
-          <div class="photo-row">
-            <div class="photo">${fotoHtml}</div>
-            <div class="info">
-              <div class="label">ESTUDIANTE</div>
-              <div class="name">${estudiante.nombre} ${estudiante.apellido}</div>
-              <div class="carrera">${estudiante.carrera}</div>
-            </div>
-          </div>
-          <div class="chip"></div>
+          <div class="uni-name">${universidad.toUpperCase()}</div>
+          <div class="photo">${fotoHtml}</div>
+        </div>
+        <div class="center">
+          <div class="label">CREDENCIAL ESTUDIANTIL</div>
+          <div class="name">${estudiante.nombre}</div>
+          <div class="name-last">${estudiante.apellido}</div>
+          <div class="carrera">${estudiante.carrera}</div>
           <div class="carnet">${estudiante.carnet}</div>
-          <div class="spacer"></div>
-          <div class="stripe"></div>
         </div>
         <div class="right">
-          <div class="hint">ESCANEAR PARA<br>REGISTRAR ASISTENCIA</div>
           <div class="qr-box"><img src="${qrDataUrl}" alt="QR" /></div>
           <div class="estado"><span class="dot"></span>${estadoLabel}</div>
         </div>
