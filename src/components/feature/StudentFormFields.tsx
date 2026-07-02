@@ -111,7 +111,7 @@ export function PhotoUploader({ value, onChange, disabled }: PhotoUploaderProps)
           <div style={{ display: 'flex', gap: '0.5rem' }}>
             <button
               type="button"
-              className="btn-secondary"
+              className="btn-blue"
               onClick={() => inputRef.current?.click()}
               disabled={disabled}
               style={{
@@ -125,7 +125,7 @@ export function PhotoUploader({ value, onChange, disabled }: PhotoUploaderProps)
             {value && (
               <button
                 type="button"
-                className="btn-secondary"
+                className="btn-blue"
                 onClick={removePhoto}
                 disabled={disabled}
                 style={{

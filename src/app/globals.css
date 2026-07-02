@@ -90,14 +90,14 @@
   --chart-3: #706F6F;
   --chart-4: #8FCB82;
   --chart-5: #4DBBE5;
-  /* Sidebar se mantiene azul+verde */
-  --sidebar: #009DD5;
+  /* Sidebar blanco con acentos verdes y azules */
+  --sidebar: #FFFFFF;
   --sidebar-foreground: #000000;
   --sidebar-primary: #5AB24B;
   --sidebar-primary-foreground: #000000;
-  --sidebar-accent: #4DBBE5;
+  --sidebar-accent: #009DD5;
   --sidebar-accent-foreground: #000000;
-  --sidebar-border: #007BA8;
+  --sidebar-border: #D0D3D6;
   --sidebar-ring: #5AB24B;
 }
 
@@ -120,13 +120,13 @@
   --border: #D0D3D6;
   --input: #FFFFFF;
   --ring: #5AB24B;
-  --sidebar: #009DD5;
+  --sidebar: #FFFFFF;
   --sidebar-foreground: #000000;
   --sidebar-primary: #5AB24B;
   --sidebar-primary-foreground: #000000;
-  --sidebar-accent: #4DBBE5;
+  --sidebar-accent: #009DD5;
   --sidebar-accent-foreground: #000000;
-  --sidebar-border: #007BA8;
+  --sidebar-border: #D0D3D6;
   --sidebar-ring: #5AB24B;
 }
 
@@ -216,6 +216,24 @@
   background: #3F8A33;
   box-shadow: 0 4px 12px rgba(90, 178, 75, 0.4);
 }
+
+/* Botón azul corporativo */
+.btn-blue {
+  background: #009DD5;
+  color: #000000;
+  border: none;
+  border-radius: 8px;
+  padding: 0.625rem 1.25rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-blue:hover {
+  background: #007BA8;
+  box-shadow: 0 4px 12px rgba(0, 157, 213, 0.4);
+  transform: translateY(-1px);
+}
+.btn-blue:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
 
 .btn-danger {
   background: #DC3545;
@@ -385,7 +403,7 @@
 }
 
 /* ============================================================
-   SIDEBAR LINKS — verde cuando activo
+   SIDEBAR LINKS — intercalado verde/azul
    ============================================================ */
 .sidebar-link {
   display: flex;
@@ -401,14 +419,14 @@
   font-size: 0.875rem;
 }
 .sidebar-link:hover {
-  background: #4DBBE5;
+  background: #5AB24B;
   color: #000000;
   transform: translateX(2px);
 }
 .sidebar-link.active {
-  background: #5AB24B;
+  background: #009DD5;
   color: #000000;
-  border-left: 3px solid #3F8A33;
+  border-left: 3px solid #007BA8;
   font-weight: 700;
 }
 

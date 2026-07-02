@@ -311,7 +311,7 @@ export function LectorQrView() {
           </p>
         </div>
         <button
-          className="btn-secondary"
+          className="btn-blue"
           onClick={cargarHistorial}
           style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', padding: '0.625rem 1.125rem' }}
         >
@@ -460,7 +460,7 @@ export function LectorQrView() {
               )}
               {result.asistencia?.tipo === 'entrada' && (
                 <button
-                  className="btn-secondary"
+                  className="btn-blue"
                   onClick={registrarSalidaManual}
                   style={{ width: '100%', marginTop: '1.25rem', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem' }}
                 >
@@ -538,7 +538,7 @@ export function LectorQrView() {
               />
             </div>
             <button
-              className="btn-secondary"
+              className="btn-blue"
               onClick={cargarHistorial}
               style={{ display: 'flex', alignItems: 'center', gap: '0.375rem', fontSize: '0.8125rem', padding: '0.5rem 0.75rem' }}
               title="Recargar historial"
@@ -546,7 +546,7 @@ export function LectorQrView() {
               <RefreshCw size={14} className={loadingHist ? 'spin' : ''} />
             </button>
             <button
-              className="btn-secondary"
+              className="btn-blue"
               onClick={exportarCSV}
               disabled={historial.length === 0}
               style={{ display: 'flex', alignItems: 'center', gap: '0.375rem', fontSize: '0.8125rem', padding: '0.5rem 0.875rem' }}

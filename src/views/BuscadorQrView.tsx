@@ -303,7 +303,7 @@ export function BuscadorQrView() {
             </div>
           </div>
           <button
-            className="btn-secondary"
+            className="btn-blue"
             onClick={buscarOtro}
             style={{
               marginTop: '1.25rem',
@@ -350,7 +350,7 @@ export function BuscadorQrView() {
             </div>
             <div style={{ display: 'flex', gap: '0.625rem', flexWrap: 'wrap' }}>
               <button
-                className="btn-secondary"
+                className="btn-blue"
                 onClick={descargarQR}
                 style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flex: 1, minWidth: 180, justifyContent: 'center' }}
               >
@@ -366,7 +366,7 @@ export function BuscadorQrView() {
                 Imprimir Carnet
               </button>
               <button
-                className="btn-secondary"
+                className="btn-blue"
                 onClick={buscarOtro}
                 style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flex: 1, minWidth: 180, justifyContent: 'center' }}
               >
@@ -561,7 +561,7 @@ export function BuscadorQrView() {
                 gap: '0.5rem',
               }}
             >
-              <button className="btn-secondary" onClick={cancelarCreacion} disabled={createLoading}>
+              <button className="btn-blue" onClick={cancelarCreacion} disabled={createLoading}>
                 Cancelar
               </button>
               <button className="btn-primary" onClick={crearEstudianteYGenerarQR} disabled={createLoading}>

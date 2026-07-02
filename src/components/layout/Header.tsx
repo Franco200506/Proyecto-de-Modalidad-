@@ -3,8 +3,8 @@ import { useAuth } from '@/context/AuthContext'
 import { GraduationCap, LogOut } from 'lucide-react'
 
 // Paleta corporativa
+const AZUL = '#009DD5'
 const VERDE = '#5AB24B'
-const VERDE_OSCURO = '#3F8A33'
 const NEGRO = '#000000'
 
 export function Header() {
@@ -18,16 +18,22 @@ export function Header() {
       style={{
         height: 70,
         background: '#FFFFFF',
-        borderBottom: `3px solid ${VERDE}`,
+        borderBottom: `3px solid ${AZUL}`,
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'space-between',
         padding: '0 1.5rem',
         flexShrink: 0,
+        position: 'relative',
       }}
     >
+      {/* Banda decorativa inferior verde (intercalada con el azul) */}
+      <div style={{
+        position: 'absolute', bottom: -3, left: 0, width: '30%', height: 3,
+        background: VERDE,
+      }} />
       <div style={{ display: 'flex', alignItems: 'center', gap: '0.625rem' }}>
-        <GraduationCap size={24} style={{ color: VERDE }} />
+        <GraduationCap size={24} style={{ color: AZUL }} />
         <h1
           style={{
             fontSize: '1.125rem',
@@ -48,7 +54,7 @@ export function Header() {
           <span className={rolBadgeClass}>{user.rol}</span>
         </div>
         <button
-          className="btn-secondary"
+          className="btn-blue"
           onClick={logout}
           style={{
             display: 'flex', alignItems: 'center', gap: '0.375rem',

@@ -153,7 +153,7 @@ function GeneralReport() {
         <button className="btn-primary" onClick={consultar} style={{ display: 'flex', alignItems: 'center', gap: '0.375rem' }}>
           <Search size={16} /> Consultar
         </button>
-        <button className="btn-secondary" onClick={exportCSV} disabled={data.length === 0} style={{ display: 'flex', alignItems: 'center', gap: '0.375rem' }}>
+        <button className="btn-blue" onClick={exportCSV} disabled={data.length === 0} style={{ display: 'flex', alignItems: 'center', gap: '0.375rem' }}>
           <Download size={16} /> Exportar CSV
         </button>
       </div>
@@ -272,10 +272,10 @@ function PorcentajeReport() {
         <div style={{ fontSize: '0.8125rem', color: '#000000' }}>
           Días de clase totales: <strong style={{ color: '#000000' }}>{totalDiasClase}</strong>
         </div>
-        <button className="btn-secondary" onClick={load} style={{ display: 'flex', alignItems: 'center', gap: '0.375rem' }}>
+        <button className="btn-blue" onClick={load} style={{ display: 'flex', alignItems: 'center', gap: '0.375rem' }}>
           <RefreshCw size={16} className={loading ? 'spin' : ''} /> Recargar
         </button>
-        <button className="btn-secondary" onClick={exportCSV} disabled={data.length === 0} style={{ display: 'flex', alignItems: 'center', gap: '0.375rem' }}>
+        <button className="btn-blue" onClick={exportCSV} disabled={data.length === 0} style={{ display: 'flex', alignItems: 'center', gap: '0.375rem' }}>
           <Download size={16} /> Exportar CSV
         </button>
       </div>

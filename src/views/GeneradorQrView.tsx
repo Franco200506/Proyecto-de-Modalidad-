@@ -57,7 +57,7 @@ export function GeneradorQrView() {
     return (
       <div style={{ padding: '2rem' }}>
         <div className="glass-card" style={{ padding: '1rem', color: '#E57373', marginBottom: '1rem' }}>{error || 'Error desconocido'}</div>
-        <button className="btn-secondary" onClick={() => setView('admin-estudiantes')} style={{ display: 'flex', alignItems: 'center', gap: '0.375rem' }}>
+        <button className="btn-blue" onClick={() => setView('admin-estudiantes')} style={{ display: 'flex', alignItems: 'center', gap: '0.375rem' }}>
           <ArrowLeft size={16} /> Volver a Estudiantes
         </button>
       </div>
@@ -125,7 +125,7 @@ export function GeneradorQrView() {
           </div>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', marginTop: '1.5rem' }}>
-            <button className="btn-secondary" onClick={descargarQR} disabled={!qrDataUrl} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.375rem' }}>
+            <button className="btn-blue" onClick={descargarQR} disabled={!qrDataUrl} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.375rem' }}>
               <Download size={16} /> Descargar Imagen QR
             </button>
             <button className="btn-primary" onClick={() => imprimirCredencialV2(estudiante, qrDataUrl)} disabled={!qrDataUrl} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.375rem' }}>

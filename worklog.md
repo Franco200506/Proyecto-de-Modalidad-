@@ -415,3 +415,58 @@ Stage Summary:
 - Bordes: gris claro (#D0D3D6)
 - Lint: pasa sin errores
 - Capturas: login-blanco-final.png, dashboard-blanco-final.png, guardia-blanco-final.png
+
+---
+Task ID: sidebar-blanco-botones-intercalados
+Agent: Super Z (main agent)
+Task: Poner el sidebar en blanco (donde estaba azul) y crear botones intercalados verde y azul en toda la app.
+
+Work Log:
+- globals.css actualizado:
+  * --sidebar: #FFFFFF (blanco, antes #009DD5 azul)
+  * --sidebar-accent: #009DD5 (azul para hover)
+  * --sidebar-border: #D0D3D6 (gris claro)
+  * --sidebar-primary: #5AB24B (verde mantenido)
+  * Botón azul añadido: .btn-blue con background #009DD5, hover #007BA8
+  * .sidebar-link:hover: background verde #5AB24B
+  * .sidebar-link.active: background azul #009DD5 (intercalado: hover verde, activo azul)
+- Sidebar reescrito:
+  * Fondo blanco con border-right gris claro
+  * Logo: gradiente azul→verde con icono negro y borde negro
+  * Links: texto negro, hover verde, activo azul (intercalado)
+  * Footer: blanco con border-top gris claro
+- Header reescrito:
+  * Fondo blanco con border-bottom azul de 3px
+  * Banda decorativa inferior verde (30% del ancho, intercalada con azul)
+  * Icono GraduationCap en azul
+  * Botón "Salir": ahora usa btn-blue (azul corporativo)
+- LoginView reescrito:
+  * Fondo: gradiente azul→verde (intercalado)
+  * Bandas laterales: azul oscuro (izquierda) y verde oscuro (derecha)
+  * Card blanca con borde negro
+  * Logo circular: gradiente azul→verde con icono negro
+  * Botón "Ingresar": verde (btn-primary)
+- Botones intercalados en TODA la app:
+  * Reemplazo masivo: className="btn-secondary" → className="btn-blue"
+  * Botones primarios (acciones principales): verde (btn-primary)
+    - Ingresar, Guardar Cambios, Crear y Generar QR, Exportar Word, Imprimir Carnet, Registrar Entrada
+  * Botones secundarios (acciones alternativas): azul (btn-blue)
+    - Actualizar, Cancelar, Salir, CSV, Recargar, Buscar, Editar, Ver QR, Descargar
+  * Botones de peligro (eliminar): rojo (btn-danger) — se mantiene
+- Verificación con Agent Browser:
+  * Login: card blanca con borde negro sobre gradiente azul→verde, botón "Ingresar" verde
+  * Dashboard admin: sidebar blanco con links (hover verde, activo azul), botón "Actualizar" azul, botón "Salir" azul
+  * Vista guardia: sidebar blanco con "SEGURIDAD", botones "Actualizar" azul, "Recargar historial" azul, "CSV" azul, "Exportar Word" verde
+  * Intercalación visible: botones verdes para acción principal, azules para acción secundaria
+
+Stage Summary:
+- Sidebar: cambiado de azul a BLANCO con logo gradiente azul→verde
+- Botones intercalados en toda la app:
+  * VERDE (btn-primary): acciones principales (Ingresar, Guardar, Crear, Exportar Word, Imprimir, Registrar Entrada)
+  * AZUL (btn-blue): acciones secundarias (Actualizar, Cancelar, Salir, CSV, Recargar, Buscar, Editar, Ver QR, Descargar)
+  * ROJO (btn-danger): acciones destructivas (Eliminar)
+- Sidebar links: hover verde, activo azul (intercalado)
+- Header: blanco con bandas intercaladas azul (70%) y verde (30%) en el borde inferior
+- Login: gradiente azul→verde con card blanca
+- Lint: pasa sin errores
+- Capturas: login-intercalado.png, dashboard-intercalado.png, guardia-intercalado.png

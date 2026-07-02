@@ -7,7 +7,6 @@ import { ShieldCheck, User, Lock, AlertTriangle, Loader2 } from 'lucide-react'
 // Paleta corporativa
 const AZUL = '#009DD5'
 const AZUL_OSCURO = '#007BA8'
-const AZUL_CLARO = '#4DBBE5'
 const VERDE = '#5AB24B'
 const VERDE_OSCURO = '#3F8A33'
 const NEGRO = '#000000'
@@ -53,7 +52,7 @@ export function LoginView() {
     <div
       style={{
         minHeight: '100vh',
-        background: `linear-gradient(135deg, ${AZUL} 0%, ${AZUL_OSCURO} 100%)`,
+        background: `linear-gradient(135deg, ${AZUL} 0%, ${VERDE} 100%)`,
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
@@ -61,13 +60,21 @@ export function LoginView() {
         overflow: 'hidden',
       }}
     >
-      {/* Banda decorativa lateral verde */}
+      {/* Banda decorativa lateral */}
       <div
         style={{
           position: 'absolute',
           left: 0, top: 0, bottom: 0,
           width: 8,
-          background: VERDE,
+          background: AZUL_OSCURO,
+        }}
+      />
+      <div
+        style={{
+          position: 'absolute',
+          right: 0, top: 0, bottom: 0,
+          width: 8,
+          background: VERDE_OSCURO,
         }}
       />
 
@@ -79,10 +86,10 @@ export function LoginView() {
           padding: '2.5rem',
           position: 'relative',
           zIndex: 1,
-          background: AZUL_CLARO,
+          background: '#FFFFFF',
           borderRadius: 16,
-          boxShadow: '0 20px 60px rgba(0, 0, 0, 0.4)',
-          border: `2px solid ${VERDE}`,
+          boxShadow: '0 20px 60px rgba(0, 0, 0, 0.3)',
+          border: `2px solid ${NEGRO}`,
         }}
       >
         {/* Header */}
@@ -93,12 +100,12 @@ export function LoginView() {
               height: 72,
               margin: '0 auto 1rem',
               borderRadius: '50%',
-              background: VERDE,
+              background: `linear-gradient(135deg, ${AZUL} 0%, ${VERDE} 100%)`,
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              boxShadow: '0 8px 25px rgba(90, 178, 75, 0.5)',
-              border: `3px solid ${VERDE_OSCURO}`,
+              boxShadow: '0 8px 25px rgba(0, 157, 213, 0.4)',
+              border: `3px solid ${NEGRO}`,
             }}
           >
             <ShieldCheck size={36} color={NEGRO} />
@@ -114,7 +121,7 @@ export function LoginView() {
         {error && (
           <div
             style={{
-              background: 'rgba(220, 53, 69, 0.15)',
+              background: 'rgba(220, 53, 69, 0.1)',
               border: '1px solid #DC3545',
               borderRadius: 8,
               padding: '0.75rem 1rem',
@@ -122,7 +129,7 @@ export function LoginView() {
               display: 'flex',
               alignItems: 'center',
               gap: '0.5rem',
-              color: NEGRO,
+              color: '#B02A37',
               fontSize: '0.875rem',
               fontWeight: 600,
             }}
@@ -183,6 +190,7 @@ export function LoginView() {
             </div>
           </div>
 
+          {/* Botón verde (intercalado: login = verde) */}
           <button
             type="submit"
             className="btn-primary"
@@ -204,7 +212,7 @@ export function LoginView() {
           style={{
             marginTop: '1.5rem',
             paddingTop: '1.25rem',
-            borderTop: `1px solid ${AZUL_OSCURO}`,
+            borderTop: '1px solid #D0D3D6',
             fontSize: '0.75rem',
             color: NEGRO,
             textAlign: 'center',

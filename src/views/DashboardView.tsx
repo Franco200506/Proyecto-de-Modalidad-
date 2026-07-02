@@ -85,7 +85,7 @@ export function DashboardView() {
           </p>
         </div>
         <button
-          className="btn-secondary"
+          className="btn-blue"
           onClick={load}
           style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', padding: '0.625rem 1.125rem' }}
         >
@@ -279,7 +279,7 @@ export function DashboardView() {
             </h3>
           </div>
           <button
-            className="btn-secondary"
+            className="btn-blue"
             onClick={load}
             style={{ display: 'flex', alignItems: 'center', gap: '0.375rem', fontSize: '0.8125rem', padding: '0.5rem 0.875rem' }}
           >

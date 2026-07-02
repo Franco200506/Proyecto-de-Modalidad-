@@ -188,7 +188,7 @@ export function EstudiantesView() {
           </p>
         </div>
         <div style={{ display: 'flex', gap: '0.5rem' }}>
-          <button className="btn-secondary" onClick={load} style={{ display: 'flex', alignItems: 'center', gap: '0.375rem' }}>
+          <button className="btn-blue" onClick={load} style={{ display: 'flex', alignItems: 'center', gap: '0.375rem' }}>
             <RefreshCw size={16} className={loading ? 'spin' : ''} /> Actualizar
           </button>
           <button className="btn-primary" onClick={openCreate} style={{ display: 'flex', alignItems: 'center', gap: '0.375rem' }}>
@@ -269,10 +269,10 @@ export function EstudiantesView() {
                     <td><span className={`badge badge-${e.estado}`}>{e.estado}</span></td>
                     <td>
                       <div style={{ display: 'flex', gap: '0.375rem', justifyContent: 'flex-end' }}>
-                        <button className="btn-secondary" style={{ padding: '0.375rem 0.5rem' }} onClick={() => verQR(e)} title="Ver QR">
+                        <button className="btn-blue" style={{ padding: '0.375rem 0.5rem' }} onClick={() => verQR(e)} title="Ver QR">
                           <QrCode size={16} />
                         </button>
-                        <button className="btn-secondary" style={{ padding: '0.375rem 0.5rem' }} onClick={() => openEdit(e)} title="Editar">
+                        <button className="btn-blue" style={{ padding: '0.375rem 0.5rem' }} onClick={() => openEdit(e)} title="Editar">
                           <Pencil size={16} />
                         </button>
                         <button className="btn-danger" style={{ padding: '0.375rem 0.5rem' }} onClick={() => eliminar(e)} title="Eliminar">
@@ -364,7 +364,7 @@ export function EstudiantesView() {
               </div>
             </div>
             <div style={{ padding: '1rem 1.5rem', borderTop: '1px solid rgba(255,255,255,0.05)', display: 'flex', justifyContent: 'flex-end', gap: '0.5rem' }}>
-              <button className="btn-secondary" onClick={() => setShowForm(false)} disabled={formLoading}>Cancelar</button>
+              <button className="btn-blue" onClick={() => setShowForm(false)} disabled={formLoading}>Cancelar</button>
               <button className="btn-primary" onClick={saveForm} disabled={formLoading}>
                 {formLoading ? 'Guardando...' : 'Guardar Cambios'}
               </button>
@@ -389,7 +389,7 @@ export function EstudiantesView() {
             <div style={{ padding: '1.5rem', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
               <CredentialCardV2 estudiante={qrEstudiante} qrDataUrl={qrDataUrl} />
               <div style={{ display: 'flex', gap: '0.5rem', marginTop: '1.5rem', width: '100%' }}>
-                <button className="btn-secondary" onClick={descargarQR} disabled={!qrDataUrl} style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.375rem' }}>
+                <button className="btn-blue" onClick={descargarQR} disabled={!qrDataUrl} style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.375rem' }}>
                   <Download size={16} /> Descargar QR
                 </button>
                 <button className="btn-primary" onClick={() => imprimirCredencialV2(qrEstudiante, qrDataUrl)} disabled={!qrDataUrl} style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.375rem' }}>
@@ -397,7 +397,7 @@ export function EstudiantesView() {
                 </button>
               </div>
               <button
-                className="btn-secondary"
+                className="btn-blue"
                 onClick={() => { setView('admin-generador-qr', { carnet: qrEstudiante.carnet }) }}
                 style={{ width: '100%', marginTop: '0.5rem', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.375rem' }}
               >

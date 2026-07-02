@@ -23,8 +23,6 @@ const GUARDIA_ITEMS: NavItem[] = [
 
 // Paleta corporativa
 const AZUL = '#009DD5'
-const AZUL_OSCURO = '#007BA8'
-const AZUL_CLARO = '#4DBBE5'
 const VERDE = '#5AB24B'
 const NEGRO = '#000000'
 
@@ -42,8 +40,8 @@ export function Sidebar() {
       style={{
         width: 260,
         height: '100%',
-        background: AZUL,
-        borderRight: `2px solid ${VERDE}`,
+        background: '#FFFFFF',
+        borderRight: '1px solid #D0D3D6',
         display: 'flex',
         flexDirection: 'column',
         flexShrink: 0,
@@ -53,16 +51,16 @@ export function Sidebar() {
       <div
         style={{
           padding: '1.5rem 1.25rem',
-          borderBottom: `1px solid ${AZUL_OSCURO}`,
+          borderBottom: '1px solid #D0D3D6',
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
           <div
             style={{
               width: 40, height: 40, borderRadius: 10,
-              background: VERDE,
+              background: `linear-gradient(135deg, ${AZUL} 0%, ${VERDE} 100%)`,
               display: 'flex', alignItems: 'center', justifyContent: 'center',
-              boxShadow: '0 4px 12px rgba(90, 178, 75, 0.4)',
+              boxShadow: '0 4px 12px rgba(0, 157, 213, 0.25)',
               border: `2px solid ${NEGRO}`,
             }}
           >
@@ -150,7 +148,7 @@ export function Sidebar() {
       <div
         style={{
           padding: '0.75rem 1.25rem',
-          borderTop: `1px solid ${AZUL_OSCURO}`,
+          borderTop: '1px solid #D0D3D6',
           fontSize: '0.6875rem',
           color: NEGRO,
           fontWeight: 600,

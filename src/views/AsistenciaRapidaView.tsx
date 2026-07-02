@@ -169,7 +169,7 @@ export function AsistenciaRapidaView() {
         <div className="glass-card" style={{ padding: '1.25rem' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
             <h3 style={{ margin: 0, fontSize: '1rem', fontWeight: 600, color: '#000000', display: 'flex', alignItems: 'center', gap: '0.5rem' }}><Clock size={16} className="" /> Registros Manuales de Hoy</h3>
-            <button className="btn-secondary" onClick={cargarHistorial} style={{ padding: '0.375rem 0.5rem', display: 'flex', alignItems: 'center', gap: '0.25rem', fontSize: '0.75rem' }}>
+            <button className="btn-blue" onClick={cargarHistorial} style={{ padding: '0.375rem 0.5rem', display: 'flex', alignItems: 'center', gap: '0.25rem', fontSize: '0.75rem' }}>
               <RefreshCw size={14} className={loadingHist ? 'spin' : ''} /> Recargar
             </button>
           </div>
