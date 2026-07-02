@@ -10,6 +10,7 @@ export type ViewKey =
   | 'admin-generador-qr'
   | 'admin-buscador-qr'
   | 'admin-reportes'
+  | 'admin-usuarios'
   | 'guardia-lector'
   | 'guardia-asistencia-rapida'
 
