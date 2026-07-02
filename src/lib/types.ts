@@ -14,6 +14,7 @@ export interface Usuario {
 
 export type EstadoEstudiante = 'activo' | 'inactivo' | 'suspendido'
 export type ColorTarjeta = 'azul' | 'verde' | 'morado' | 'rojo' | 'naranja' | 'gris' | 'rosa' | 'turquesa'
+export type TemplateCarnet = 'minimalista' | 'zona-verde' | 'clasico' | 'moderno' | 'corporativo'
 
 export interface Estudiante {
   id?: number
@@ -26,10 +27,19 @@ export interface Estudiante {
   telefono?: string | null
   foto?: string | null  // base64 data URL
   color_tarjeta?: ColorTarjeta
+  template?: TemplateCarnet
   estado: EstadoEstudiante
   qr_generado?: boolean
   fecha_registro?: string
 }
+
+export const TEMPLATES_CARNET: { value: TemplateCarnet; label: string; description: string }[] = [
+  { value: 'minimalista', label: 'Minimalista', description: 'Fondo blanco, diseño limpio y simple' },
+  { value: 'zona-verde', label: 'Zona Verde', description: 'Zona verde con foto circular, estilo universitario' },
+  { value: 'clasico', label: 'Clásico', description: 'Banda superior azul, diseño tradicional' },
+  { value: 'moderno', label: 'Moderno', description: 'Fondo oscuro con acentos verde y azul' },
+  { value: 'corporativo', label: 'Corporativo', description: 'Diseño dividido azul/verde corporativo' },
+]
 
 export const COLORES_TARJETA: { value: ColorTarjeta; label: string; from: string; to: string; chip: string }[] = [
   // Paleta corporativa de la universidad

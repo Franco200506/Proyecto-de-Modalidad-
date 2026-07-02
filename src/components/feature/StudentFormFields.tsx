@@ -5,8 +5,8 @@
  * - ColorPicker: selector de color de tarjeta
  */
 import { useRef, useState } from 'react'
-import type { ColorTarjeta } from '@/lib/types'
-import { COLORES_TARJETA } from '@/lib/types'
+import type { ColorTarjeta, TemplateCarnet } from '@/lib/types'
+import { COLORES_TARJETA, TEMPLATES_CARNET } from '@/lib/types'
 import { Upload, X, User } from 'lucide-react'
 
 interface PhotoUploaderProps {
@@ -207,6 +207,106 @@ export function ColorPicker({ value, onChange, disabled }: ColorPickerProps) {
         Color seleccionado: <strong style={{ color: '#000000' }}>
           {COLORES_TARJETA.find((c) => c.value === current)?.label}
         </strong>
+      </div>
+    </div>
+  )
+}
+
+interface TemplatePickerProps {
+  value: TemplateCarnet | undefined
+  onChange: (template: TemplateCarnet) => void
+  disabled?: boolean
+}
+
+export function TemplatePicker({ value, onChange, disabled }: TemplatePickerProps) {
+  const current = value || 'minimalista'
+  const previews: Record<TemplateCarnet, { bg: string; accent: string; label: string }> = {
+    'minimalista':  { bg: '#FFFFFF', accent: '#5AB24B', label: 'Blanco' },
+    'zona-verde':   { bg: '#5AB24B', accent: '#FFFFFF', label: 'Verde' },
+    'clasico':      { bg: '#009DD5', accent: '#FFFFFF', label: 'Azul' },
+    'moderno':      { bg: '#007BA8', accent: '#4DBBE5', label: 'Oscuro' },
+    'corporativo':  { bg: '#3F8A33', accent: '#FFFFFF', label: 'Split' },
+  }
+
+  return (
+    <div>
+      <label style={{
+        display: 'block', fontSize: '0.8125rem', color: '#000000',
+        marginBottom: '0.375rem', fontWeight: 500,
+      }}>
+        Plantilla del Carnet
+      </label>
+      <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+        {TEMPLATES_CARNET.map((tmpl) => {
+          const isSelected = current === tmpl.value
+          const preview = previews[tmpl.value]
+          return (
+            <button
+              key={tmpl.value}
+              type="button"
+              onClick={() => onChange(tmpl.value)}
+              disabled={disabled}
+              title={tmpl.description}
+              style={{
+                flex: '1 1 100px',
+                minWidth: 100,
+                padding: '0.625rem 0.5rem',
+                borderRadius: 8,
+                border: isSelected ? '2px solid #009DD5' : '1px solid #D0D3D6',
+                background: isSelected ? 'rgba(0, 157, 213, 0.08)' : '#FFFFFF',
+                cursor: disabled ? 'not-allowed' : 'pointer',
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                gap: '0.375rem',
+                transition: 'all 0.2s',
+              }}
+            >
+              {/* Mini preview */}
+              <div style={{
+                width: '100%', height: 36, borderRadius: 4,
+                background: preview.bg,
+                border: '1px solid #D0D3D6',
+                position: 'relative', overflow: 'hidden',
+                display: 'flex', alignItems: 'center', justifyContent: 'center',
+              }}>
+                <div style={{
+                  width: 8, height: 8, borderRadius: '50%',
+                  background: preview.accent,
+                }} />
+                {tmpl.value === 'zona-verde' && (
+                  <div style={{
+                    position: 'absolute', top: 0, left: 0,
+                    width: '40%', height: '60%',
+                    background: '#5AB24B',
+                    borderBottomRightRadius: 8,
+                  }} />
+                )}
+                {tmpl.value === 'clasico' && (
+                  <div style={{
+                    position: 'absolute', top: 0, left: 0, right: 0,
+                    height: 10, background: '#009DD5',
+                  }} />
+                )}
+                {tmpl.value === 'corporativo' && (
+                  <div style={{
+                    position: 'absolute', top: 0, left: 0, bottom: 0,
+                    width: '35%', background: '#5AB24B',
+                  }} />
+                )}
+              </div>
+              <span style={{
+                fontSize: '0.6875rem', fontWeight: isSelected ? 700 : 500,
+                color: isSelected ? '#009DD5' : '#000000',
+              }}>
+                {tmpl.label}
+              </span>
+            </button>
+          )
+        })}
+      </div>
+      <div style={{ fontSize: '0.6875rem', color: '#000000', marginTop: '0.375rem' }}>
+        {TEMPLATES_CARNET.find((t) => t.value === current)?.description}
       </div>
     </div>
   )

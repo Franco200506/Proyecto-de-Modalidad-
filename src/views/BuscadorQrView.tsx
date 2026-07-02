@@ -13,7 +13,7 @@ import { apiFetch } from '@/lib/api-client'
 import type { Estudiante } from '@/lib/types'
 import { CARRERAS_DISPONIBLES } from '@/lib/types'
 import { CredentialCardV2WithQR as CredentialCardV2, imprimirCredencialV2 } from '@/components/feature/CredentialCardV2'
-import { PhotoUploader, ColorPicker } from '@/components/feature/StudentFormFields'
+import { PhotoUploader, ColorPicker, TemplatePicker } from '@/components/feature/StudentFormFields'
 import {
   QrCode, Search, Download, Printer, RotateCcw, AlertCircle, Loader2,
   X, Plus, UserPlus,
@@ -43,6 +43,7 @@ export function BuscadorQrView() {
       carnet: '', nombre: '', apellido: '', carrera: CARRERAS_DISPONIBLES[0],
       universidad: 'Universidad de Control',
       correo: '', telefono: '', foto: null, color_tarjeta: 'azul',
+      template: 'minimalista',
       estado: 'activo',
     }
   }
@@ -546,6 +547,15 @@ export function BuscadorQrView() {
                   <ColorPicker
                     value={createForm.color_tarjeta}
                     onChange={(color_tarjeta) => setCreateForm({ ...createForm, color_tarjeta })}
+                    disabled={createLoading}
+                  />
+                </div>
+
+                {/* Plantilla del carnet */}
+                <div style={{ gridColumn: '1 / -1' }}>
+                  <TemplatePicker
+                    value={createForm.template}
+                    onChange={(template) => setCreateForm({ ...createForm, template })}
                     disabled={createLoading}
                   />
                 </div>

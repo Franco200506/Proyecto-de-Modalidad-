@@ -5,7 +5,7 @@ import type { Estudiante } from '@/lib/types'
 import { CARRERAS_DISPONIBLES } from '@/lib/types'
 import { useNav } from '@/lib/nav'
 import { CredentialCardV2WithQR as CredentialCardV2, imprimirCredencialV2 } from '@/components/feature/CredentialCardV2'
-import { PhotoUploader, ColorPicker } from '@/components/feature/StudentFormFields'
+import { PhotoUploader, ColorPicker, TemplatePicker } from '@/components/feature/StudentFormFields'
 import {
   Plus, Search, QrCode, Pencil, Trash2, X, RefreshCw, Mail, Phone, Download, Printer, Users,
 } from 'lucide-react'
@@ -40,6 +40,7 @@ export function EstudiantesView() {
       carnet: '', nombre: '', apellido: '', carrera: CARRERAS_DISPONIBLES[0],
       universidad: 'Universidad de Control',
       correo: '', telefono: '', foto: null, color_tarjeta: 'azul',
+      template: 'minimalista',
       estado: 'activo',
     }
   }
@@ -358,6 +359,15 @@ export function EstudiantesView() {
                   <ColorPicker
                     value={form.color_tarjeta}
                     onChange={(color_tarjeta) => setForm({ ...form, color_tarjeta })}
+                    disabled={formLoading}
+                  />
+                </div>
+
+                {/* Plantilla del carnet */}
+                <div style={{ gridColumn: '1 / -1' }}>
+                  <TemplatePicker
+                    value={form.template}
+                    onChange={(template) => setForm({ ...form, template })}
                     disabled={formLoading}
                   />
                 </div>
