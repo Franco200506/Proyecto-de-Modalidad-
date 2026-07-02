@@ -191,3 +191,45 @@ Stage Summary:
 - Captura: el Word se abre correctamente en Word/LibreOffice con paleta corporativa
 - Lint: pasa sin errores
 - Dev server: sin errores de runtime
+
+---
+Task ID: credencial-guardia-jose-cordonero
+Agent: Super Z (main agent)
+Task: Crear credencial del guardia José Manolo Cordonero Flores con contraseña 12345.
+
+Work Log:
+- Usuario guardia actualizado (scripts/crear-usuario-guardia.ts):
+  * Username: jose.cordonero
+  * Password: 12345
+  * Nombre completo: José Manolo Cordonero Flores
+  * Rol: guardia, Estado: activo
+  * Script idempotente ejecutado correctamente, login verificado
+- Script crear-credencial-guardia.js:
+  * Genera QR del guardia con payload JSON {tipo, username, identificacion}
+  * QR con color azul oscuro corporativo (#007BA8), 400x400px, ECC nivel H
+  * Genera HTML imprimible con DOS caras:
+    - FRENTE: credencial estilo tarjeta bancaria con paleta corporativa
+      * Banda verde lateral identificando personal de seguridad
+      * Badge "SEGURIDAD" en verde
+      * Avatar con iniciales "JC" y borde verde
+      * Datos: nombre, cargo (Guardia de Seguridad), asignación (Portón Principal)
+      * Identificación: GRD-2026-001
+      * Chip dorado decorativo + banda magnética + QR
+    - REVERSO: información de acceso al sistema
+      * Grid con nombre, identificación, cargo, asignación
+      * Caja destacada con credenciales (usuario y contraseña)
+      * Nota legal de uso personal e intransferible
+- Verificación con Agent Browser:
+  * Login con jose.cordonero / 12345: exitoso
+  * Header muestra "José Manolo Cordonero Flores" + badge "GUARDIA"
+  * Redirige al "Portón Principal — Lector QR"
+  * Botón "Exportar Word" funcional: genera .docx con 200 OK
+  * Word generado contiene "Guardia responsable: José Manolo Cordonero Flores"
+- Capturas guardadas: credencial-guardia-generada.png, guardia-jose-cordonero-logueado.png
+
+Stage Summary:
+- Usuario guardia: jose.cordonero / 12345 (José Manolo Cordonero Flores)
+- Identificación del guardia: GRD-2026-001
+- Credencial HTML con frente y reverso, lista para imprimir y plastificar
+- QR del guardia generado como PNG independiente
+- Reportes Word muestran el nombre del guardia correctamente

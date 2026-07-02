@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Credencial Guardia - José Manolo Cordonero Flores</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      padding: 40px; background: #F5F7FA;
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+      min-height: 100vh; font-family: 'Inter', sans-serif; gap: 32px;
+    }
+    h1 { color: #4A4949; font-size: 18px; font-weight: 600; }
+    .instructions {
+      background: white; border: 1px solid #E0E2E5; border-radius: 12px;
+      padding: 20px 24px; max-width: 540px; font-size: 14px; color: #706F6F; line-height: 1.6;
+    }
+    .instructions strong { color: #009DD5; }
+    .instructions ol { margin: 8px 0 0 20px; }
+    .instructions li { margin-bottom: 4px; }
+
+    /* Credencial horizontal estilo tarjeta bancaria */
+    .card {
+      width: 540px; height: 340px; border-radius: 16px;
+      background: linear-gradient(135deg, #007BA8 0%, #003D5C 100%);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.15), 0 0 0 1px rgba(0,0,0,0.05);
+      position: relative; overflow: hidden; display: flex; color: white;
+    }
+    .card::before {
+      content: ''; position: absolute;
+      top: -50%; right: -20%; width: 60%; height: 200%;
+      background: radial-gradient(circle, rgba(255,255,255,0.04) 0%, transparent 70%);
+      transform: rotate(-15deg);
+    }
+    /* Banda verde lateral decorativa (identifica al personal de seguridad) */
+    .card::after {
+      content: ''; position: absolute;
+      left: 0; top: 0; bottom: 0; width: 6px;
+      background: #5AB24B;
+    }
+
+    .left { width: 324px; padding: 24px 20px 0 30px; display: flex; flex-direction: column; position: relative; z-index: 1; }
+    .header { display: flex; align-items: center; gap: 8px; margin-bottom: 16px; }
+    .logo {
+      width: 32px; height: 32px; border-radius: 50%;
+      background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.25);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      font-size: 16px; font-weight: 700;
+    }
+    .uni-name { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; }
+    .uni-sub { font-size: 8px; color: rgba(255,255,255,0.6); letter-spacing: 0.05em; }
+
+    /* Banda de identificación de seguridad */
+    .security-badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 3px 8px; border-radius: 4px;
+      background: #5AB24B; color: white;
+      font-size: 8px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+      margin-bottom: 12px; width: fit-content;
+    }
+    .security-badge::before { content: '🛡️'; font-size: 10px; }
+
+    .photo-row { display: flex; gap: 12px; margin-bottom: 14px; align-items: flex-start; }
+    .photo {
+      width: 72px; height: 72px; border-radius: 8px; overflow: hidden; flex-shrink: 0;
+      background: rgba(255,255,255,0.15);
+      border: 2px solid #5AB24B;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .photo span { font-size: 26px; font-weight: 700; color: white; letter-spacing: 0.05em; }
+    .info { flex: 1; min-width: 0; }
+    .label { font-size: 9px; font-weight: 600; color: rgba(255,255,255,0.5); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 2px; }
+    .name { font-size: 19px; font-weight: 700; line-height: 1.15; margin-bottom: 4px; word-break: break-word; }
+    .cargo { font-size: 11px; font-weight: 500; color: #5AB24B; line-height: 1.3; margin-bottom: 2px; }
+    .asignacion { font-size: 10px; font-weight: 400; color: rgba(255,255,255,0.7); line-height: 1.3; }
+
+    .chip {
+      width: 40px; height: 30px; border-radius: 5px;
+      background: linear-gradient(135deg, #FFD700 0%, #b8860b 50%, #FFD700 100%);
+      margin-bottom: 12px; position: relative;
+      box-shadow: inset 0 1px 2px rgba(255,255,255,0.3), inset 0 -1px 2px rgba(0,0,0,0.3);
+    }
+    .chip::before, .chip::after { content: ''; position: absolute; background: rgba(0,0,0,0.2); }
+    .chip::before { top: 50%; left: 0; right: 0; height: 1px; }
+    .chip::after { top: 0; bottom: 0; left: 50%; width: 1px; }
+
+    .id-number { font-size: 15px; font-weight: 500; font-family: 'Courier New', monospace; color: #4DBBE5; letter-spacing: 0.15em; margin-bottom: 4px; }
+
+    .spacer { flex: 1; }
+    .stripe { height: 24px; margin: 0 -30px 0 -30px; background: linear-gradient(180deg, #1a1a1a 0%, #0a0a0a 50%, #1a1a1a 100%); position: relative; }
+    .stripe::after { content: ''; position: absolute; top: 50%; left: 0; right: 0; height: 1px; background: rgba(255,255,255,0.04); }
+
+    .right { width: 216px; padding: 24px 20px 20px 12px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; position: relative; z-index: 1; }
+    .hint { font-size: 8px; font-weight: 600; color: rgba(255,255,255,0.5); letter-spacing: 0.12em; text-transform: uppercase; text-align: center; line-height: 1.4; }
+    .qr-box { background: white; padding: 10px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
+    .qr-box img { width: 130px; height: 130px; display: block; }
+    .estado {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 14px; border-radius: 12px;
+      background: #5AB24B22; border: 1px solid #5AB24B55;
+      color: #8FCB82; font-size: 10px; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+    }
+    .estado .dot { width: 6px; height: 6px; border-radius: 50%; background: #5AB24B; }
+
+    /* Reverso de la credencial (información adicional) */
+    .card-back {
+      width: 540px; height: 340px; border-radius: 16px;
+      background: white; border: 1px solid #E0E2E5;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+      padding: 30px; display: flex; flex-direction: column; gap: 16px;
+    }
+    .card-back h3 { color: #4A4949; font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px; }
+    .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 24px; }
+    .info-item { display: flex; flex-direction: column; gap: 2px; }
+    .info-label { font-size: 9px; color: #706F6F; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; }
+    .info-value { font-size: 14px; color: #4A4949; font-weight: 500; }
+    .credentials-box {
+      background: #F5F7FA; border-left: 3px solid #009DD5;
+      padding: 12px 16px; border-radius: 4px;
+    }
+    .credentials-box .info-label { color: #007BA8; }
+    .credentials-box .info-value { font-family: 'Courier New', monospace; font-size: 16px; }
+    .footer-note { font-size: 9px; color: #706F6F; text-align: center; margin-top: auto; line-height: 1.5; }
+
+    @media print {
+      body { background: white; padding: 0; gap: 0; }
+      h1, .instructions { display: none; }
+      .card, .card-back { box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <h1>Credencial del Guardia de Seguridad — Lista para Imprimir</h1>
+
+  <div class="instructions">
+    <strong>Instrucciones:</strong>
+    <ol>
+      <li>Imprime esta credencial (Ctrl+P → Guardar como PDF o imprimir)</li>
+      <li>Recorta la credencial por los bordes de la tarjeta</li>
+      <li>Plastifica para mayor durabilidad (tamaño tarjeta bancaria)</li>
+      <li>Entrega al guardia para su identificación y acceso al sistema</li>
+    </ol>
+  </div>
+
+  <!-- FRENTE DE LA CREDENCIAL -->
+  <div class="card">
+    <div class="left">
+      <div class="header">
+        <div class="logo">U</div>
+        <div>
+          <div class="uni-name">UNIVERSIDAD DE CONTROL</div>
+          <div class="uni-sub">CREDENCIAL DE PERSONAL</div>
+        </div>
+      </div>
+
+      <div class="security-badge">SEGURIDAD</div>
+
+      <div class="photo-row">
+        <div class="photo"><span>JC</span></div>
+        <div class="info">
+          <div class="label">GUARDIA</div>
+          <div class="name">José Manolo Cordonero Flores</div>
+          <div class="cargo">Guardia de Seguridad</div>
+          <div class="asignacion">Asignación: Portón Principal</div>
+        </div>
+      </div>
+
+      <div class="chip"></div>
+      <div class="id-number">GRD-2026-001</div>
+
+      <div class="spacer"></div>
+      <div class="stripe"></div>
+    </div>
+    <div class="right">
+      <div class="hint">CÓDIGO DE<br>IDENTIFICACIÓN</div>
+      <div class="qr-box"><img src="data:image/png;base64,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" alt="QR Guardia" /></div>
+      <div class="estado"><span class="dot"></span>ACTIVO</div>
+    </div>
+  </div>
+
+  <!-- REVERSO DE LA CREDENCIAL (con credenciales de acceso) -->
+  <div class="card-back">
+    <h3>Información de Acceso al Sistema</h3>
+
+    <div class="info-grid">
+      <div class="info-item">
+        <div class="info-label">Nombre Completo</div>
+        <div class="info-value">José Manolo Cordonero Flores</div>
+      </div>
+      <div class="info-item">
+        <div class="info-label">Identificación</div>
+        <div class="info-value" style="font-family: 'Courier New', monospace;">GRD-2026-001</div>
+      </div>
+      <div class="info-item">
+        <div class="info-label">Cargo</div>
+        <div class="info-value">Guardia de Seguridad</div>
+      </div>
+      <div class="info-item">
+        <div class="info-label">Asignación</div>
+        <div class="info-value">Portón Principal</div>
+      </div>
+    </div>
+
+    <div class="credentials-box">
+      <div class="info-grid" style="grid-template-columns: 1fr 1fr;">
+        <div class="info-item">
+          <div class="info-label">Usuario del Sistema</div>
+          <div class="info-value">jose.cordonero</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">Contraseña</div>
+          <div class="info-value">12345</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-note">
+      Esta credencial es personal e intransferible. En caso de pérdida, reportar inmediatamente
+      a la administración. El uso indebido será responsabilidad del titular.<br>
+      Universidad de Control — Departamento de Seguridad — 2026
+    </div>
+  </div>
+
+</body>
+</html>

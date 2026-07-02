@@ -4,9 +4,9 @@ import { db } from '../src/lib/db'
 import bcrypt from 'bcryptjs'
 
 async function main() {
-  const username = 'guardia'
-  const password = 'guardia2026'
-  const nombreCompleto = 'Guardia de Seguridad del Portón'
+  const username = 'jose.cordonero'
+  const password = '12345'
+  const nombreCompleto = 'José Manolo Cordonero Flores'
 
   console.log('🔐 Creando usuario guardia de seguridad...')
   console.log(`   Usuario: ${username}`)
