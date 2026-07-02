@@ -11,13 +11,13 @@ import {
   PieChart, Pie, Cell, Legend,
 } from 'recharts'
 
-const PIE_COLORS = ['#009DD5', '#5AB24B', '#706F6F', '#4DBBE5', '#8FCB82', '#A8A7A7']
+const PIE_COLORS = ['#009DD5', '#5AB24B', '#000000', '#4DBBE5', '#8FCB82', '#000000']
 
 // Paleta corporativa
 const AZUL = '#009DD5'
 const VERDE = '#5AB24B'
-const GRIS = '#706F6F'
-const GRIS_OSCURO = '#4A4949'
+const GRIS = '#000000'
+const GRIS_OSCURO = '#000000'
 
 export function DashboardView() {
   const [stats, setStats] = useState<DashboardStats | null>(null)
@@ -77,10 +77,10 @@ export function DashboardView() {
       {/* Encabezado limpio y espacioso */}
       <div style={{ marginBottom: '2rem', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '1rem' }}>
         <div>
-          <h1 style={{ fontSize: '1.75rem', fontWeight: 600, color: '#2C2C2C', margin: 0, letterSpacing: '-0.025em' }}>
+          <h1 style={{ fontSize: '1.75rem', fontWeight: 600, color: '#000000', margin: 0, letterSpacing: '-0.025em' }}>
             Panel de Control
           </h1>
-          <p style={{ fontSize: '0.875rem', color: '#706F6F', margin: '0.375rem 0 0', textTransform: 'capitalize' }}>
+          <p style={{ fontSize: '0.875rem', color: '#000000', margin: '0.375rem 0 0', textTransform: 'capitalize' }}>
             Resumen de actividad — {periodo}
           </p>
         </div>
@@ -152,14 +152,14 @@ export function DashboardView() {
               <Percent size={22} />
             </div>
             <span style={{
-              fontSize: '0.6875rem', color: '#706F6F', fontWeight: 600,
+              fontSize: '0.6875rem', color: '#000000', fontWeight: 600,
               textTransform: 'uppercase', letterSpacing: '0.08em',
             }}>
               Tasa de Asistencia
             </span>
           </div>
-          <div style={{ fontSize: '2.5rem', fontWeight: 700, color: '#2C2C2C', marginBottom: '0.75rem', lineHeight: 1 }}>
-            {stats.porcentajeAsistencia}<span style={{ fontSize: '1.5rem', color: '#706F6F', marginLeft: '0.125rem' }}>%</span>
+          <div style={{ fontSize: '2.5rem', fontWeight: 700, color: '#000000', marginBottom: '0.75rem', lineHeight: 1 }}>
+            {stats.porcentajeAsistencia}<span style={{ fontSize: '1.5rem', color: '#000000', marginLeft: '0.125rem' }}>%</span>
           </div>
           <div className="progress-bar-track" style={{ height: 6 }}>
             <div
@@ -186,23 +186,23 @@ export function DashboardView() {
         <div className="glass-card" style={{ padding: '1.5rem' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.625rem', marginBottom: '1.5rem' }}>
             <CalendarDays size={18} className="" />
-            <h3 style={{ fontSize: '1rem', fontWeight: 600, color: '#2C2C2C', margin: 0 }}>
+            <h3 style={{ fontSize: '1rem', fontWeight: 600, color: '#000000', margin: 0 }}>
               Asistencia Semanal
             </h3>
-            <span style={{ fontSize: '0.75rem', color: '#706F6F', marginLeft: 'auto' }}>Entradas</span>
+            <span style={{ fontSize: '0.75rem', color: '#000000', marginLeft: 'auto' }}>Entradas</span>
           </div>
           <div style={{ height: 320 }}>
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={stats.asistenciaSemanal}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#F0F2F4" vertical={false} />
-                <XAxis dataKey="dia" stroke="#706F6F" fontSize={11} tickLine={false} axisLine={false} />
-                <YAxis stroke="#706F6F" fontSize={11} allowDecimals={false} tickLine={false} axisLine={false} width={28} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#B0E5F5" vertical={false} />
+                <XAxis dataKey="dia" stroke="#000000" fontSize={11} tickLine={false} axisLine={false} />
+                <YAxis stroke="#000000" fontSize={11} allowDecimals={false} tickLine={false} axisLine={false} width={28} />
                 <Tooltip
                   contentStyle={{
                     background: 'rgba(15, 23, 42, 0.95)',
-                    border: '1px solid #E0E2E5',
+                    border: '1px solid #007BA8',
                     borderRadius: 8,
-                    color: '#2C2C2C',
+                    color: '#000000',
                     fontSize: 12,
                   }}
                   cursor={{ fill: 'rgba(0, 157, 213, 0.08)' }}
@@ -223,12 +223,12 @@ export function DashboardView() {
         <div className="glass-card" style={{ padding: '1.5rem' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.625rem', marginBottom: '1.5rem' }}>
             <GraduationCap size={18} className="" />
-            <h3 style={{ fontSize: '1rem', fontWeight: 600, color: '#2C2C2C', margin: 0 }}>
+            <h3 style={{ fontSize: '1rem', fontWeight: 600, color: '#000000', margin: 0 }}>
               Distribución por Carrera
             </h3>
           </div>
           {stats.distribucionCarreras.length === 0 ? (
-            <div style={{ height: 320, display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#706F6F', fontSize: '0.875rem' }}>
+            <div style={{ height: 320, display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#000000', fontSize: '0.875rem' }}>
               Sin datos disponibles
             </div>
           ) : (
@@ -250,15 +250,15 @@ export function DashboardView() {
                     ))}
                   </Pie>
                   <Legend
-                    wrapperStyle={{ fontSize: 11, color: '#706F6F' }}
-                    formatter={(value) => <span style={{ color: '#706F6F' }}>{value}</span>}
+                    wrapperStyle={{ fontSize: 11, color: '#000000' }}
+                    formatter={(value) => <span style={{ color: '#000000' }}>{value}</span>}
                   />
                   <Tooltip
                     contentStyle={{
                       background: 'rgba(15, 23, 42, 0.95)',
-                      border: '1px solid #E0E2E5',
+                      border: '1px solid #007BA8',
                       borderRadius: 8,
-                      color: '#2C2C2C',
+                      color: '#000000',
                       fontSize: 12,
                     }}
                   />
@@ -274,7 +274,7 @@ export function DashboardView() {
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.625rem' }}>
             <Clock size={18} className="" />
-            <h3 style={{ fontSize: '1rem', fontWeight: 600, color: '#2C2C2C', margin: 0 }}>
+            <h3 style={{ fontSize: '1rem', fontWeight: 600, color: '#000000', margin: 0 }}>
               Últimos Registros de Asistencia
             </h3>
           </div>
@@ -289,7 +289,7 @@ export function DashboardView() {
         </div>
 
         {stats.ultimosRegistros.length === 0 ? (
-          <div style={{ padding: '2.5rem', textAlign: 'center', color: '#706F6F', fontSize: '0.875rem' }}>
+          <div style={{ padding: '2.5rem', textAlign: 'center', color: '#000000', fontSize: '0.875rem' }}>
             No hay registros recientes
           </div>
         ) : (
@@ -308,8 +308,8 @@ export function DashboardView() {
                 {stats.ultimosRegistros.map((r) => (
                   <tr key={r.id}>
                     <td><span className="badge badge-carnet">{r.carnet}</span></td>
-                    <td style={{ color: '#2C2C2C', fontWeight: 500 }}>{r.nombre_completo}</td>
-                    <td style={{ color: '#4A4949' }}>{r.carrera}</td>
+                    <td style={{ color: '#000000', fontWeight: 500 }}>{r.nombre_completo}</td>
+                    <td style={{ color: '#000000' }}>{r.carrera}</td>
                     <td>
                       {r.tipo === 'entrada' ? (
                         <span className="badge badge-entrada" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}>
@@ -321,7 +321,7 @@ export function DashboardView() {
                         </span>
                       )}
                     </td>
-                    <td style={{ fontSize: '0.8125rem', color: '#706F6F', textAlign: 'right', fontFamily: 'Courier New, monospace' }}>
+                    <td style={{ fontSize: '0.8125rem', color: '#000000', textAlign: 'right', fontFamily: 'Courier New, monospace' }}>
                       {formatDateTime(r.fecha_hora)}
                     </td>
                   </tr>
@@ -370,13 +370,13 @@ function KpiCard({ icon, label, value, color, accentLine }: {
           {icon}
         </div>
         <span style={{
-          fontSize: '0.6875rem', color: '#706F6F', fontWeight: 600,
+          fontSize: '0.6875rem', color: '#000000', fontWeight: 600,
           textTransform: 'uppercase', letterSpacing: '0.08em',
         }}>
           {label}
         </span>
       </div>
-      <div style={{ fontSize: '2.5rem', fontWeight: 700, color: '#2C2C2C', lineHeight: 1 }}>
+      <div style={{ fontSize: '2.5rem', fontWeight: 700, color: '#000000', lineHeight: 1 }}>
         {value}
       </div>
     </div>

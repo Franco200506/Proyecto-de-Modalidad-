@@ -21,7 +21,7 @@ interface CredentialCardV2Props {
 const ESTADO_COLORS: Record<string, string> = {
   activo: '#8FCB82',
   suspendido: '#F5A623',
-  inactivo: '#706F6F',
+  inactivo: '#000000',
 }
 
 const ESTADO_LABELS: Record<string, string> = {
@@ -55,7 +55,7 @@ export function CredentialCardV2({ estudiante }: CredentialCardV2Props) {
         height: 340,
         borderRadius: 16,
         background: `linear-gradient(135deg, ${palette.from} 0%, ${palette.to} 100%)`,
-        boxShadow: '0 20px 60px rgba(0, 0, 0, 0.4), 0 0 0 1px #E0E2E5',
+        boxShadow: '0 20px 60px rgba(0, 0, 0, 0.4), 0 0 0 1px #007BA8',
         position: 'relative',
         overflow: 'hidden',
         display: 'flex',
@@ -219,7 +219,7 @@ export function CredentialCardV2({ estudiante }: CredentialCardV2Props) {
         >
           <div style={{
             position: 'absolute', top: '50%', left: 0, right: 0, height: 1,
-            background: '#F0F2F4',
+            background: '#B0E5F5',
           }} />
         </div>
       </div>
@@ -316,7 +316,7 @@ export function CredentialCardV2WithQR({ estudiante, qrDataUrl }: { estudiante: 
         height: 340,
         borderRadius: 16,
         background: `linear-gradient(135deg, ${palette.from} 0%, ${palette.to} 100%)`,
-        boxShadow: '0 20px 60px rgba(0, 0, 0, 0.4), 0 0 0 1px #E0E2E5',
+        boxShadow: '0 20px 60px rgba(0, 0, 0, 0.4), 0 0 0 1px #007BA8',
         position: 'relative',
         overflow: 'hidden',
         display: 'flex',
@@ -422,7 +422,7 @@ export function CredentialCardV2WithQR({ estudiante, qrDataUrl }: { estudiante: 
           background: 'linear-gradient(180deg, #1a1a1a 0%, #0a0a0a 50%, #1a1a1a 100%)',
           position: 'relative',
         }}>
-          <div style={{ position: 'absolute', top: '50%', left: 0, right: 0, height: 1, background: '#F0F2F4' }} />
+          <div style={{ position: 'absolute', top: '50%', left: 0, right: 0, height: 1, background: '#B0E5F5' }} />
         </div>
       </div>
 
@@ -450,7 +450,7 @@ export function CredentialCardV2WithQR({ estudiante, qrDataUrl }: { estudiante: 
             <div style={{
               width: 130, height: 130,
               display: 'flex', alignItems: 'center', justifyContent: 'center',
-              color: '#706F6F', fontSize: 11,
+              color: '#000000', fontSize: 11,
             }}>
               Generando QR...
             </div>
@@ -503,7 +503,7 @@ export function imprimirCredencialV2(estudiante: Estudiante, qrDataUrl: string) 
       <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
-          padding: 40px; background: #2C2C2C;
+          padding: 40px; background: #000000;
           display: flex; justify-content: center; align-items: center;
           min-height: 100vh; font-family: 'Inter', sans-serif;
         }

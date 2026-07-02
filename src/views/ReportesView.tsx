@@ -22,11 +22,11 @@ export function ReportesView() {
 
   return (
     <div style={{ padding: '2rem' }} className="fade-in">
-      <h1 style={{ fontSize: '1.75rem', fontWeight: 600, color: '#2C2C2C', margin: '0 0 0.5rem', display: 'flex', alignItems: 'center', gap: '0.625rem', letterSpacing: '-0.025em' }}>
+      <h1 style={{ fontSize: '1.75rem', fontWeight: 600, color: '#000000', margin: '0 0 0.5rem', display: 'flex', alignItems: 'center', gap: '0.625rem', letterSpacing: '-0.025em' }}>
         <FolderClock size={26} className="" />
         Reportes de Asistencia
       </h1>
-      <p style={{ fontSize: '0.875rem', color: '#706F6F', margin: '0 0 1.5rem' }}>
+      <p style={{ fontSize: '0.875rem', color: '#000000', margin: '0 0 1.5rem' }}>
         Consulta y exporta reportes de asistencia
       </p>
 
@@ -50,7 +50,7 @@ function TabButton({ active, onClick, children, icon }: { active: boolean; onCli
         background: 'transparent',
         border: 'none',
         borderBottom: active ? '2px solid #009DD5' : '2px solid transparent',
-        color: active ? '#009DD5' : '#706F6F',
+        color: active ? '#009DD5' : '#000000',
         fontWeight: 600,
         cursor: 'pointer',
         fontSize: '0.875rem',
@@ -128,22 +128,22 @@ function GeneralReport() {
     <>
       <div className="glass-card" style={{ padding: '1rem', marginBottom: '1rem', display: 'flex', flexWrap: 'wrap', gap: '0.75rem', alignItems: 'end' }}>
         <div>
-          <label style={{ display: 'block', fontSize: '0.75rem', color: '#706F6F', marginBottom: '0.25rem' }}>Fecha Inicio</label>
+          <label style={{ display: 'block', fontSize: '0.75rem', color: '#000000', marginBottom: '0.25rem' }}>Fecha Inicio</label>
           <input type="date" className="input-glass" value={fechaInicio} onChange={(e) => setFechaInicio(e.target.value)} style={{ width: 'auto' }} />
         </div>
         <div>
-          <label style={{ display: 'block', fontSize: '0.75rem', color: '#706F6F', marginBottom: '0.25rem' }}>Fecha Fin</label>
+          <label style={{ display: 'block', fontSize: '0.75rem', color: '#000000', marginBottom: '0.25rem' }}>Fecha Fin</label>
           <input type="date" className="input-glass" value={fechaFin} onChange={(e) => setFechaFin(e.target.value)} style={{ width: 'auto' }} />
         </div>
         <div>
-          <label style={{ display: 'block', fontSize: '0.75rem', color: '#706F6F', marginBottom: '0.25rem' }}>Carrera</label>
+          <label style={{ display: 'block', fontSize: '0.75rem', color: '#000000', marginBottom: '0.25rem' }}>Carrera</label>
           <select className="input-glass" style={{ width: 'auto', minWidth: 180 }} value={carrera} onChange={(e) => setCarrera(e.target.value)}>
             <option value="todas">Todas</option>
             {CARRERAS_DISPONIBLES.map((c) => <option key={c} value={c}>{c}</option>)}
           </select>
         </div>
         <div>
-          <label style={{ display: 'block', fontSize: '0.75rem', color: '#706F6F', marginBottom: '0.25rem' }}>Tipo</label>
+          <label style={{ display: 'block', fontSize: '0.75rem', color: '#000000', marginBottom: '0.25rem' }}>Tipo</label>
           <select className="input-glass" style={{ width: 'auto', minWidth: 140 }} value={tipo} onChange={(e) => setTipo(e.target.value)}>
             <option value="todos">Todos</option>
             <option value="entrada">Entradas</option>
@@ -164,11 +164,11 @@ function GeneralReport() {
 
       <div className="glass-card" style={{ padding: '1.25rem' }}>
         {loading ? (
-          <div style={{ padding: '2rem', textAlign: 'center', color: '#706F6F' }}>
+          <div style={{ padding: '2rem', textAlign: 'center', color: '#000000' }}>
             <RefreshCw size={24} className="spin" style={{ margin: '0 auto' }} />
           </div>
         ) : data.length === 0 ? (
-          <div style={{ padding: '2rem', textAlign: 'center', color: '#706F6F' }}>No hay registros para los filtros seleccionados</div>
+          <div style={{ padding: '2rem', textAlign: 'center', color: '#000000' }}>No hay registros para los filtros seleccionados</div>
         ) : (
           <div style={{ overflowX: 'auto', maxHeight: 480, overflowY: 'auto' }}>
             <table className="custom-table">
@@ -198,7 +198,7 @@ function GeneralReport() {
                         </span>
                       )}
                     </td>
-                    <td style={{ fontSize: '0.8125rem', color: '#706F6F' }}>{formatDateTime(r.fecha_hora)}</td>
+                    <td style={{ fontSize: '0.8125rem', color: '#000000' }}>{formatDateTime(r.fecha_hora)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -266,11 +266,11 @@ function PorcentajeReport() {
     <>
       <div className="glass-card" style={{ padding: '1rem', marginBottom: '1rem', display: 'flex', flexWrap: 'wrap', gap: '0.75rem', alignItems: 'center' }}>
         <div style={{ position: 'relative', flex: '1 1 240px', maxWidth: 400 }}>
-          <Search size={16} style={{ position: 'absolute', left: '0.75rem', top: '50%', transform: 'translateY(-50%)', color: '#706F6F' }} />
+          <Search size={16} style={{ position: 'absolute', left: '0.75rem', top: '50%', transform: 'translateY(-50%)', color: '#000000' }} />
           <input className="input-glass" placeholder="Buscar por carnet, nombre o carrera..." value={search} onChange={(e) => setSearch(e.target.value)} style={{ paddingLeft: '2.25rem' }} />
         </div>
-        <div style={{ fontSize: '0.8125rem', color: '#706F6F' }}>
-          Días de clase totales: <strong style={{ color: '#2C2C2C' }}>{totalDiasClase}</strong>
+        <div style={{ fontSize: '0.8125rem', color: '#000000' }}>
+          Días de clase totales: <strong style={{ color: '#000000' }}>{totalDiasClase}</strong>
         </div>
         <button className="btn-secondary" onClick={load} style={{ display: 'flex', alignItems: 'center', gap: '0.375rem' }}>
           <RefreshCw size={16} className={loading ? 'spin' : ''} /> Recargar
@@ -286,11 +286,11 @@ function PorcentajeReport() {
 
       <div className="glass-card" style={{ padding: '1.25rem' }}>
         {loading ? (
-          <div style={{ padding: '2rem', textAlign: 'center', color: '#706F6F' }}>
+          <div style={{ padding: '2rem', textAlign: 'center', color: '#000000' }}>
             <RefreshCw size={24} className="spin" style={{ margin: '0 auto' }} />
           </div>
         ) : filtered.length === 0 ? (
-          <div style={{ padding: '2rem', textAlign: 'center', color: '#706F6F' }}>No hay estudiantes para mostrar</div>
+          <div style={{ padding: '2rem', textAlign: 'center', color: '#000000' }}>No hay estudiantes para mostrar</div>
         ) : (
           <div style={{ overflowX: 'auto', maxHeight: 480, overflowY: 'auto' }}>
             <table className="custom-table">
@@ -312,14 +312,14 @@ function PorcentajeReport() {
                     <td>{r.nombre_completo}</td>
                     <td>{r.carrera}</td>
                     <td><span className={`badge badge-${r.estado}`}>{r.estado}</span></td>
-                    <td style={{ textAlign: 'center', fontWeight: 600, color: '#2C2C2C' }}>{r.asistencias}</td>
-                    <td style={{ textAlign: 'center', color: '#706F6F' }}>{r.totalDiasClase}</td>
+                    <td style={{ textAlign: 'center', fontWeight: 600, color: '#000000' }}>{r.asistencias}</td>
+                    <td style={{ textAlign: 'center', color: '#000000' }}>{r.totalDiasClase}</td>
                     <td>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                         <div className="progress-bar-track" style={{ flex: 1 }}>
                           <div className="progress-bar-fill" style={{ width: `${Math.min(r.porcentaje, 100)}%`, background: porcentajeColor(r.porcentaje) }} />
                         </div>
-                        <span style={{ fontWeight: 600, color: '#2C2C2C', fontSize: '0.8125rem', minWidth: 40, textAlign: 'right' }}>{r.porcentaje}%</span>
+                        <span style={{ fontWeight: 600, color: '#000000', fontSize: '0.8125rem', minWidth: 40, textAlign: 'right' }}>{r.porcentaje}%</span>
                       </div>
                     </td>
                   </tr>

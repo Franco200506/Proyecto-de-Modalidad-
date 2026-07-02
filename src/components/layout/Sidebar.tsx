@@ -24,8 +24,9 @@ const GUARDIA_ITEMS: NavItem[] = [
 // Paleta corporativa
 const AZUL = '#009DD5'
 const AZUL_OSCURO = '#007BA8'
-const GRIS = '#706F6F'
-const GRIS_OSCURO = '#4A4949'
+const AZUL_CLARO = '#4DBBE5'
+const VERDE = '#5AB24B'
+const NEGRO = '#000000'
 
 export function Sidebar() {
   const { user, hasRole } = useAuth()
@@ -41,8 +42,8 @@ export function Sidebar() {
       style={{
         width: 260,
         height: '100%',
-        background: '#FFFFFF',
-        borderRight: '1px solid #E0E2E5',
+        background: AZUL,
+        borderRight: `2px solid ${VERDE}`,
         display: 'flex',
         flexDirection: 'column',
         flexShrink: 0,
@@ -52,25 +53,26 @@ export function Sidebar() {
       <div
         style={{
           padding: '1.5rem 1.25rem',
-          borderBottom: '1px solid #E0E2E5',
+          borderBottom: `1px solid ${AZUL_OSCURO}`,
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
           <div
             style={{
               width: 40, height: 40, borderRadius: 10,
-              background: `linear-gradient(135deg, ${AZUL}, ${AZUL_OSCURO})`,
+              background: VERDE,
               display: 'flex', alignItems: 'center', justifyContent: 'center',
-              boxShadow: '0 4px 12px rgba(0, 157, 213, 0.25)',
+              boxShadow: '0 4px 12px rgba(90, 178, 75, 0.4)',
+              border: `2px solid ${NEGRO}`,
             }}
           >
-            <ShieldCheck size={22} color="white" />
+            <ShieldCheck size={22} color={NEGRO} />
           </div>
           <div>
-            <div style={{ fontWeight: 700, fontSize: '0.9375rem', color: GRIS_OSCURO, lineHeight: 1.2 }}>
+            <div style={{ fontWeight: 700, fontSize: '0.9375rem', color: NEGRO, lineHeight: 1.2 }}>
               Control de Asistencia
             </div>
-            <div style={{ fontSize: '0.6875rem', color: GRIS, marginTop: 2 }}>
+            <div style={{ fontSize: '0.6875rem', color: NEGRO, marginTop: 2, fontWeight: 600 }}>
               Universidad
             </div>
           </div>
@@ -86,7 +88,7 @@ export function Sidebar() {
                 fontSize: '0.6875rem',
                 textTransform: 'uppercase',
                 letterSpacing: '0.08em',
-                color: GRIS,
+                color: NEGRO,
                 fontWeight: 700,
                 padding: '0 0.75rem',
                 marginBottom: '0.5rem',
@@ -118,7 +120,7 @@ export function Sidebar() {
                 fontSize: '0.6875rem',
                 textTransform: 'uppercase',
                 letterSpacing: '0.08em',
-                color: GRIS,
+                color: NEGRO,
                 fontWeight: 700,
                 padding: '0 0.75rem',
                 marginBottom: '0.5rem',
@@ -148,9 +150,10 @@ export function Sidebar() {
       <div
         style={{
           padding: '0.75rem 1.25rem',
-          borderTop: '1px solid #E0E2E5',
+          borderTop: `1px solid ${AZUL_OSCURO}`,
           fontSize: '0.6875rem',
-          color: GRIS,
+          color: NEGRO,
+          fontWeight: 600,
         }}
       >
         v1.0.0 (2026)

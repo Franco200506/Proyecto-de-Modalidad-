@@ -294,3 +294,74 @@ Stage Summary:
   * Misma jerarquía tipográfica y espaciado
 - Badge "Zona de Seguridad" añadido para identificar el área del guardia
 - Lint: pasa sin errores
+
+---
+Task ID: paleta-azul-verde-negro
+Agent: Super Z (main agent)
+Task: Cambiar toda la parte blanca a azul, los botones a verde y las letras a negro en todo el proyecto.
+
+Work Log:
+- globals.css reescrito completamente con la nueva paleta:
+  * --background: #009DD5 (azul corporativo, antes #F5F7FA gris claro)
+  * --card: #4DBBE5 (azul claro, antes #FFFFFF blanco)
+  * --popover: #4DBBE5 (azul claro)
+  * --foreground: #000000 (negro, antes #2C2C2C gris oscuro)
+  * --primary: #5AB24B (verde corporativo, antes #009DD5 azul)
+  * --sidebar: #009DD5 (azul, antes #FFFFFF blanco)
+  * --sidebar-foreground: #000000 (negro)
+  * --sidebar-accent: #4DBBE5 (azul claro)
+  * --border: #007BA8 (azul oscuro)
+  * --input: #B0E5F5 (azul muy claro)
+  * --ring: #5AB24B (verde)
+- Botones actualizados:
+  * .btn-primary: background #5AB24B (verde), color #000000 (negro), hover #3F8A33 (verde oscuro)
+  * .btn-secondary: background #B0E5F5 (azul muy claro), color #000000, border #007BA8
+  * .btn-success: background #5AB24B (verde), color #000000
+  * .btn-danger: background #DC3545 (rojo), color #FFFFFF (blanco para contraste)
+- Inputs: background #B0E5F5 (azul muy claro), color #000000, focus border verde
+- Badges: todos con texto negro, bordes del color temático
+- Tablas: cabeceras con background verde (#5AB24B) y texto negro, filas con hover azul claro
+- Sidebar links: activo con background verde (#5AB24B), hover azul claro
+- Scrollbar: thumb verde, track azul oscuro
+- Reemplazo masivo en todas las vistas y componentes:
+  * #FFFFFF (blanco) → #4DBBE5 (azul claro)
+  * #F5F7FA (gris claro) → #009DD5 (azul)
+  * #F0F2F4 (gris) → #B0E5F5 (azul muy claro)
+  * #E0E2E5, #D0D3D6, #E8EAEC, #E8EAEA (grises claros) → #007BA8 (azul oscuro)
+  * #2C2C2C, #4A4949, #706F6F, #A8A7A7 (grises oscuros) → #000000 (negro)
+- LoginView reescrito:
+  * Fondo: gradiente azul (#009DD5 → #007BA8)
+  * Banda lateral verde
+  * Card: background azul claro (#4DBBE5), borde verde
+  * Logo circular: background verde, icono negro, borde verde oscuro
+  * Botón "Ingresar": verde con texto negro
+  * Credenciales actualizadas: jose.cordonero / 12345
+- Sidebar reescrito:
+  * Fondo: azul (#009DD5), borde derecho verde
+  * Logo: cuadrado verde con icono negro
+  * Links activos: background verde, texto negro
+  * Links hover: azul claro
+- Header reescrito:
+  * Fondo: azul, borde inferior verde
+  * Texto negro, icono GraduationCap negro
+  * Badge de rol con texto negro
+- Footer: fondo azul, texto negro
+- Verificación con Agent Browser:
+  * Login: fondo azul gradiente, card azul claro, botón verde, texto negro
+  * Dashboard admin: fondo azul, tarjetas azul claro, KPIs con números negros, botones verdes
+  * Sidebar: azul con secciones, links con texto negro, activo verde
+  * Header: azul con texto negro
+  * Vista guardia: misma paleta, historial con tabla (cabeceras verdes, texto negro)
+  * Botones CSV y Exportar Word visibles (verde y azul claro respectivamente)
+
+Stage Summary:
+- Paleta aplicada en TODO el proyecto:
+  * Fondos: azul (#009DD5) y azul claro (#4DBBE5) — reemplazan el blanco
+  * Botones: verde (#5AB24B) — reemplazan el azul
+  * Texto: negro (#000000) — reemplaza todos los grises
+  * Bordes: azul oscuro (#007BA8)
+  * Inputs: azul muy claro (#B0E5F5)
+- Contraste verificada: negro sobre azul y azul claro es legible
+- Lint: pasa sin errores
+- Dev server: sin errores de runtime
+- Capturas: login-azul-verde-negro.png, dashboard-azul-verde-negro.png, guardia-azul-verde-negro.png

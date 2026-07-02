@@ -4,9 +4,10 @@ import { GraduationCap, LogOut } from 'lucide-react'
 
 // Paleta corporativa
 const AZUL = '#009DD5'
+const AZUL_OSCURO = '#007BA8'
+const AZUL_CLARO = '#4DBBE5'
 const VERDE = '#5AB24B'
-const GRIS = '#706F6F'
-const GRIS_OSCURO = '#4A4949'
+const NEGRO = '#000000'
 
 export function Header() {
   const { user, logout } = useAuth()
@@ -18,8 +19,8 @@ export function Header() {
     <header
       style={{
         height: 70,
-        background: '#FFFFFF',
-        borderBottom: '1px solid #E0E2E5',
+        background: AZUL,
+        borderBottom: `2px solid ${VERDE}`,
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'space-between',
@@ -28,12 +29,12 @@ export function Header() {
       }}
     >
       <div style={{ display: 'flex', alignItems: 'center', gap: '0.625rem' }}>
-        <GraduationCap size={24} style={{ color: AZUL }} />
+        <GraduationCap size={24} style={{ color: NEGRO }} />
         <h1
           style={{
             fontSize: '1.125rem',
             fontWeight: 700,
-            color: GRIS_OSCURO,
+            color: NEGRO,
             margin: 0,
           }}
         >
@@ -43,7 +44,7 @@ export function Header() {
 
       <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.625rem' }}>
-          <span style={{ fontSize: '0.875rem', color: GRIS_OSCURO, fontWeight: 500 }}>
+          <span style={{ fontSize: '0.875rem', color: NEGRO, fontWeight: 700 }}>
             {user.nombre_completo}
           </span>
           <span className={rolBadgeClass}>{user.rol}</span>

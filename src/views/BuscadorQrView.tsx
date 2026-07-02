@@ -182,11 +182,11 @@ export function BuscadorQrView() {
   return (
     <div style={{ padding: '2rem', maxWidth: 720, margin: '0 auto' }} className="fade-in">
       {/* Encabezado */}
-      <h1 style={{ fontSize: '1.75rem', fontWeight: 600, color: '#2C2C2C', margin: '0 0 0.5rem', display: 'flex', alignItems: 'center', gap: '0.625rem', letterSpacing: '-0.025em' }}>
+      <h1 style={{ fontSize: '1.75rem', fontWeight: 600, color: '#000000', margin: '0 0 0.5rem', display: 'flex', alignItems: 'center', gap: '0.625rem', letterSpacing: '-0.025em' }}>
         <QrCode size={26} className="" />
         Generador de Carnet por Carnet
       </h1>
-      <p style={{ fontSize: '0.875rem', color: '#706F6F', margin: '0 0 2rem' }}>
+      <p style={{ fontSize: '0.875rem', color: '#000000', margin: '0 0 2rem' }}>
         Ingresa el carnet del estudiante para generar su credencial. Si el carnet no existe, se abrirá un formulario para registrar al estudiante.
       </p>
 
@@ -200,7 +200,7 @@ export function BuscadorQrView() {
             textTransform: 'uppercase',
             letterSpacing: '0.08em',
             fontWeight: 600,
-            color: '#706F6F',
+            color: '#000000',
             marginBottom: '0.625rem',
           }}
         >
@@ -251,7 +251,7 @@ export function BuscadorQrView() {
           </button>
         </div>
 
-        <div style={{ fontSize: '0.75rem', color: '#706F6F', marginTop: '0.625rem' }}>
+        <div style={{ fontSize: '0.75rem', color: '#000000', marginTop: '0.625rem' }}>
           Se acepta cualquier formato de carnet (con o sin barra, con o sin letras, solo números, etc.)
         </div>
       </div>
@@ -266,15 +266,15 @@ export function BuscadorQrView() {
             flexDirection: 'column',
             alignItems: 'center',
             justifyContent: 'center',
-            color: '#4A4949',
+            color: '#000000',
             textAlign: 'center',
           }}
         >
           <QrCode size={56} style={{ opacity: 0.4, marginBottom: '1rem' }} />
-          <div style={{ fontSize: '0.9375rem', color: '#706F6F', fontWeight: 500 }}>
+          <div style={{ fontSize: '0.9375rem', color: '#000000', fontWeight: 500 }}>
             Ingresa un carnet para generar la credencial
           </div>
-          <div style={{ fontSize: '0.8125rem', color: '#4A4949', marginTop: '0.375rem' }}>
+          <div style={{ fontSize: '0.8125rem', color: '#000000', marginTop: '0.375rem' }}>
             Si el carnet no existe, se abrirá un formulario para registrar al estudiante
           </div>
         </div>
@@ -296,7 +296,7 @@ export function BuscadorQrView() {
                 {state.message}
               </div>
               {state.hint && (
-                <div style={{ fontSize: '0.875rem', color: '#706F6F', lineHeight: 1.5 }}>
+                <div style={{ fontSize: '0.875rem', color: '#000000', lineHeight: 1.5 }}>
                   {state.hint}
                 </div>
               )}
@@ -342,7 +342,7 @@ export function BuscadorQrView() {
                 textTransform: 'uppercase',
                 letterSpacing: '0.08em',
                 fontWeight: 600,
-                color: '#706F6F',
+                color: '#000000',
                 marginBottom: '0.875rem',
               }}
             >
@@ -395,13 +395,13 @@ export function BuscadorQrView() {
                 alignItems: 'center',
               }}
             >
-              <h3 style={{ margin: 0, fontSize: '1.125rem', fontWeight: 700, color: '#2C2C2C', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+              <h3 style={{ margin: 0, fontSize: '1.125rem', fontWeight: 700, color: '#000000', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                 <UserPlus size={18} className="" />
                 Nuevo Estudiante
               </h3>
               <button
                 onClick={() => !createLoading && cancelarCreacion()}
-                style={{ background: 'none', border: 'none', color: '#706F6F', cursor: 'pointer' }}
+                style={{ background: 'none', border: 'none', color: '#000000', cursor: 'pointer' }}
               >
                 <X size={20} />
               </button>
@@ -454,7 +454,7 @@ export function BuscadorQrView() {
                     disabled
                     style={{ fontFamily: 'Courier New, monospace', opacity: 0.7 }}
                   />
-                  <div style={{ fontSize: '0.6875rem', color: '#706F6F', marginTop: '0.25rem' }}>
+                  <div style={{ fontSize: '0.6875rem', color: '#000000', marginTop: '0.25rem' }}>
                     No editable
                   </div>
                 </Field>
@@ -588,7 +588,7 @@ export function BuscadorQrView() {
 function Field({ label, children, full }: { label: string; children: React.ReactNode; full?: boolean }) {
   return (
     <div style={{ gridColumn: full ? '1 / -1' : undefined }}>
-      <label style={{ display: 'block', fontSize: '0.8125rem', color: '#4A4949', marginBottom: '0.375rem', fontWeight: 500 }}>
+      <label style={{ display: 'block', fontSize: '0.8125rem', color: '#000000', marginBottom: '0.375rem', fontWeight: 500 }}>
         {label}
       </label>
       {children}

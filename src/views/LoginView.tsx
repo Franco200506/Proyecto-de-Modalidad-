@@ -7,9 +7,10 @@ import { ShieldCheck, User, Lock, AlertTriangle, Loader2 } from 'lucide-react'
 // Paleta corporativa
 const AZUL = '#009DD5'
 const AZUL_OSCURO = '#007BA8'
+const AZUL_CLARO = '#4DBBE5'
 const VERDE = '#5AB24B'
-const GRIS = '#706F6F'
-const GRIS_OSCURO = '#4A4949'
+const VERDE_OSCURO = '#3F8A33'
+const NEGRO = '#000000'
 
 export function LoginView() {
   const { login, user } = useAuth()
@@ -60,18 +61,6 @@ export function LoginView() {
         overflow: 'hidden',
       }}
     >
-      {/* Patrón decorativo de fondo */}
-      <div
-        style={{
-          position: 'absolute',
-          top: 0, left: 0, right: 0, bottom: 0,
-          backgroundImage: `
-            radial-gradient(circle at 20% 30%, rgba(255,255,255,0.08) 0%, transparent 40%),
-            radial-gradient(circle at 80% 70%, rgba(90, 178, 75, 0.15) 0%, transparent 40%)
-          `,
-        }}
-      />
-
       {/* Banda decorativa lateral verde */}
       <div
         style={{
@@ -90,9 +79,10 @@ export function LoginView() {
           padding: '2.5rem',
           position: 'relative',
           zIndex: 1,
-          background: '#FFFFFF',
+          background: AZUL_CLARO,
           borderRadius: 16,
-          boxShadow: '0 20px 60px rgba(0, 0, 0, 0.3)',
+          boxShadow: '0 20px 60px rgba(0, 0, 0, 0.4)',
+          border: `2px solid ${VERDE}`,
         }}
       >
         {/* Header */}
@@ -103,19 +93,20 @@ export function LoginView() {
               height: 72,
               margin: '0 auto 1rem',
               borderRadius: '50%',
-              background: `linear-gradient(135deg, ${AZUL}, ${AZUL_OSCURO})`,
+              background: VERDE,
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              boxShadow: '0 8px 25px rgba(0, 157, 213, 0.4)',
+              boxShadow: '0 8px 25px rgba(90, 178, 75, 0.5)',
+              border: `3px solid ${VERDE_OSCURO}`,
             }}
           >
-            <ShieldCheck size={36} color="white" />
+            <ShieldCheck size={36} color={NEGRO} />
           </div>
-          <h2 style={{ fontSize: '1.5rem', fontWeight: 700, color: GRIS_OSCURO, marginBottom: '0.5rem' }}>
+          <h2 style={{ fontSize: '1.5rem', fontWeight: 700, color: NEGRO, marginBottom: '0.5rem' }}>
             Control de Asistencia
           </h2>
-          <p style={{ fontSize: '0.875rem', color: GRIS }}>
+          <p style={{ fontSize: '0.875rem', color: NEGRO, fontWeight: 500 }}>
             Inicia sesión para acceder al sistema
           </p>
         </div>
@@ -123,16 +114,17 @@ export function LoginView() {
         {error && (
           <div
             style={{
-              background: 'rgba(220, 53, 69, 0.08)',
-              border: '1px solid rgba(220, 53, 69, 0.3)',
+              background: 'rgba(220, 53, 69, 0.15)',
+              border: '1px solid #DC3545',
               borderRadius: 8,
               padding: '0.75rem 1rem',
               marginBottom: '1rem',
               display: 'flex',
               alignItems: 'center',
               gap: '0.5rem',
-              color: '#B02A37',
+              color: NEGRO,
               fontSize: '0.875rem',
+              fontWeight: 600,
             }}
           >
             <AlertTriangle size={16} />
@@ -143,15 +135,15 @@ export function LoginView() {
         <form onSubmit={onSubmit}>
           <div style={{ marginBottom: '1rem' }}>
             <label style={{
-              display: 'block', fontSize: '0.8125rem', color: GRIS_OSCURO,
-              marginBottom: '0.375rem', fontWeight: 600,
+              display: 'block', fontSize: '0.8125rem', color: NEGRO,
+              marginBottom: '0.375rem', fontWeight: 700,
             }}>
               Usuario
             </label>
             <div style={{ position: 'relative' }}>
               <User
                 size={16}
-                style={{ position: 'absolute', left: '0.75rem', top: '50%', transform: 'translateY(-50%)', color: GRIS }}
+                style={{ position: 'absolute', left: '0.75rem', top: '50%', transform: 'translateY(-50%)', color: NEGRO }}
               />
               <input
                 type="text"
@@ -168,15 +160,15 @@ export function LoginView() {
 
           <div style={{ marginBottom: '1.5rem' }}>
             <label style={{
-              display: 'block', fontSize: '0.8125rem', color: GRIS_OSCURO,
-              marginBottom: '0.375rem', fontWeight: 600,
+              display: 'block', fontSize: '0.8125rem', color: NEGRO,
+              marginBottom: '0.375rem', fontWeight: 700,
             }}>
               Contraseña
             </label>
             <div style={{ position: 'relative' }}>
               <Lock
                 size={16}
-                style={{ position: 'absolute', left: '0.75rem', top: '50%', transform: 'translateY(-50%)', color: GRIS }}
+                style={{ position: 'absolute', left: '0.75rem', top: '50%', transform: 'translateY(-50%)', color: NEGRO }}
               />
               <input
                 type="password"
@@ -212,17 +204,18 @@ export function LoginView() {
           style={{
             marginTop: '1.5rem',
             paddingTop: '1.25rem',
-            borderTop: '1px solid #E0E2E5',
+            borderTop: `1px solid ${AZUL_OSCURO}`,
             fontSize: '0.75rem',
-            color: GRIS,
+            color: NEGRO,
             textAlign: 'center',
+            fontWeight: 500,
           }}
         >
           <div style={{ marginBottom: '0.25rem' }}>
-            <strong style={{ color: GRIS_OSCURO }}>Admin:</strong> admin / adminpassword
+            <strong>Admin:</strong> admin / adminpassword
           </div>
           <div>
-            <strong style={{ color: GRIS_OSCURO }}>Guardia:</strong> guardia / guardiapassword
+            <strong>Guardia:</strong> jose.cordonero / 12345
           </div>
         </div>
       </div>

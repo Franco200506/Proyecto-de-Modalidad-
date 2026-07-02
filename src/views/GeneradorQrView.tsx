@@ -68,12 +68,12 @@ export function GeneradorQrView() {
     <div style={{ padding: '2rem' }} className="fade-in">
       <div
         onClick={() => setView('admin-estudiantes')}
-        style={{ display: 'inline-flex', alignItems: 'center', gap: '0.375rem', color: '#706F6F', cursor: 'pointer', fontSize: '0.875rem', marginBottom: '1rem' }}
+        style={{ display: 'inline-flex', alignItems: 'center', gap: '0.375rem', color: '#000000', cursor: 'pointer', fontSize: '0.875rem', marginBottom: '1rem' }}
       >
         <ArrowLeft size={16} /> Volver a Estudiantes
       </div>
 
-      <h1 style={{ fontSize: '1.75rem', fontWeight: 600, color: '#2C2C2C', margin: '0 0 1.5rem', display: 'flex', alignItems: 'center', gap: '0.625rem', letterSpacing: '-0.025em' }}>
+      <h1 style={{ fontSize: '1.75rem', fontWeight: 600, color: '#000000', margin: '0 0 1.5rem', display: 'flex', alignItems: 'center', gap: '0.625rem', letterSpacing: '-0.025em' }}>
         <QrCode size={26} className="" />
         Generador de Códigos QR
       </h1>
@@ -84,10 +84,10 @@ export function GeneradorQrView() {
         </div>
 
         <div className="glass-card" style={{ padding: '1.75rem' }}>
-          <h3 style={{ margin: '0 0 1rem', fontSize: '1.125rem', fontWeight: 600, color: '#2C2C2C' }}>
+          <h3 style={{ margin: '0 0 1rem', fontSize: '1.125rem', fontWeight: 600, color: '#000000' }}>
             Información del QR
           </h3>
-          <p style={{ fontSize: '0.875rem', color: '#706F6F', lineHeight: 1.6, marginBottom: '1rem' }}>
+          <p style={{ fontSize: '0.875rem', color: '#000000', lineHeight: 1.6, marginBottom: '1rem' }}>
             Este código QR contiene el identificador único del estudiante ({estudiante.carnet}). Al ser escaneado por el lector de QR del sistema, se registrará automáticamente la entrada o salida del estudiante según corresponda.
           </p>
           <div
@@ -107,20 +107,20 @@ export function GeneradorQrView() {
           </div>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-            <div style={{ fontSize: '0.6875rem', textTransform: 'uppercase', letterSpacing: '0.08em', color: '#706F6F', fontWeight: 600, marginBottom: '0.25rem' }}>
+            <div style={{ fontSize: '0.6875rem', textTransform: 'uppercase', letterSpacing: '0.08em', color: '#000000', fontWeight: 600, marginBottom: '0.25rem' }}>
               Datos del estudiante
             </div>
-            <div style={{ fontSize: '0.875rem', color: '#4A4949' }}>
-              <strong style={{ color: '#2C2C2C' }}>Nombre:</strong> {estudiante.nombre} {estudiante.apellido}
+            <div style={{ fontSize: '0.875rem', color: '#000000' }}>
+              <strong style={{ color: '#000000' }}>Nombre:</strong> {estudiante.nombre} {estudiante.apellido}
             </div>
-            <div style={{ fontSize: '0.875rem', color: '#4A4949' }}>
-              <strong style={{ color: '#2C2C2C' }}>Carrera:</strong> {estudiante.carrera}
+            <div style={{ fontSize: '0.875rem', color: '#000000' }}>
+              <strong style={{ color: '#000000' }}>Carrera:</strong> {estudiante.carrera}
             </div>
-            <div style={{ fontSize: '0.875rem', color: '#4A4949' }}>
-              <strong style={{ color: '#2C2C2C' }}>Carnet:</strong> <span style={{ fontFamily: 'Courier New, monospace', color: '#4DBBE5' }}>{estudiante.carnet}</span>
+            <div style={{ fontSize: '0.875rem', color: '#000000' }}>
+              <strong style={{ color: '#000000' }}>Carnet:</strong> <span style={{ fontFamily: 'Courier New, monospace', color: '#4DBBE5' }}>{estudiante.carnet}</span>
             </div>
-            <div style={{ fontSize: '0.875rem', color: '#4A4949' }}>
-              <strong style={{ color: '#2C2C2C' }}>Estado:</strong> <span className={`badge badge-${estudiante.estado}`} style={{ marginLeft: '0.25rem' }}>{estudiante.estado}</span>
+            <div style={{ fontSize: '0.875rem', color: '#000000' }}>
+              <strong style={{ color: '#000000' }}>Estado:</strong> <span className={`badge badge-${estudiante.estado}`} style={{ marginLeft: '0.25rem' }}>{estudiante.estado}</span>
             </div>
           </div>
 

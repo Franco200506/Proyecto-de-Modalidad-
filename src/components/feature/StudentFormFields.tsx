@@ -73,7 +73,7 @@ export function PhotoUploader({ value, onChange, disabled }: PhotoUploaderProps)
   return (
     <div>
       <label style={{
-        display: 'block', fontSize: '0.8125rem', color: '#4A4949',
+        display: 'block', fontSize: '0.8125rem', color: '#000000',
         marginBottom: '0.375rem', fontWeight: 500,
       }}>
         Foto del estudiante
@@ -93,7 +93,7 @@ export function PhotoUploader({ value, onChange, disabled }: PhotoUploaderProps)
           {value ? (
             <img src={value} alt="Preview" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
           ) : (
-            <User size={28} style={{ color: '#4A4949' }} />
+            <User size={28} style={{ color: '#000000' }} />
           )}
         </div>
 
@@ -144,7 +144,7 @@ export function PhotoUploader({ value, onChange, disabled }: PhotoUploaderProps)
               {error}
             </div>
           )}
-          <div style={{ fontSize: '0.6875rem', color: '#706F6F', marginTop: '0.375rem' }}>
+          <div style={{ fontSize: '0.6875rem', color: '#000000', marginTop: '0.375rem' }}>
             JPG, PNG o WebP. Máx 2MB. Se recorta a cuadrado 200x200.
           </div>
         </div>
@@ -164,7 +164,7 @@ export function ColorPicker({ value, onChange, disabled }: ColorPickerProps) {
   return (
     <div>
       <label style={{
-        display: 'block', fontSize: '0.8125rem', color: '#4A4949',
+        display: 'block', fontSize: '0.8125rem', color: '#000000',
         marginBottom: '0.375rem', fontWeight: 500,
       }}>
         Color de la tarjeta
@@ -203,8 +203,8 @@ export function ColorPicker({ value, onChange, disabled }: ColorPickerProps) {
           )
         })}
       </div>
-      <div style={{ fontSize: '0.6875rem', color: '#706F6F', marginTop: '0.375rem' }}>
-        Color seleccionado: <strong style={{ color: '#4A4949' }}>
+      <div style={{ fontSize: '0.6875rem', color: '#000000', marginTop: '0.375rem' }}>
+        Color seleccionado: <strong style={{ color: '#000000' }}>
           {COLORES_TARJETA.find((c) => c.value === current)?.label}
         </strong>
       </div>
