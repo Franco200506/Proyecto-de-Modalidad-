@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Credencial TEST-2026-0001</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      padding: 40px; background: #F5F7FA;
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+      min-height: 100vh; font-family: 'Inter', sans-serif; gap: 32px;
+    }
+    h1 { color: #4A4949; font-size: 18px; font-weight: 600; }
+    .instructions {
+      background: white; border: 1px solid #E0E2E5; border-radius: 12px;
+      padding: 20px 24px; max-width: 540px; font-size: 14px; color: #706F6F; line-height: 1.6;
+    }
+    .instructions strong { color: #009DD5; }
+    .instructions ol { margin: 8px 0 0 20px; }
+    .instructions li { margin-bottom: 4px; }
+
+    .card {
+      width: 540px; height: 340px; border-radius: 16px;
+      background: linear-gradient(135deg, #009DD5 0%, #007BA8 100%);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.15), 0 0 0 1px rgba(0,0,0,0.05);
+      position: relative; overflow: hidden; display: flex; color: white;
+    }
+    .card::before {
+      content: ''; position: absolute;
+      top: -50%; right: -20%; width: 60%; height: 200%;
+      background: radial-gradient(circle, rgba(255,255,255,0.04) 0%, transparent 70%);
+      transform: rotate(-15deg);
+    }
+    .left { width: 324px; padding: 24px 20px 0 24px; display: flex; flex-direction: column; position: relative; z-index: 1; }
+    .header { display: flex; align-items: center; gap: 8px; margin-bottom: 16px; }
+    .logo {
+      width: 30px; height: 30px; border-radius: 50%;
+      background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.25);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      font-size: 14px;
+    }
+    .uni-name { font-size: 9px; font-weight: 700; letter-spacing: 0.1em; }
+    .uni-sub { font-size: 8px; color: rgba(255,255,255,0.6); letter-spacing: 0.05em; }
+    .photo-row { display: flex; gap: 12px; margin-bottom: 14px; align-items: flex-start; }
+    .photo {
+      width: 72px; height: 72px; border-radius: 8px; overflow: hidden; flex-shrink: 0;
+      background: rgba(255,255,255,0.15);
+      border: 2px solid rgba(255,255,255,0.3);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .photo span { font-size: 26px; font-weight: 700; color: white; letter-spacing: 0.05em; }
+    .info { flex: 1; min-width: 0; }
+    .label { font-size: 9px; font-weight: 600; color: rgba(255,255,255,0.5); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 2px; }
+    .name { font-size: 19px; font-weight: 700; line-height: 1.15; margin-bottom: 4px; word-break: break-word; }
+    .carrera { font-size: 11px; font-weight: 500; color: rgba(255,255,255,0.8); line-height: 1.3; }
+    .chip {
+      width: 40px; height: 30px; border-radius: 5px;
+      background: linear-gradient(135deg, #FFD700 0%, #b8860b 50%, #FFD700 100%);
+      margin-bottom: 12px; position: relative;
+      box-shadow: inset 0 1px 2px rgba(255,255,255,0.3), inset 0 -1px 2px rgba(0,0,0,0.3);
+    }
+    .chip::before, .chip::after { content: ''; position: absolute; background: rgba(0,0,0,0.2); }
+    .chip::before { top: 50%; left: 0; right: 0; height: 1px; }
+    .chip::after { top: 0; bottom: 0; left: 50%; width: 1px; }
+    .carnet { font-size: 15px; font-weight: 500; font-family: 'Courier New', monospace; color: #4DBBE5; letter-spacing: 0.15em; margin-bottom: 4px; }
+    .spacer { flex: 1; }
+    .stripe { height: 24px; margin: 0 -24px; background: linear-gradient(180deg, #1a1a1a 0%, #0a0a0a 50%, #1a1a1a 100%); position: relative; }
+    .stripe::after { content: ''; position: absolute; top: 50%; left: 0; right: 0; height: 1px; background: rgba(255,255,255,0.04); }
+    .right { width: 216px; padding: 24px 20px 20px 12px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; position: relative; z-index: 1; }
+    .hint { font-size: 8px; font-weight: 600; color: rgba(255,255,255,0.5); letter-spacing: 0.12em; text-transform: uppercase; text-align: center; line-height: 1.4; }
+    .qr-box { background: white; padding: 10px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
+    .qr-box img { width: 130px; height: 130px; display: block; }
+    .estado {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 14px; border-radius: 12px;
+      background: #5AB24B22; border: 1px solid #5AB24B55;
+      color: #5AB24B; font-size: 10px; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+    }
+    .estado .dot { width: 6px; height: 6px; border-radius: 50%; background: #5AB24B; }
+    @media print {
+      body { background: white; padding: 0; gap: 0; }
+      h1, .instructions { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <h1>Credencial de Prueba — Lista para Imprimir y Escanear</h1>
+
+  <div class="instructions">
+    <strong>Instrucciones para probar el lector QR del guardia:</strong>
+    <ol>
+      <li>Imprime esta credencial (Ctrl+P → Guardar como PDF o imprimir)</li>
+      <li>Inicia sesión en el sistema como <strong>guardia</strong> (guardia / guardiapassword)</li>
+      <li>Ve a "Escanear QR" en el sidebar (Portón Principal)</li>
+      <li>Permite el acceso a la cámara</li>
+      <li>Apunta la cámara al código QR de esta credencial</li>
+      <li>Verifica que se registre la entrada y aparezca en el historial</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <div class="left">
+      <div class="header">
+        <div class="logo">U</div>
+        <div>
+          <div class="uni-name">UNIVERSIDAD DE CONTROL</div>
+          <div class="uni-sub">CREDENCIAL ESTUDIANTIL</div>
+        </div>
+      </div>
+      <div class="photo-row">
+        <div class="photo"><span>CM</span></div>
+        <div class="info">
+          <div class="label">ESTUDIANTE</div>
+          <div class="name">Carlos Mendoza</div>
+          <div class="carrera">Ingeniería de Sistemas</div>
+        </div>
+      </div>
+      <div class="chip"></div>
+      <div class="carnet">TEST-2026-0001</div>
+      <div class="spacer"></div>
+      <div class="stripe"></div>
+    </div>
+    <div class="right">
+      <div class="hint">ESCANEAR PARA<br>REGISTRAR ASISTENCIA</div>
+      <div class="qr-box"><img src="data:image/png;base64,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" alt="QR" /></div>
+      <div class="estado"><span class="dot"></span>ACTIVO</div>
+    </div>
+  </div>
+
+  <script>
+    // Auto-imprimir al cargar (opcional, descomenta si quieres)
+    // window.onload = () => setTimeout(() => window.print(), 500);
+  </script>
+</body>
+</html>
