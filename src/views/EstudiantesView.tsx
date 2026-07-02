@@ -302,7 +302,7 @@ export function EstudiantesView() {
             </div>
             <div style={{ padding: '1.5rem' }}>
               {formError && (
-                <div style={{ background: 'rgba(239, 68, 68, 0.1)', border: '1px solid rgba(220, 53, 69, 0.3)', borderRadius: 8, padding: '0.625rem 0.875rem', marginBottom: '1rem', color: '#E57373', fontSize: '0.8125rem' }}>
+                <div style={{ background: 'rgba(220, 53, 69, 0.1)', border: '1px solid rgba(220, 53, 69, 0.3)', borderRadius: 8, padding: '0.625rem 0.875rem', marginBottom: '1rem', color: '#E57373', fontSize: '0.8125rem' }}>
                   {formError}
                 </div>
               )}

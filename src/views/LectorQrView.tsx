@@ -2,6 +2,8 @@
 /**
  * LectorQrView — Vista principal del guardia de seguridad del portón principal.
  *
+ * Paleta corporativa: Azul #009DD5, Verde #5AB24B, Gris #706F6F
+ *
  * Características:
  * 1. Lector de códigos QR en tiempo real con cámara
  * 2. Historial en vivo de los estudiantes que van registrando asistencia
@@ -16,14 +18,19 @@ import type { Estudiante, Asistencia } from '@/lib/types'
 import {
   ScanLine, CheckCircle, XCircle, Clock, RefreshCw, LogOut, User,
   Download, Search, Users, LogIn, ArrowDownToLine, ArrowUpFromLine,
-  FileText, Loader2,
+  FileText, Loader2, ShieldCheck,
 } from 'lucide-react'
 
-// Paleta corporativa
+// Paleta corporativa de la universidad
 const AZUL = '#009DD5'
+const AZUL_OSCURO = '#007BA8'
+const AZUL_CLARO = '#4DBBE5'
 const VERDE = '#5AB24B'
+const VERDE_OSCURO = '#3F8A33'
 const GRIS = '#706F6F'
 const GRIS_OSCURO = '#4A4949'
+const GRIS_CLARO = '#A8A7A7'
+const ROJO = '#DC3545'
 
 // Carga dinámica de html5-qrcode
 let Html5QrcodeScanner: any = null
@@ -69,6 +76,9 @@ export function LectorQrView() {
   const [exportingWord, setExportingWord] = useState(false)
 
   const hoy = new Date().toISOString().slice(0, 10)
+  const fechaFormateada = new Date().toLocaleDateString('es-ES', {
+    day: '2-digit', month: 'long', year: 'numeric',
+  })
 
   // Cargar historial del día
   const cargarHistorial = useCallback(async () => {
@@ -77,7 +87,6 @@ export function LectorQrView() {
         `/api/asistencias/reportes/general?fechaInicio=${hoy}&fechaFin=${hoy}`
       )
       setHistorial(res)
-      // Calcular estadísticas
       const entradas = res.filter(r => r.tipo === 'entrada').length
       const salidas = res.filter(r => r.tipo === 'salida').length
       setStats({ entradas, salidas, total: res.length })
@@ -88,7 +97,6 @@ export function LectorQrView() {
     }
   }, [hoy])
 
-  // Cargar historial al montar
   useEffect(() => {
     cargarHistorial()
   }, [cargarHistorial])
@@ -100,7 +108,6 @@ export function LectorQrView() {
       if (parsed?.carnet) return { carnet: String(parsed.carnet) }
       return null
     } catch {
-      // Aceptar cualquier texto como carnet (flexibilidad)
       const trimmed = qrData.trim()
       if (trimmed.length >= 1) return { carnet: trimmed }
       return null
@@ -123,9 +130,7 @@ export function LectorQrView() {
       gain.connect(ctx.destination)
       osc.start(ctx.currentTime)
       osc.stop(ctx.currentTime + 0.15)
-    } catch {
-      // ignore
-    }
+    } catch {}
   }
 
   // Procesar asistencia
@@ -141,15 +146,12 @@ export function LectorQrView() {
         title: 'ASISTENCIA REGISTRADA',
         asistencia,
       })
-      // Recargar historial tras cada registro exitoso
       await cargarHistorial()
     } catch (err: any) {
       let estudianteInfo: Estudiante | undefined
       try {
         estudianteInfo = await apiFetch<Estudiante>(`/api/estudiantes?carnet=${encodeURIComponent(carnet)}`)
-      } catch {
-        // student not found
-      }
+      } catch {}
       setResult({
         type: 'error',
         title: 'ACCESO DENEGADO',
@@ -195,7 +197,7 @@ export function LectorQrView() {
         )
         scanner.render(
           (text: string) => onScanSuccess(text),
-          (err: any) => { /* per-frame decode failures, ignore */ }
+          (err: any) => {}
         )
         scannerRef.current = scanner
         setScanning(true)
@@ -225,12 +227,7 @@ export function LectorQrView() {
   function exportarCSV() {
     const headers = ['Carnet', 'Nombre', 'Apellido', 'Carrera', 'Tipo', 'Método', 'Fecha y Hora']
     const rows = historialFiltrado.map(r => [
-      r.carnet,
-      r.nombre,
-      r.apellido,
-      r.carrera,
-      r.tipo,
-      r.metodo,
+      r.carnet, r.nombre, r.apellido, r.carrera, r.tipo, r.metodo,
       new Date(r.fecha_hora).toLocaleString('es-ES'),
     ])
     const csv = [headers, ...rows]
@@ -254,9 +251,7 @@ export function LectorQrView() {
       const res = await fetch(`/api/reportes/historial-word?fecha=${hoy}`, {
         headers: token ? { Authorization: `Bearer ${token}` } : {},
       })
-      if (!res.ok) {
-        throw new Error('Error generando reporte Word')
-      }
+      if (!res.ok) throw new Error('Error generando reporte Word')
       const blob = await res.blob()
       const url = URL.createObjectURL(blob)
       const a = document.createElement('a')
@@ -291,36 +286,56 @@ export function LectorQrView() {
   })
 
   return (
-    <div style={{ padding: '1.5rem' }} className="fade-in">
-      {/* Encabezado */}
-      <div style={{ marginBottom: '1.5rem', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '1rem' }}>
+    <div style={{ padding: '2rem' }} className="fade-in">
+      {/* Encabezado con badge de seguridad */}
+      <div style={{ marginBottom: '2rem', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '1rem' }}>
         <div>
-          <h1 style={{ fontSize: '1.75rem', fontWeight: 700, color: GRIS_OSCURO, margin: 0, display: 'flex', alignItems: 'center', gap: '0.625rem' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.625rem', marginBottom: '0.5rem' }}>
+            <div style={{
+              display: 'inline-flex', alignItems: 'center', gap: '0.375rem',
+              padding: '0.25rem 0.75rem', borderRadius: 12,
+              background: `${VERDE}15`, border: `1px solid ${VERDE}33`,
+              color: VERDE_OSCURO, fontSize: '0.6875rem', fontWeight: 700,
+              textTransform: 'uppercase', letterSpacing: '0.08em',
+            }}>
+              <ShieldCheck size={12} />
+              Zona de Seguridad
+            </div>
+          </div>
+          <h1 style={{ fontSize: '1.75rem', fontWeight: 600, color: GRIS_OSCURO, margin: 0, display: 'flex', alignItems: 'center', gap: '0.625rem', letterSpacing: '-0.025em' }}>
             <ScanLine size={28} style={{ color: AZUL }} />
             Portón Principal — Lector QR
           </h1>
-          <p style={{ fontSize: '0.875rem', color: GRIS, margin: '0.375rem 0 0' }}>
-            Escanea el código QR del estudiante para registrar su entrada o salida
+          <p style={{ fontSize: '0.875rem', color: GRIS, margin: '0.375rem 0 0', textTransform: 'capitalize' }}>
+            Control de acceso — {fechaFormateada}
           </p>
         </div>
+        <button
+          className="btn-secondary"
+          onClick={cargarHistorial}
+          style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', padding: '0.625rem 1.125rem' }}
+        >
+          <RefreshCw size={16} className={loadingHist ? 'spin' : ''} />
+          <span style={{ fontSize: '0.875rem' }}>Actualizar</span>
+        </button>
       </div>
 
-      {/* Estadísticas rápidas del día */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '1rem', marginBottom: '1.5rem' }}>
+      {/* Estadísticas rápidas del día — estilo KPI con línea de acento */}
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1.5rem', marginBottom: '2rem' }}>
         <StatCard
-          icon={<ArrowDownToLine size={20} />}
+          icon={<ArrowDownToLine size={22} />}
           label="Entradas Hoy"
           value={stats.entradas}
           color={VERDE}
         />
         <StatCard
-          icon={<ArrowUpFromLine size={20} />}
+          icon={<ArrowUpFromLine size={22} />}
           label="Salidas Hoy"
           value={stats.salidas}
           color={AZUL}
         />
         <StatCard
-          icon={<Users size={20} />}
+          icon={<Users size={22} />}
           label="Total Registros"
           value={stats.total}
           color={GRIS}
@@ -328,15 +343,28 @@ export function LectorQrView() {
       </div>
 
       {/* Grid principal: escáner + resultado */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr)', gap: '1rem', marginBottom: '1.5rem' }} className="lector-grid">
+      <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr)', gap: '1.5rem', marginBottom: '2rem' }} className="lector-grid">
         {/* Scanner card */}
-        <div className="glass-card" style={{ padding: '1.25rem' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.625rem', marginBottom: '1rem' }}>
-            <span className={`pulse-indicator ${scanning ? '' : 'inactive'}`} />
-            <span style={{ fontSize: '0.875rem', color: GRIS_OSCURO, fontWeight: 600 }}>
-              {scanning ? 'Escáner activo' : 'Escáner detenido'}
-            </span>
+        <div className="glass-card" style={{ padding: '1.5rem', position: 'relative', overflow: 'hidden' }}>
+          {/* Línea de acento superior */}
+          <div style={{
+            position: 'absolute', top: 0, left: 0, right: 0, height: 3,
+            background: `linear-gradient(90deg, ${AZUL}, ${AZUL_CLARO})`,
+          }} />
+          {/* Header del escáner */}
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.25rem' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.625rem' }}>
+              <span className={`pulse-indicator ${scanning ? '' : 'inactive'}`} />
+              <span style={{
+                fontSize: '0.6875rem', color: GRIS, fontWeight: 700,
+                textTransform: 'uppercase', letterSpacing: '0.08em',
+              }}>
+                {scanning ? 'Escáner Activo' : 'Escáner Detenido'}
+              </span>
+            </div>
+            <ScanLine size={18} style={{ color: AZUL }} />
           </div>
+          {/* Contenedor del lector */}
           <div
             id="reader"
             ref={containerRef}
@@ -347,10 +375,10 @@ export function LectorQrView() {
               style={{
                 marginTop: '1rem',
                 padding: '0.625rem 0.875rem',
-                background: 'rgba(230, 126, 34, 0.1)',
-                border: '1px solid rgba(230, 126, 34, 0.3)',
+                background: `${AZUL}15`,
+                border: `1px solid ${AZUL}33`,
                 borderRadius: 8,
-                color: '#B5720F',
+                color: AZUL_OSCURO,
                 fontSize: '0.8125rem',
                 display: 'flex',
                 alignItems: 'center',
@@ -366,39 +394,66 @@ export function LectorQrView() {
         <div
           className="glass-card"
           style={{
-            padding: '1.25rem',
+            padding: '1.5rem',
+            position: 'relative',
+            overflow: 'hidden',
             borderColor: result?.type === 'success'
-              ? 'rgba(90, 178, 75, 0.4)'
+              ? `${VERDE}66`
               : result?.type === 'error'
-              ? 'rgba(220, 53, 69, 0.4)'
+              ? `${ROJO}66`
               : '#E0E2E5',
             background: result?.type === 'success'
-              ? 'rgba(90, 178, 75, 0.04)'
+              ? `${VERDE}08`
               : result?.type === 'error'
-              ? 'rgba(220, 53, 69, 0.04)'
+              ? `${ROJO}08`
               : '#FFFFFF',
           }}
         >
+          {/* Línea de acento superior según resultado */}
+          <div style={{
+            position: 'absolute', top: 0, left: 0, right: 0, height: 3,
+            background: result?.type === 'success'
+              ? `linear-gradient(90deg, ${VERDE}, ${VERDE_OSCURO})`
+              : result?.type === 'error'
+              ? `linear-gradient(90deg, ${ROJO}, #B02A37)`
+              : `linear-gradient(90deg, ${GRIS}, ${GRIS_CLARO})`,
+          }} />
           {!result ? (
             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', minHeight: 320, color: GRIS }}>
-              <ScanLine size={48} style={{ marginBottom: '0.75rem', opacity: 0.4 }} />
-              <div style={{ fontSize: '0.9375rem', fontWeight: 500, color: GRIS_OSCURO }}>Esperando Escaneo</div>
-              <div style={{ fontSize: '0.8125rem', marginTop: '0.25rem', color: GRIS }}>
-                Apunta la cámara al código QR del estudiante
+              <div style={{
+                width: 64, height: 64, borderRadius: 16,
+                background: `${GRIS}15`,
+                display: 'flex', alignItems: 'center', justifyContent: 'center',
+                marginBottom: '1rem',
+              }}>
+                <ScanLine size={32} style={{ color: GRIS_CLARO }} />
+              </div>
+              <div style={{ fontSize: '0.9375rem', fontWeight: 600, color: GRIS_OSCURO }}>Esperando Escaneo</div>
+              <div style={{ fontSize: '0.8125rem', marginTop: '0.375rem', color: GRIS, textAlign: 'center', maxWidth: 280 }}>
+                Apunta la cámara al código QR del estudiante para registrar su asistencia
               </div>
             </div>
           ) : result.type === 'success' ? (
             <div className="slide-in" style={{ minHeight: 320 }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.625rem', marginBottom: '1rem' }}>
-                <CheckCircle size={28} style={{ color: VERDE }} />
-                <span style={{ fontSize: '1.125rem', fontWeight: 700, color: VERDE }}>{result.title}</span>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.625rem', marginBottom: '1.25rem' }}>
+                <div style={{
+                  width: 40, height: 40, borderRadius: 10,
+                  background: `${VERDE}15`,
+                  display: 'flex', alignItems: 'center', justifyContent: 'center',
+                }}>
+                  <CheckCircle size={24} style={{ color: VERDE }} />
+                </div>
+                <span style={{ fontSize: '1.125rem', fontWeight: 700, color: VERDE_OSCURO }}>{result.title}</span>
               </div>
               {result.asistencia && (
-                <div style={{ background: 'rgba(0, 157, 213, 0.05)', borderRadius: 12, padding: '1rem', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem', fontSize: '0.875rem' }}>
+                <div style={{
+                  background: `${AZUL}08`, borderRadius: 12, padding: '1.25rem',
+                  display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem',
+                }}>
                   <InfoRow label="Estudiante" value={result.asistencia.estudiante ? `${result.asistencia.estudiante.nombre} ${result.asistencia.estudiante.apellido}` : 'N/A'} />
                   <InfoRow label="Carnet" value={result.asistencia.carnet} mono />
                   <InfoRow label="Carrera" value={result.asistencia.estudiante?.carrera || 'N/A'} />
-                  <InfoRow label="Registro tipo" value={result.asistencia.tipo} badge={result.asistencia.tipo === 'entrada' ? 'badge-entrada' : 'badge-salida'} />
+                  <InfoRow label="Tipo de Registro" value={result.asistencia.tipo} badge={result.asistencia.tipo === 'entrada' ? 'badge-entrada' : 'badge-salida'} />
                   <InfoRow label="Hora" value={new Date(result.asistencia.fecha_hora).toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true })} />
                   <InfoRow label="Método" value={result.asistencia.metodo.toUpperCase()} badge={result.asistencia.metodo === 'qr' ? 'badge-qr' : 'badge-manual'} />
                 </div>
@@ -407,7 +462,7 @@ export function LectorQrView() {
                 <button
                   className="btn-secondary"
                   onClick={registrarSalidaManual}
-                  style={{ width: '100%', marginTop: '1rem', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.375rem' }}
+                  style={{ width: '100%', marginTop: '1.25rem', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem' }}
                 >
                   <LogOut size={16} /> Registrar Salida Manualmente
                 </button>
@@ -415,22 +470,40 @@ export function LectorQrView() {
             </div>
           ) : (
             <div className="slide-in" style={{ minHeight: 320 }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.625rem', marginBottom: '1rem' }}>
-                <XCircle size={28} style={{ color: '#DC3545' }} />
-                <span style={{ fontSize: '1.125rem', fontWeight: 700, color: '#DC3545' }}>{result.title}</span>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.625rem', marginBottom: '1.25rem' }}>
+                <div style={{
+                  width: 40, height: 40, borderRadius: 10,
+                  background: `${ROJO}15`,
+                  display: 'flex', alignItems: 'center', justifyContent: 'center',
+                }}>
+                  <XCircle size={24} style={{ color: ROJO }} />
+                </div>
+                <span style={{ fontSize: '1.125rem', fontWeight: 700, color: ROJO }}>{result.title}</span>
               </div>
-              <div style={{ background: 'rgba(220, 53, 69, 0.08)', border: '1px solid rgba(220, 53, 69, 0.3)', borderRadius: 8, padding: '0.75rem 1rem', color: '#B02A37', fontSize: '0.875rem', marginBottom: '1rem' }}>
+              <div style={{
+                background: `${ROJO}08`, border: `1px solid ${ROJO}33`,
+                borderRadius: 8, padding: '0.875rem 1rem',
+                color: '#B02A37', fontSize: '0.875rem', marginBottom: '1rem',
+              }}>
                 {result.message}
               </div>
               {result.estudiante && (
-                <div style={{ background: 'rgba(0, 157, 213, 0.05)', borderRadius: 12, padding: '1rem', fontSize: '0.875rem' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.375rem', color: GRIS, marginBottom: '0.5rem' }}>
-                    <User size={14} /> Información del estudiante
+                <div style={{
+                  background: `${AZUL}08`, borderRadius: 12, padding: '1.25rem',
+                }}>
+                  <div style={{
+                    display: 'flex', alignItems: 'center', gap: '0.375rem',
+                    color: GRIS, marginBottom: '0.75rem',
+                    fontSize: '0.6875rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em',
+                  }}>
+                    <User size={12} /> Información del Estudiante
                   </div>
-                  <InfoRow label="Estudiante" value={`${result.estudiante.nombre} ${result.estudiante.apellido}`} />
-                  <InfoRow label="Carnet" value={result.estudiante.carnet} mono />
-                  <InfoRow label="Carrera" value={result.estudiante.carrera} />
-                  <InfoRow label="Estado" value={result.estudiante.estado} badge={`badge-${result.estudiante.estado}`} />
+                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
+                    <InfoRow label="Estudiante" value={`${result.estudiante.nombre} ${result.estudiante.apellido}`} />
+                    <InfoRow label="Carnet" value={result.estudiante.carnet} mono />
+                    <InfoRow label="Carrera" value={result.estudiante.carrera} />
+                    <InfoRow label="Estado" value={result.estudiante.estado} badge={`badge-${result.estudiante.estado}`} />
+                  </div>
                 </div>
               )}
             </div>
@@ -439,18 +512,21 @@ export function LectorQrView() {
       </div>
 
       {/* Historial del día */}
-      <div className="glass-card" style={{ padding: '1.5rem' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem', flexWrap: 'wrap', gap: '0.75rem' }}>
+      <div className="glass-card" style={{ padding: '1.75rem' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem', flexWrap: 'wrap', gap: '0.75rem' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.625rem' }}>
             <Clock size={18} style={{ color: AZUL }} />
             <h3 style={{ margin: 0, fontSize: '1rem', fontWeight: 700, color: GRIS_OSCURO }}>
               Historial de Hoy
             </h3>
-            <span style={{ fontSize: '0.75rem', color: GRIS, background: '#F0F2F4', padding: '0.125rem 0.5rem', borderRadius: 12 }}>
-              {historial.length} registros
+            <span style={{
+              fontSize: '0.75rem', color: GRIS, background: '#F0F2F4',
+              padding: '0.25rem 0.625rem', borderRadius: 12, fontWeight: 600,
+            }}>
+              {historial.length} {historial.length === 1 ? 'registro' : 'registros'}
             </span>
           </div>
-          <div style={{ display: 'flex', gap: '0.5rem', flex: 1, maxWidth: 500 }}>
+          <div style={{ display: 'flex', gap: '0.5rem', flex: 1, maxWidth: 540 }}>
             <div style={{ position: 'relative', flex: 1 }}>
               <Search size={16} style={{ position: 'absolute', left: '0.75rem', top: '50%', transform: 'translateY(-50%)', color: GRIS }} />
               <input
@@ -562,6 +638,7 @@ export function LectorQrView() {
   )
 }
 
+// StatCard con estilo KPI (igual que el dashboard del admin)
 function StatCard({ icon, label, value, color }: {
   icon: React.ReactNode
   label: string
@@ -569,26 +646,33 @@ function StatCard({ icon, label, value, color }: {
   color: string
 }) {
   return (
-    <div className="glass-card" style={{ padding: '1.25rem', display: 'flex', alignItems: 'center', gap: '0.875rem' }}>
-      <div
-        style={{
-          width: 44, height: 44, borderRadius: 10,
-          background: `${color}15`,
-          border: `1px solid ${color}33`,
-          display: 'flex', alignItems: 'center', justifyContent: 'center',
-          color,
-          flexShrink: 0,
-        }}
-      >
-        {icon}
-      </div>
-      <div>
-        <div style={{ fontSize: '1.5rem', fontWeight: 700, color: GRIS_OSCURO, lineHeight: 1 }}>
-          {value}
+    <div className="glass-card" style={{ padding: '1.75rem', position: 'relative', overflow: 'hidden' }}>
+      {/* Línea de acento inferior */}
+      <div style={{
+        position: 'absolute', bottom: 0, left: 0, right: 0, height: 2,
+        background: `linear-gradient(90deg, ${color}, transparent)`,
+      }} />
+      <div style={{ display: 'flex', alignItems: 'center', gap: '0.875rem', marginBottom: '1rem' }}>
+        <div
+          style={{
+            width: 48, height: 48, borderRadius: 12,
+            background: `${color}14`,
+            border: `1px solid ${color}33`,
+            display: 'flex', alignItems: 'center', justifyContent: 'center',
+            color,
+          }}
+        >
+          {icon}
         </div>
-        <div style={{ fontSize: '0.6875rem', color: GRIS, marginTop: '0.25rem', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+        <span style={{
+          fontSize: '0.6875rem', color: GRIS, fontWeight: 600,
+          textTransform: 'uppercase', letterSpacing: '0.08em',
+        }}>
           {label}
-        </div>
+        </span>
+      </div>
+      <div style={{ fontSize: '2.5rem', fontWeight: 700, color: GRIS_OSCURO, lineHeight: 1 }}>
+        {value}
       </div>
     </div>
   )
@@ -597,11 +681,18 @@ function StatCard({ icon, label, value, color }: {
 function InfoRow({ label, value, mono, badge }: { label: string; value: string; mono?: boolean; badge?: string }) {
   return (
     <div>
-      <div style={{ fontSize: '0.6875rem', textTransform: 'uppercase', letterSpacing: '0.05em', color: GRIS, marginBottom: '0.25rem', fontWeight: 600 }}>{label}</div>
+      <div style={{
+        fontSize: '0.6875rem', textTransform: 'uppercase', letterSpacing: '0.05em',
+        color: GRIS, marginBottom: '0.375rem', fontWeight: 600,
+      }}>
+        {label}
+      </div>
       {badge ? (
         <span className={`badge ${badge}`}>{value}</span>
       ) : (
-        <div style={{ fontWeight: 500, color: GRIS_OSCURO, fontFamily: mono ? 'Courier New, monospace' : undefined }}>{value}</div>
+        <div style={{ fontWeight: 500, color: GRIS_OSCURO, fontFamily: mono ? 'Courier New, monospace' : undefined, fontSize: '0.875rem' }}>
+          {value}
+        </div>
       )}
     </div>
   )

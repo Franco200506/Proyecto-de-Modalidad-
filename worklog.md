@@ -233,3 +233,64 @@ Stage Summary:
 - Credencial HTML con frente y reverso, lista para imprimir y plastificar
 - QR del guardia generado como PNG independiente
 - Reportes Word muestran el nombre del guardia correctamente
+
+---
+Task ID: paleta-guardia-pulido-final
+Agent: Super Z (main agent)
+Task: Aplicar la misma paleta corporativa y nivel de pulido visual de la vista del administrador a la vista del guardia.
+
+Work Log:
+- Limpieza masiva de colores residuales en TODA la app:
+  * Reemplazados todos los rgba(59, 130, 246, X) → rgba(0, 157, 213, X) [azul corporativo]
+  * Reemplazados todos los rgba(16, 185, 129, X) → rgba(90, 178, 75, X) [verde corporativo]
+  * Reemplazados todos los rgba(239, 68, 68, X) → rgba(220, 53, 69, X) [rojo]
+  * Reemplazados todos los rgba(245, 158, 11, X) → rgba(230, 126, 34, X) [naranja]
+  * Reemplazados todos los rgba(100, 116, 139, X) → rgba(112, 111, 111, X) [gris corporativo]
+  * Verificado con grep: 0 residuales de la paleta anterior
+- DashboardView: corregidos los accentLine residuales (rgba(59, 130, 246, 0.4) → rgba(0, 157, 213, 0.4), etc.)
+- LectorQrView rediseñado completamente con el mismo nivel de pulido que el dashboard del admin:
+  * Constantes de paleta ampliadas: AZUL, AZUL_OSCURO, AZUL_CLARO, VERDE, VERDE_OSCURO, GRIS, GRIS_OSCURO, GRIS_CLARO, ROJO
+  * Encabezado con badge "Zona de Seguridad" en verde (icono ShieldCheck)
+  * Título con icono ScanLine en azul + subtítulo con fecha formateada en español
+  * Botón "Actualizar" secundario en la esquina derecha (igual que el dashboard)
+  * 3 StatCards rediseñadas con el MISMO estilo que los KPIs del admin:
+    - Padding 1.75rem, número 2.5rem, icono en contenedor 48x48 con border-radius 12px
+    - Línea de acento inferior con gradiente del color temático
+    - Etiquetas en mayúsculas con tracking amplio (uppercase, letterSpacing 0.08em)
+  * Panel del escáner con:
+    - Línea de acento superior en gradiente azul (igual que las tarjetas del admin)
+    - Header con indicador pulsante + etiqueta "ESCÁNER ACTIVO" en mayúsculas
+    - Icono ScanLine en azul en la esquina derecha
+  * Panel de resultado rediseñado:
+    - Línea de acento superior que cambia de color según el resultado (verde/rojo/gris)
+    - Placeholder con icono en contenedor 64x64 (igual que el dashboard)
+    - Resultado de éxito: icono CheckCircle en contenedor verde 40x40
+    - Resultado de error: icono XCircle en contenedor rojo 40x40
+    - Info del estudiante en grid 2x2 con fondo azul translúcido
+  * Historial con:
+    - Contador de registros con badge gris
+    - Botones: Recargar (secundario), CSV (secundario), Exportar Word (primario con icono FileText)
+    - Tabla con la misma estructura que las del admin
+  * Padding general aumentado de 1.5rem a 2rem (consistencia con dashboard)
+  * Gap entre secciones aumentado a 1.5rem y 2rem (consistencia con dashboard)
+- Verificación con Agent Browser:
+  * Login con jose.cordonero / 12345: exitoso
+  * Badge "ZONA DE SEGURIDAD" visible en verde
+  * Título "Portón Principal — Lector QR" con icono azul
+  * Subtítulo "Control De Acceso — 02 De Julio De 2026"
+  * 3 KPIs con etiquetas en mayúsculas: ENTRADAS HOY (1), SALIDAS HOY (0), TOTAL REGISTROS (1)
+  * Panel del escáner con "ESCÁNER ACTIVO" e indicador pulsante verde
+  * Panel de resultado con placeholder "Esperando Escaneo"
+  * Historial con 1 registro (TEST-2026-0001, Mendoza Carlos, ENTRADA)
+  * Botones CSV y Exportar Word visibles y funcionales
+- Captura: guardia-paleta-mejorada.png
+
+Stage Summary:
+- Paleta corporativa 100% aplicada en TODA la app (cero residuales)
+- Vista del guardia ahora tiene el mismo nivel de pulido visual que el dashboard del admin:
+  * Mismos paddings (2rem), gaps (1.5-2rem), y estructura de tarjetas
+  * Mismo estilo de KPIs con líneas de acento y etiquetas en mayúsculas
+  * Mismos colores corporativos (azul #009DD5, verde #5AB24B, gris #706F6F)
+  * Misma jerarquía tipográfica y espaciado
+- Badge "Zona de Seguridad" añadido para identificar el área del guardia
+- Lint: pasa sin errores

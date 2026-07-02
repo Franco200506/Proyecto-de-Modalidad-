@@ -286,7 +286,7 @@ export function BuscadorQrView() {
           style={{
             padding: '1.75rem',
             borderColor: 'rgba(220, 53, 69, 0.3)',
-            background: 'rgba(239, 68, 68, 0.05)',
+            background: 'rgba(220, 53, 69, 0.05)',
           }}
         >
           <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.875rem' }}>
@@ -432,7 +432,7 @@ export function BuscadorQrView() {
               {createError && (
                 <div
                   style={{
-                    background: 'rgba(239, 68, 68, 0.1)',
+                    background: 'rgba(220, 53, 69, 0.1)',
                     border: '1px solid rgba(220, 53, 69, 0.3)',
                     borderRadius: 8,
                     padding: '0.625rem 0.875rem',

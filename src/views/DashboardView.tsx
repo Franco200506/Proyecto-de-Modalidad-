@@ -108,21 +108,21 @@ export function DashboardView() {
           label="Total Estudiantes"
           value={stats.totalEstudiantes}
           color="#009DD5"
-          accentLine="rgba(59, 130, 246, 0.4)"
+          accentLine="rgba(0, 157, 213, 0.4)"
         />
         <KpiCard
           icon={<UserCheck size={22} />}
           label="Presentes Hoy"
           value={stats.presentesHoy}
           color="#5AB24B"
-          accentLine="rgba(16, 185, 129, 0.4)"
+          accentLine="rgba(90, 178, 75, 0.4)"
         />
         <KpiCard
           icon={<UserX size={22} />}
           label="Ausentes Hoy"
           value={stats.ausentesHoy}
           color="#DC3545"
-          accentLine="rgba(239, 68, 68, 0.4)"
+          accentLine="rgba(220, 53, 69, 0.4)"
         />
 
         {/* KPI Tasa de Asistencia con barra de progreso */}
@@ -143,8 +143,8 @@ export function DashboardView() {
             <div
               style={{
                 width: 48, height: 48, borderRadius: 12,
-                background: 'rgba(245, 158, 11, 0.12)',
-                border: '1px solid rgba(245, 158, 11, 0.2)',
+                background: 'rgba(230, 126, 34, 0.12)',
+                border: '1px solid rgba(230, 126, 34, 0.2)',
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
                 color: '#E67E22',
               }}
@@ -205,11 +205,11 @@ export function DashboardView() {
                     color: '#2C2C2C',
                     fontSize: 12,
                   }}
-                  cursor={{ fill: 'rgba(59, 130, 246, 0.08)' }}
+                  cursor={{ fill: 'rgba(0, 157, 213, 0.08)' }}
                 />
                 <Bar
                   dataKey="cantidad"
-                  fill="rgba(59, 130, 246, 0.5)"
+                  fill="rgba(0, 157, 213, 0.5)"
                   stroke="#009DD5"
                   strokeWidth={1.5}
                   radius={[6, 6, 0, 0]}

@@ -107,12 +107,12 @@ export function AsistenciaRapidaView() {
           </div>
 
           {error && (
-            <div style={{ background: 'rgba(239, 68, 68, 0.1)', border: '1px solid rgba(220, 53, 69, 0.3)', borderRadius: 8, padding: '0.625rem 0.875rem', marginBottom: '1rem', color: '#E57373', fontSize: '0.875rem', display: 'flex', alignItems: 'center', gap: '0.375rem' }}>
+            <div style={{ background: 'rgba(220, 53, 69, 0.1)', border: '1px solid rgba(220, 53, 69, 0.3)', borderRadius: 8, padding: '0.625rem 0.875rem', marginBottom: '1rem', color: '#E57373', fontSize: '0.875rem', display: 'flex', alignItems: 'center', gap: '0.375rem' }}>
               <XCircle size={16} /> {error}
             </div>
           )}
           {success && (
-            <div style={{ background: 'rgba(16, 185, 129, 0.1)', border: '1px solid rgba(90, 178, 75, 0.3)', borderRadius: 8, padding: '0.625rem 0.875rem', marginBottom: '1rem', color: '#8FCB82', fontSize: '0.875rem', display: 'flex', alignItems: 'center', gap: '0.375rem' }}>
+            <div style={{ background: 'rgba(90, 178, 75, 0.1)', border: '1px solid rgba(90, 178, 75, 0.3)', borderRadius: 8, padding: '0.625rem 0.875rem', marginBottom: '1rem', color: '#8FCB82', fontSize: '0.875rem', display: 'flex', alignItems: 'center', gap: '0.375rem' }}>
               <CheckCircle size={16} /> {success}
             </div>
           )}
@@ -154,7 +154,7 @@ export function AsistenciaRapidaView() {
                       border: '1px solid rgba(255, 255, 255, 0.1)', borderRadius: 8,
                       padding: '0.625rem 1.25rem', fontWeight: 600, cursor: 'pointer', transition: 'all 0.2s',
                     }}
-                    onMouseEnter={(e) => { (e.currentTarget as HTMLButtonElement).style.borderColor = 'rgba(245, 158, 11, 0.5)'; (e.currentTarget as HTMLButtonElement).style.color = '#F5A623' }}
+                    onMouseEnter={(e) => { (e.currentTarget as HTMLButtonElement).style.borderColor = 'rgba(230, 126, 34, 0.5)'; (e.currentTarget as HTMLButtonElement).style.color = '#F5A623' }}
                     onMouseLeave={(e) => { (e.currentTarget as HTMLButtonElement).style.borderColor = 'rgba(255, 255, 255, 0.1)'; (e.currentTarget as HTMLButtonElement).style.color = '#2C2C2C' }}
                   >
                     <LogOut size={16} /> Registrar Salida
