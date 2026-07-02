@@ -8,12 +8,13 @@
  * 1. Lector de códigos QR en tiempo real con cámara
  * 2. Historial en vivo de los estudiantes que van registrando asistencia
  * 3. Estadísticas rápidas del día (entradas, salidas, total)
- * 4. Exportación del historial del día a CSV
+ * 4. Exportación del historial del día a Excel (.xlsx) con plantilla profesional
  * 5. Exportación del historial del día a Word (.docx)
  * 6. Búsqueda/filtrado del historial
  */
 import { useEffect, useRef, useState, useCallback } from 'react'
 import { apiFetch, getToken } from '@/lib/api-client'
+import { useAuth } from '@/context/AuthContext'
 import type { Estudiante, Asistencia } from '@/lib/types'
 import {
   ScanLine, CheckCircle, XCircle, Clock, RefreshCw, LogOut, User,
@@ -62,6 +63,7 @@ interface HistorialItem {
 }
 
 export function LectorQrView() {
+  const { user } = useAuth()
   const scannerRef = useRef<any>(null)
   const containerRef = useRef<HTMLDivElement>(null)
   const [scanning, setScanning] = useState(false)
@@ -74,6 +76,7 @@ export function LectorQrView() {
   const [searchHist, setSearchHist] = useState('')
   const [stats, setStats] = useState({ entradas: 0, salidas: 0, total: 0 })
   const [exportingWord, setExportingWord] = useState(false)
+  const [exportingXLSX, setExportingXLSX] = useState(false)
 
   const hoy = new Date().toISOString().slice(0, 10)
   const fechaFormateada = new Date().toLocaleDateString('es-ES', {
@@ -223,23 +226,48 @@ export function LectorQrView() {
     await procesarAsistencia(result.asistencia.carnet, 'salida', 'manual')
   }
 
-  // Exportar historial del día a CSV
-  function exportarCSV() {
-    const headers = ['Carnet', 'Nombre', 'Apellido', 'Carrera', 'Tipo', 'Método', 'Fecha y Hora']
-    const rows = historialFiltrado.map(r => [
-      r.carnet, r.nombre, r.apellido, r.carrera, r.tipo, r.metodo,
-      new Date(r.fecha_hora).toLocaleString('es-ES'),
-    ])
-    const csv = [headers, ...rows]
-      .map(row => row.map(c => `"${String(c).replace(/"/g, '""')}"`).join(','))
-      .join('\r\n')
-    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' })
-    const url = URL.createObjectURL(blob)
-    const a = document.createElement('a')
-    a.href = url
-    a.download = `historial_asistencia_${hoy}.csv`
-    a.click()
-    URL.revokeObjectURL(url)
+  // Exportar historial del día a XLSX con plantilla
+  async function exportarXLSX() {
+    if (historial.length === 0) return
+    setExportingXLSX(true)
+    try {
+      const { exportToXLSX } = await import('@/lib/export-xlsx')
+      await exportToXLSX({
+        title: 'Historial de Asistencia',
+        subtitle: `Fecha: ${new Date(hoy + 'T00:00:00').toLocaleDateString('es-ES', { day: '2-digit', month: 'long', year: 'numeric' })}`,
+        guardia: user?.nombre_completo,
+        sheetName: 'Historial',
+        fileName: `Historial_Asistencia_${hoy}`,
+        columns: [
+          { header: 'Carnet', key: 'carnet', width: 18 },
+          { header: 'Nombre', key: 'nombre', width: 18 },
+          { header: 'Apellido', key: 'apellido', width: 18 },
+          { header: 'Carrera', key: 'carrera', width: 28 },
+          { header: 'Tipo', key: 'tipo', width: 12, align: 'center' },
+          { header: 'Método', key: 'metodo', width: 12, align: 'center' },
+          { header: 'Fecha y Hora', key: 'fecha_hora', width: 24 },
+        ],
+        data: historialFiltrado.map(r => ({
+          carnet: r.carnet,
+          nombre: r.nombre,
+          apellido: r.apellido,
+          carrera: r.carrera,
+          tipo: r.tipo,
+          metodo: r.metodo,
+          fecha_hora: r.fecha_hora,
+        })),
+        summaryStats: [
+          { label: 'Entradas', value: stats.entradas, color: '3F8A33' },
+          { label: 'Salidas', value: stats.salidas, color: '007BA8' },
+          { label: 'Total', value: stats.total, color: '4A4949' },
+        ],
+      })
+    } catch (err: any) {
+      console.error('Error exportando XLSX:', err)
+      alert('Error al generar el archivo Excel. Inténtalo de nuevo.')
+    } finally {
+      setExportingXLSX(false)
+    }
   }
 
   // Exportar historial del día a Word (.docx)
@@ -547,13 +575,22 @@ export function LectorQrView() {
             </button>
             <button
               className="btn-blue"
-              onClick={exportarCSV}
-              disabled={historial.length === 0}
+              onClick={exportarXLSX}
+              disabled={historial.length === 0 || exportingXLSX}
               style={{ display: 'flex', alignItems: 'center', gap: '0.375rem', fontSize: '0.8125rem', padding: '0.5rem 0.875rem' }}
-              title="Exportar historial en formato CSV"
+              title="Exportar historial en formato Excel (.xlsx)"
             >
-              <Download size={14} />
-              CSV
+              {exportingXLSX ? (
+                <>
+                  <Loader2 size={14} className="spin" />
+                  Generando...
+                </>
+              ) : (
+                <>
+                  <Download size={14} />
+                  Excel
+                </>
+              )}
             </button>
             <button
               className="btn-primary"

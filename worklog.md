@@ -470,3 +470,65 @@ Stage Summary:
 - Login: gradiente azul→verde con card blanca
 - Lint: pasa sin errores
 - Capturas: login-intercalado.png, dashboard-intercalado.png, guardia-intercalado.png
+
+---
+Task ID: csv-a-xlsx-plantillas
+Agent: Super Z (main agent)
+Task: Cambiar todas las exportaciones CSV a XLSX con plantillas profesionales.
+
+Work Log:
+- Librería exceljs instalada (bun add exceljs@4.4.0) — soporta estilos completos de celdas
+- Módulo reutilizable creado: src/lib/export-xlsx.ts
+  * Función exportToXLSX(options) que genera archivos .xlsx con plantilla profesional
+  * Plantilla incluye:
+    - Banda decorativa superior azul con borde verde
+    - Título principal (18pt, negro, bold)
+    - Subtítulo con fecha (12pt, azul oscuro, bold)
+    - Guardia responsable (10pt, gris, italic)
+    - Sección de estadísticas resumidas (entradas, salidas, total) con cabeceras gris claro y valores grandes coloreados
+    - Cabeceras de tabla: fondo azul, texto negro, borde inferior verde
+    - Filas de datos: alternadas blanco/gris claro
+    - Celdas de tipo (entrada/salida): coloreadas verde/azul respectivamente
+    - Celdas de estado: coloreadas según activo/suspendido/inactivo
+    - Celdas de porcentaje: coloreadas según valor (≥80 verde, 60-79 amarillo, <60 rojo)
+    - Banda decorativa inferior verde con borde azul
+    - Nota de generación automática con fecha y hora
+  * Paleta corporativa aplicada: azul #009DD5, verde #5AB24B, gris #706F6F, negro #000000
+  * Formato de fecha/hora en español
+  * Descarga automática como blob con MIME type correcto de Excel
+- LectorQrView (vista del guardia):
+  * exportarCSV() reemplazada por exportarXLSX() async
+  * Estado exportingXLSX añadido con spinner "Generando..."
+  * Botón "CSV" → "Excel" con icono Download
+  * Import dinámico de export-xlsx para code splitting
+  * Columnas: Carnet, Nombre, Apellido, Carrera, Tipo, Método, Fecha y Hora
+  * Estadísticas: Entradas, Salidas, Total
+  * useAuth añadido para obtener nombre del guardia
+- ReportesView - Reporte General:
+  * exportCSV() reemplazada por exportXLSX() async
+  * Botón "Exportar CSV" → "Exportar Excel"
+  * Columnas: Carnet, Nombre, Apellido, Carrera, Tipo, Método, Estado, Fecha y Hora
+  * Estadísticas: Entradas, Salidas, Total
+  * Subtítulo dinámico: muestra periodo si hay filtros de fecha
+- ReportesView - Reporte de Porcentaje:
+  * exportCSV() reemplazada por exportXLSX() async
+  * Botón "Exportar CSV" → "Exportar Excel"
+  * Columnas: Carnet, Nombre Completo, Carrera, Estado, Asistencias, Días Totales, Porcentaje
+  * Estadísticas: Estudiantes, Días de Clase, Promedio
+  * Porcentajes coloreados según valor en la plantilla
+- Verificación con Agent Browser:
+  * Vista guardia: botón "Excel" visible (antes "CSV"), click funciona sin errores
+  * Reportes admin - tab Historial General: botón "Exportar Excel" visible (antes "Exportar CSV")
+  * Reportes admin - tab Porcentaje: botón "Exportar Excel" visible (antes "Exportar CSV")
+  * Lint: pasa sin errores
+  * Cero referencias CSV restantes en el código (verificado con grep)
+
+Stage Summary:
+- 3 exportaciones CSV reemplazadas por XLSX con plantillas profesionales:
+  1. LectorQrView (guardia): Historial_Asistencia_YYYY-MM-DD.xlsx
+  2. ReportesView General: Reporte_Asistencia_General.xlsx
+  3. ReportesView Porcentaje: Reporte_Porcentaje_Asistencia.xlsx
+- Plantillas incluyen: banda decorativa, título, subtítulo, guardia, estadísticas resumidas, tabla con cabeceras coloreadas, filas alternadas, celdas coloreadas según tipo/estado/porcentaje, nota de generación
+- Paleta corporativa aplicada en todas las plantillas
+- Librería exceljs añadida al proyecto
+- Módulo reutilizable export-xlsx.ts para futuras exportaciones

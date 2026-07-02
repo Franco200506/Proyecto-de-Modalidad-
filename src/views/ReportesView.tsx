@@ -98,22 +98,50 @@ function GeneralReport() {
     consultar()
   }, [consultar])
 
-  function exportCSV() {
-    const headers = ['Carnet', 'Nombre', 'Apellido', 'Carrera', 'Tipo', 'Método', 'Estado', 'Fecha y Hora']
-    const rows = data.map((r) => [
-      r.carnet, r.nombre, r.apellido, r.carrera, r.tipo, r.metodo, r.estado,
-      new Date(r.fecha_hora).toLocaleString('es-ES'),
-    ])
-    const csv = [headers, ...rows]
-      .map((row) => row.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(','))
-      .join('\r\n')
-    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' })
-    const url = URL.createObjectURL(blob)
-    const a = document.createElement('a')
-    a.href = url
-    a.download = 'reporte_asistencia_general.csv'
-    a.click()
-    URL.revokeObjectURL(url)
+  async function exportXLSX() {
+    if (data.length === 0) return
+    try {
+      const { exportToXLSX } = await import('@/lib/export-xlsx')
+      const entradas = data.filter(r => r.tipo === 'entrada').length
+      const salidas = data.filter(r => r.tipo === 'salida').length
+      const fechaDesc = fechaInicio || fechaFin
+        ? `Periodo: ${fechaInicio || 'Inicio'} al ${fechaFin || 'Fin'}`
+        : `Fecha: ${new Date().toLocaleDateString('es-ES', { day: '2-digit', month: 'long', year: 'numeric' })}`
+      await exportToXLSX({
+        title: 'Reporte General de Asistencia',
+        subtitle: fechaDesc,
+        sheetName: 'Reporte General',
+        fileName: 'Reporte_Asistencia_General',
+        columns: [
+          { header: 'Carnet', key: 'carnet', width: 18 },
+          { header: 'Nombre', key: 'nombre', width: 18 },
+          { header: 'Apellido', key: 'apellido', width: 18 },
+          { header: 'Carrera', key: 'carrera', width: 28 },
+          { header: 'Tipo', key: 'tipo', width: 12, align: 'center' },
+          { header: 'Método', key: 'metodo', width: 12, align: 'center' },
+          { header: 'Estado', key: 'estado', width: 12, align: 'center' },
+          { header: 'Fecha y Hora', key: 'fecha_hora', width: 24 },
+        ],
+        data: data.map(r => ({
+          carnet: r.carnet,
+          nombre: r.nombre,
+          apellido: r.apellido,
+          carrera: r.carrera,
+          tipo: r.tipo,
+          metodo: r.metodo,
+          estado: 'exitoso',
+          fecha_hora: r.fecha_hora,
+        })),
+        summaryStats: [
+          { label: 'Entradas', value: entradas, color: '3F8A33' },
+          { label: 'Salidas', value: salidas, color: '007BA8' },
+          { label: 'Total', value: data.length, color: '4A4949' },
+        ],
+      })
+    } catch (err: any) {
+      console.error('Error exportando XLSX:', err)
+      alert('Error al generar el archivo Excel. Inténtalo de nuevo.')
+    }
   }
 
   function formatDateTime(iso: string) {
@@ -153,8 +181,8 @@ function GeneralReport() {
         <button className="btn-primary" onClick={consultar} style={{ display: 'flex', alignItems: 'center', gap: '0.375rem' }}>
           <Search size={16} /> Consultar
         </button>
-        <button className="btn-blue" onClick={exportCSV} disabled={data.length === 0} style={{ display: 'flex', alignItems: 'center', gap: '0.375rem' }}>
-          <Download size={16} /> Exportar CSV
+        <button className="btn-blue" onClick={exportXLSX} disabled={data.length === 0} style={{ display: 'flex', alignItems: 'center', gap: '0.375rem' }}>
+          <Download size={16} /> Exportar Excel
         </button>
       </div>
 
@@ -241,19 +269,46 @@ function PorcentajeReport() {
     return r.carnet.toLowerCase().includes(q) || r.nombre_completo.toLowerCase().includes(q) || r.carrera.toLowerCase().includes(q)
   })
 
-  function exportCSV() {
-    const headers = ['Carnet', 'Nombre Completo', 'Carrera', 'Estado', 'Asistencias', 'Días Totales', 'Porcentaje']
-    const rows = filtered.map((r) => [r.carnet, r.nombre_completo, r.carrera, r.estado, r.asistencias, r.totalDiasClase, `${r.porcentaje}%`])
-    const csv = [headers, ...rows]
-      .map((row) => row.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(','))
-      .join('\r\n')
-    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' })
-    const url = URL.createObjectURL(blob)
-    const a = document.createElement('a')
-    a.href = url
-    a.download = 'reporte_porcentaje_asistencia.csv'
-    a.click()
-    URL.revokeObjectURL(url)
+  async function exportXLSX() {
+    if (filtered.length === 0) return
+    try {
+      const { exportToXLSX } = await import('@/lib/export-xlsx')
+      const promedio = filtered.length > 0
+        ? Math.round(filtered.reduce((sum, r) => sum + r.porcentaje, 0) / filtered.length)
+        : 0
+      await exportToXLSX({
+        title: 'Reporte de Porcentaje de Asistencia',
+        subtitle: `Días de clase totales: ${totalDiasClase}`,
+        sheetName: 'Porcentaje Asistencia',
+        fileName: 'Reporte_Porcentaje_Asistencia',
+        columns: [
+          { header: 'Carnet', key: 'carnet', width: 18 },
+          { header: 'Nombre Completo', key: 'nombre_completo', width: 28 },
+          { header: 'Carrera', key: 'carrera', width: 28 },
+          { header: 'Estado', key: 'estado', width: 14, align: 'center' },
+          { header: 'Asistencias', key: 'asistencias', width: 14, align: 'center' },
+          { header: 'Días Totales', key: 'totalDiasClase', width: 14, align: 'center' },
+          { header: 'Porcentaje', key: 'porcentaje', width: 14, align: 'right' },
+        ],
+        data: filtered.map(r => ({
+          carnet: r.carnet,
+          nombre_completo: r.nombre_completo,
+          carrera: r.carrera,
+          estado: r.estado,
+          asistencias: r.asistencias,
+          totalDiasClase: r.totalDiasClase,
+          porcentaje: r.porcentaje,
+        })),
+        summaryStats: [
+          { label: 'Estudiantes', value: filtered.length, color: '007BA8' },
+          { label: 'Días de Clase', value: totalDiasClase, color: '4A4949' },
+          { label: 'Promedio', value: `${promedio}%`, color: '3F8A33' },
+        ],
+      })
+    } catch (err: any) {
+      console.error('Error exportando XLSX:', err)
+      alert('Error al generar el archivo Excel. Inténtalo de nuevo.')
+    }
   }
 
   function porcentajeColor(p: number) {
@@ -275,8 +330,8 @@ function PorcentajeReport() {
         <button className="btn-blue" onClick={load} style={{ display: 'flex', alignItems: 'center', gap: '0.375rem' }}>
           <RefreshCw size={16} className={loading ? 'spin' : ''} /> Recargar
         </button>
-        <button className="btn-blue" onClick={exportCSV} disabled={data.length === 0} style={{ display: 'flex', alignItems: 'center', gap: '0.375rem' }}>
-          <Download size={16} /> Exportar CSV
+        <button className="btn-blue" onClick={exportXLSX} disabled={data.length === 0} style={{ display: 'flex', alignItems: 'center', gap: '0.375rem' }}>
+          <Download size={16} /> Exportar Excel
         </button>
       </div>
 
