@@ -19,7 +19,7 @@ import type { Estudiante, Asistencia } from '@/lib/types'
 import {
   ScanLine, CheckCircle, XCircle, Clock, RefreshCw, LogOut, User,
   Download, Search, Users, LogIn, ArrowDownToLine, ArrowUpFromLine,
-  FileText, Loader2, ShieldCheck,
+  FileText, Loader2, ShieldCheck, AlertTriangle, X,
 } from 'lucide-react'
 
 // Paleta corporativa de la universidad
@@ -44,11 +44,13 @@ async function loadScanner() {
 }
 
 interface ScanResult {
-  type: 'success' | 'error'
+  type: 'success' | 'error' | 'pending'
   title: string
   message?: string
   asistencia?: Asistencia & { estudiante?: any }
   estudiante?: Estudiante
+  carnetPendiente?: string
+  tipoPendiente?: 'entrada' | 'salida'
 }
 
 interface HistorialItem {
@@ -68,6 +70,7 @@ export function LectorQrView() {
   const containerRef = useRef<HTMLDivElement>(null)
   const [scanning, setScanning] = useState(false)
   const [cooldown, setCooldown] = useState(false)
+  const [pendingConfirm, setPendingConfirm] = useState(false)
   const [result, setResult] = useState<ScanResult | null>(null)
 
   // Historial en tiempo real
@@ -165,7 +168,8 @@ export function LectorQrView() {
   }
 
   async function onScanSuccess(decodedText: string) {
-    if (cooldown) return
+    // Bloquear si hay cooldown o si hay una confirmación pendiente
+    if (cooldown || pendingConfirm) return
     setCooldown(true)
     setTimeout(() => setCooldown(false), 2000)
 
@@ -178,7 +182,63 @@ export function LectorQrView() {
       })
       return
     }
-    await procesarAsistencia(decoded.carnet)
+
+    // Consultar datos del estudiante ANTES de registrar
+    try {
+      const estudiante = await apiFetch<Estudiante>(`/api/estudiantes?carnet=${encodeURIComponent(decoded.carnet)}`)
+      // Determinar el tipo que se registrará (entrada o salida)
+      const now = new Date()
+      const startOfToday = new Date(now)
+      startOfToday.setHours(0, 0, 0, 0)
+      const endOfToday = new Date(now)
+      endOfToday.setHours(23, 59, 59, 999)
+
+      // Verificar último registro del día para predecir el tipo
+      let tipoPredicho: 'entrada' | 'salida' = 'entrada'
+      try {
+        const historialEstudiante = await apiFetch<any[]>(
+          `/api/asistencias/historial/${encodeURIComponent(decoded.carnet)}`
+        )
+        const registroHoy = historialEstudiante.find((r) => {
+          const fh = new Date(r.fecha_hora)
+          return fh >= startOfToday && fh <= endOfToday && r.estado === 'exitoso'
+        })
+        if (registroHoy && registroHoy.tipo === 'entrada') {
+          tipoPredicho = 'salida'
+        }
+      } catch {}
+
+      // Mostrar panel de confirmación
+      setPendingConfirm(true)
+      setResult({
+        type: 'pending',
+        title: 'CONFIRMAR REGISTRO',
+        estudiante,
+        carnetPendiente: decoded.carnet,
+        tipoPendiente: tipoPredicho,
+      })
+    } catch (err: any) {
+      // El estudiante no existe o hubo error
+      setPendingConfirm(true)
+      setResult({
+        type: 'error',
+        title: 'ESTUDIANTE NO ENCONTRADO',
+        message: `No se encontró ningún estudiante con carnet "${decoded.carnet}". Verifica que el QR sea correcto.`,
+      })
+    }
+  }
+
+  // Confirmar el registro de asistencia
+  async function confirmarRegistro() {
+    if (!result || result.type !== 'pending' || !result.carnetPendiente) return
+    await procesarAsistencia(result.carnetPendiente, result.tipoPendiente, 'qr')
+    setPendingConfirm(false)
+  }
+
+  // Cancelar el registro pendiente
+  function cancelarRegistro() {
+    setPendingConfirm(false)
+    setResult(null)
   }
 
   // Inicializar escáner
@@ -382,16 +442,35 @@ export function LectorQrView() {
           {/* Header del escáner */}
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.25rem' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.625rem' }}>
-              <span className={`pulse-indicator ${scanning ? '' : 'inactive'}`} />
+              <span className={`pulse-indicator ${pendingConfirm ? 'inactive' : scanning ? '' : 'inactive'}`} />
               <span style={{
                 fontSize: '0.6875rem', color: '#000000', fontWeight: 700,
                 textTransform: 'uppercase', letterSpacing: '0.08em',
               }}>
-                {scanning ? 'Escáner Activo' : 'Escáner Detenido'}
+                {pendingConfirm ? 'Confirmación Pendiente' : scanning ? 'Escáner Activo' : 'Escáner Detenido'}
               </span>
             </div>
-            <ScanLine size={18} style={{ color: AZUL }} />
+            <ScanLine size={18} style={{ color: pendingConfirm ? VERDE : AZUL }} />
           </div>
+          {/* Aviso de confirmación pendiente */}
+          {pendingConfirm && (
+            <div style={{
+              marginBottom: '1rem',
+              padding: '0.75rem 1rem',
+              background: `${VERDE}15`,
+              border: `1px solid ${VERDE}`,
+              borderRadius: 8,
+              display: 'flex',
+              alignItems: 'center',
+              gap: '0.5rem',
+              color: VERDE_OSCURO,
+              fontSize: '0.8125rem',
+              fontWeight: 600,
+            }}>
+              <AlertTriangle size={16} />
+              Hay un registro pendiente de confirmación. Confirma o cancela antes de escanear otro QR.
+            </div>
+          )}
           {/* Contenedor del lector */}
           <div
             id="reader"
@@ -459,6 +538,83 @@ export function LectorQrView() {
               <div style={{ fontSize: '0.9375rem', fontWeight: 600, color: '#000000' }}>Esperando Escaneo</div>
               <div style={{ fontSize: '0.8125rem', marginTop: '0.375rem', color: '#000000', textAlign: 'center', maxWidth: 280 }}>
                 Apunta la cámara al código QR del estudiante para registrar su asistencia
+              </div>
+            </div>
+          ) : result.type === 'pending' ? (
+            <div className="slide-in" style={{ minHeight: 320 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.625rem', marginBottom: '1.25rem' }}>
+                <div style={{
+                  width: 40, height: 40, borderRadius: 10,
+                  background: `${AZUL}15`,
+                  display: 'flex', alignItems: 'center', justifyContent: 'center',
+                }}>
+                  <Clock size={24} style={{ color: AZUL }} />
+                </div>
+                <span style={{ fontSize: '1.125rem', fontWeight: 700, color: AZUL_OSCURO }}>{result.title}</span>
+              </div>
+
+              {/* Aviso de confirmación */}
+              <div style={{
+                background: `${AZUL}10`,
+                border: `2px solid ${AZUL}`,
+                borderRadius: 10,
+                padding: '1rem 1.25rem',
+                marginBottom: '1rem',
+                display: 'flex',
+                alignItems: 'flex-start',
+                gap: '0.625rem',
+              }}>
+                <AlertTriangle size={20} style={{ color: AZUL_OSCURO, flexShrink: 0, marginTop: 2 }} />
+                <div>
+                  <div style={{ fontSize: '0.875rem', fontWeight: 700, color: AZUL_OSCURO, marginBottom: '0.25rem' }}>
+                    ¿Confirmar registro de {result.tipoPendiente}?
+                  </div>
+                  <div style={{ fontSize: '0.75rem', color: '#000000' }}>
+                    Verifica los datos del estudiante antes de confirmar. El registro se guardará en el historial.
+                  </div>
+                </div>
+              </div>
+
+              {/* Datos del estudiante */}
+              {result.estudiante && (
+                <div style={{
+                  background: `${AZUL}08`, borderRadius: 12, padding: '1.25rem',
+                  marginBottom: '1rem',
+                }}>
+                  <div style={{
+                    display: 'flex', alignItems: 'center', gap: '0.375rem',
+                    color: '#000000', marginBottom: '0.75rem',
+                    fontSize: '0.6875rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em',
+                  }}>
+                    <User size={12} /> Datos del Estudiante
+                  </div>
+                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
+                    <InfoRow label="Estudiante" value={`${result.estudiante.nombre} ${result.estudiante.apellido}`} />
+                    <InfoRow label="Carnet" value={result.estudiante.carnet} mono />
+                    <InfoRow label="Carrera" value={result.estudiante.carrera} />
+                    <InfoRow label="Estado" value={result.estudiante.estado} badge={`badge-${result.estudiante.estado}`} />
+                    <InfoRow label="Tipo de Registro" value={result.tipoPendiente || 'entrada'} badge={result.tipoPendiente === 'entrada' ? 'badge-entrada' : 'badge-salida'} />
+                    <InfoRow label="Método" value="QR" badge="badge-qr" />
+                  </div>
+                </div>
+              )}
+
+              {/* Botones de confirmación */}
+              <div style={{ display: 'flex', gap: '0.625rem' }}>
+                <button
+                  className="btn-blue"
+                  onClick={cancelarRegistro}
+                  style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem' }}
+                >
+                  <X size={16} /> Cancelar
+                </button>
+                <button
+                  className="btn-primary"
+                  onClick={confirmarRegistro}
+                  style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem' }}
+                >
+                  <CheckCircle size={16} /> Confirmar Registro
+                </button>
               </div>
             </div>
           ) : result.type === 'success' ? (

@@ -532,3 +532,50 @@ Stage Summary:
 - Paleta corporativa aplicada en todas las plantillas
 - Librería exceljs añadida al proyecto
 - Módulo reutilizable export-xlsx.ts para futuras exportaciones
+
+---
+Task ID: confirmacion-escaneo-qr
+Agent: Super Z (main agent)
+Task: Añadir advertencia de confirmación antes de registrar asistencia en el lector QR del guardia, para evitar registros múltiples accidentales.
+
+Work Log:
+- Problema identificado: al escanear un QR, el registro se hacía inmediatamente sin confirmación visual. Como la cámara sigue apuntando al QR, el escáner lo lee múltiples veces rápido y se crean varios registros duplicados.
+- Solución implementada: flujo de confirmación de 2 pasos:
+  1. ESCANEO → consulta datos del estudiante + historial del día
+  2. PANEL DE CONFIRMACIÓN → muestra datos del estudiante + tipo predicho (entrada/salida) + botones Confirmar/Cancelar
+  3. Solo al hacer clic en "Confirmar Registro" se registra la asistencia
+- Cambios en LectorQrView.tsx:
+  * Nuevo estado pendingConfirm (boolean) que bloquea nuevos escaneos mientras hay confirmación pendiente
+  * Interface ScanResult extendida con type 'pending', carnetPendiente, tipoPendiente
+  * Función onScanSuccess reescrita:
+    - Bloquea si cooldown O pendingConfirm está activo
+    - Consulta estudiante vía GET /api/estudiantes?carnet=XXX
+    - Consulta historial del estudiante vía GET /api/asistencias/historial/XXX
+    - Predice el tipo: si último registro hoy fue entrada → salida, sino entrada
+    - Muestra panel de confirmación con datos del estudiante
+    - Si el estudiante no existe, muestra error con mensaje claro
+  * Función confirmarRegistro(): procesa la asistencia solo cuando se confirma
+  * Función cancelarRegistro(): limpia el estado y permite nuevo escaneo
+  * Panel de confirmación (tipo 'pending') añadido al render:
+    - Icono Clock en azul con título "CONFIRMAR REGISTRO"
+    - Aviso destacado con borde azul: "¿Confirmar registro de entrada/salida?"
+    - Datos del estudiante en grid 2x2 (nombre, carnet, carrera, estado, tipo, método)
+    - Botones: "Cancelar" (azul) y "Confirmar Registro" (verde)
+  * Indicador del escáner actualizado:
+    - Muestra "Confirmación Pendiente" cuando hay confirmación en espera
+    - Indicador pulsante rojo cuando está pendiente
+    - Aviso verde: "Hay un registro pendiente de confirmación. Confirma o cancela antes de escanear otro QR."
+- Import añadido: AlertTriangle, X de lucide-react
+- Verificación:
+  * API de búsqueda de estudiante funciona (GET /api/estudiantes?carnet=TEST-2026-0001 devuelve datos)
+  * API de historial funciona (GET /api/asistencias/historial/TEST-2026-0001 devuelve registros)
+  * Lint pasa sin errores
+  * Vista del guardia carga con "ESCÁNER ACTIVO" y "Esperando Escaneo"
+
+Stage Summary:
+- Flujo de confirmación de 2 pasos implementado: escaneo → panel de confirmación → registro
+- Bloqueo de escaneos múltiples: mientras hay confirmación pendiente, no se procesan nuevos escaneos
+- Panel de confirmación muestra: datos del estudiante, tipo predicho (entrada/salida), botones Confirmar/Cancelar
+- Indicador visual del estado del escáner: "ESCÁNER ACTIVO" / "Confirmación Pendiente" / "Escáner Detenido"
+- Aviso verde claro cuando hay confirmación pendiente para que el guardia sepa que debe confirmar o cancelar
+- Evita registros duplicados accidentales por lecturas múltiples del mismo QR
