@@ -7,14 +7,16 @@
  * 2. Historial en vivo de los estudiantes que van registrando asistencia
  * 3. Estadísticas rápidas del día (entradas, salidas, total)
  * 4. Exportación del historial del día a CSV
- * 5. Búsqueda/filtrado del historial
+ * 5. Exportación del historial del día a Word (.docx)
+ * 6. Búsqueda/filtrado del historial
  */
 import { useEffect, useRef, useState, useCallback } from 'react'
-import { apiFetch } from '@/lib/api-client'
+import { apiFetch, getToken } from '@/lib/api-client'
 import type { Estudiante, Asistencia } from '@/lib/types'
 import {
   ScanLine, CheckCircle, XCircle, Clock, RefreshCw, LogOut, User,
   Download, Search, Users, LogIn, ArrowDownToLine, ArrowUpFromLine,
+  FileText, Loader2,
 } from 'lucide-react'
 
 // Paleta corporativa
@@ -64,6 +66,7 @@ export function LectorQrView() {
   const [loadingHist, setLoadingHist] = useState(true)
   const [searchHist, setSearchHist] = useState('')
   const [stats, setStats] = useState({ entradas: 0, salidas: 0, total: 0 })
+  const [exportingWord, setExportingWord] = useState(false)
 
   const hoy = new Date().toISOString().slice(0, 10)
 
@@ -240,6 +243,35 @@ export function LectorQrView() {
     a.download = `historial_asistencia_${hoy}.csv`
     a.click()
     URL.revokeObjectURL(url)
+  }
+
+  // Exportar historial del día a Word (.docx)
+  async function exportarWord() {
+    if (historial.length === 0) return
+    setExportingWord(true)
+    try {
+      const token = getToken()
+      const res = await fetch(`/api/reportes/historial-word?fecha=${hoy}`, {
+        headers: token ? { Authorization: `Bearer ${token}` } : {},
+      })
+      if (!res.ok) {
+        throw new Error('Error generando reporte Word')
+      }
+      const blob = await res.blob()
+      const url = URL.createObjectURL(blob)
+      const a = document.createElement('a')
+      a.href = url
+      a.download = `Historial_Asistencia_${hoy}.docx`
+      document.body.appendChild(a)
+      a.click()
+      document.body.removeChild(a)
+      URL.revokeObjectURL(url)
+    } catch (err: any) {
+      console.error('Error exportando Word:', err)
+      alert('Error al generar el reporte Word. Inténtalo de nuevo.')
+    } finally {
+      setExportingWord(false)
+    }
   }
 
   function formatTime(iso: string) {
@@ -438,13 +470,33 @@ export function LectorQrView() {
               <RefreshCw size={14} className={loadingHist ? 'spin' : ''} />
             </button>
             <button
-              className="btn-primary"
+              className="btn-secondary"
               onClick={exportarCSV}
               disabled={historial.length === 0}
               style={{ display: 'flex', alignItems: 'center', gap: '0.375rem', fontSize: '0.8125rem', padding: '0.5rem 0.875rem' }}
+              title="Exportar historial en formato CSV"
             >
               <Download size={14} />
-              Exportar CSV
+              CSV
+            </button>
+            <button
+              className="btn-primary"
+              onClick={exportarWord}
+              disabled={historial.length === 0 || exportingWord}
+              style={{ display: 'flex', alignItems: 'center', gap: '0.375rem', fontSize: '0.8125rem', padding: '0.5rem 0.875rem' }}
+              title="Exportar historial en formato Word (.docx)"
+            >
+              {exportingWord ? (
+                <>
+                  <Loader2 size={14} className="spin" />
+                  Generando...
+                </>
+              ) : (
+                <>
+                  <FileText size={14} />
+                  Exportar Word
+                </>
+              )}
             </button>
           </div>
         </div>

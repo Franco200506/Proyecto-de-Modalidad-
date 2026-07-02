@@ -146,3 +146,48 @@ Stage Summary:
 - Capturas guardadas: login-paleta-corporativa.png, dashboard-paleta-corporativa.png, guardia-lector-paleta-corporativa.png
 - Lint: pasa sin errores
 - Dev server: sin errores de runtime
+
+---
+Task ID: pantalla-guardia-word-usuario
+Agent: Super Z (main agent)
+Task: Crear pantalla dedicada del guardia con lector QR + exportación Word, y crear usuario guardia con credenciales específicas.
+
+Work Log:
+- Endpoint /api/reportes/historial-word (GET):
+  * Acepta query param ?fecha=YYYY-MM-DD (default: hoy)
+  * Requiere autenticación JWT
+  * Genera un archivo .docx usando la librería docx de npm
+  * Contenido: título "Historial de Asistencia", fecha formateada, nombre del guardia, tabla de estadísticas (entradas, salidas, total, estudiantes únicos), tabla detallada de registros (carnet, estudiante, carrera, tipo, método, hora), nota de generación automática
+  * Cabecera con banda azul+verde corporativa, pie de página con número de página
+  * Paleta corporativa: azul #009DD5, verde #5AB24B, gris #706F6F
+  * Devuelve el .docx como blob con Content-Type: application/vnd.openxmlformats-officedocument.wordprocessingml.document
+- Librería docx instalada en el proyecto (bun add docx@9.7.1)
+- LectorQrView actualizado:
+  * Importado getToken de api-client y iconos FileText + Loader2
+  * Añadido estado exportingWord
+  * Añadida función exportarWord() que llama al endpoint, recibe el blob y lo descarga como Historial_Asistencia_YYYY-MM-DD.docx
+  * Botones de exportación rediseñados: "CSV" (secundario) + "Exportar Word" (primario, con icono FileText)
+  * El botón Word muestra spinner "Generando..." durante la generación
+  * Manejo de errores con alert
+- Usuario guardia creado (scripts/crear-usuario-guardia.ts):
+  * Username: guardia
+  * Password: guardia2026
+  * Nombre: "Guardia de Seguridad del Portón"
+  * Rol: guardia, Estado: activo
+  * Script idempotente: actualiza si existe, crea si no
+  * Verificación de login incluida en el script
+- Verificación con Agent Browser:
+  * Login con guardia/guardia2026: exitoso, redirige al Portón Principal
+  * Botones "CSV" y "Exportar Word" visibles en la sección de historial
+  * Click en "Exportar Word": endpoint respondió 200, archivo de 12KB descargado
+  * Verificación del .docx con pandoc: contenido completo y bien formateado
+  * El Word incluye: título, fecha, guardia responsable, tabla de estadísticas, tabla detallada, nota de generación
+
+Stage Summary:
+- Endpoint Word creado: /api/reportes/historial-word (GET, requiere auth)
+- Botón "Exportar Word" añadido a la vista del guardia
+- Usuario guardia creado: guardia / guardia2026
+- Archivo Word válido de 12KB con todo el historial del día
+- Captura: el Word se abre correctamente en Word/LibreOffice con paleta corporativa
+- Lint: pasa sin errores
+- Dev server: sin errores de runtime
