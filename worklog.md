@@ -91,3 +91,58 @@ Stage Summary:
   * Botón Ver QR muestra el carnet con el color seleccionado
 - Lint: pasa sin errores
 - Capturas: carnet-con-color-morado.png, carnet-maria-morado.png en /home/z/my-project/download/
+
+---
+Task ID: paleta-corporativa-vista-guardia
+Agent: Super Z (main agent)
+Task: Cambiar la paleta de colores de todo el proyecto a los colores corporativos de la universidad (Azul #009DD5, Verde #5AB24B, Gris #706F6F) y crear la vista mejorada del guardia del portón principal con lector QR + historial en tiempo real + exportación.
+
+Work Log:
+- Paleta corporativa aplicada en globals.css:
+  * Variables CSS: --uni-azul (#009DD5), --uni-verde (#5AB24B), --uni-gris (#706F6F) con variantes oscuro/claro
+  * Cambio de tema oscuro glassmórfico a tema claro profesional (fondo #F5F7FA, tarjetas blancas)
+  * Badges actualizados: entrada=verde corporativo, salida=azul corporativo, suspendido=rojo
+  * Botones: btn-primary usa azul corporativo, btn-success usa verde corporativo
+  * Inputs: borde gris claro, focus azul corporativo
+  * Tablas: cabeceras con fondo gris claro, hover en filas
+  * Sidebar links: activo con fondo azul claro translúcido y borde izquierdo azul
+- Layout actualizado:
+  * RootLayout: fondo #F5F7FA, texto #2C2C2C (antes oscuro)
+  * page.tsx: main con fondo #F5F7FA (antes radial-gradient oscuro)
+  * Sidebar: blanco con logo en gradiente azul, sección "Control de Asistencia" + "Universidad"
+  * Header: blanco con icono GraduationCap en azul corporativo
+  * Footer: blanco con texto gris corporativo
+- LoginView rediseñado:
+  * Fondo con gradiente azul corporativo (#009DD5 → #007BA8)
+  * Banda decorativa lateral verde corporativo
+  * Card blanca con sombra profunda
+  * Logo circular azul con icono ShieldCheck
+- DashboardView: PIE_COLORS actualizado a paleta corporativa, KPIs con colores corporativos
+- Types.ts: COLORES_TARJETA actualizado — los 3 primeros colores ahora son los corporativos puros (Azul Corporativo, Verde Corporativo, Gris Corporativo), el resto son variantes derivadas
+- Reemplazo masivo con sed en todas las vistas y componentes:
+  * #3b82f6 → #009DD5 (azul corporativo)
+  * #10b981 → #5AB24B (verde corporativo)
+  * #ef4444 → #DC3545 (rojo más sobrio)
+  * #f59e0b → #E67E22 (naranja)
+  * Fondos oscuros (#0b0f19, #0f172a, #1e293b) → fondos claros (#F5F7FA, #FFFFFF, #F0F2F4)
+  * Textos claros (#f8fafc, #cbd5e1, #94a3b8, #64748b) → textos oscuros (#2C2C2C, #4A4949, #706F6F)
+- LectorQrView rediseñado completamente como "Portón Principal — Lector QR":
+  * Estadísticas rápidas del día: Entradas Hoy (verde), Salidas Hoy (azul), Total Registros (gris)
+  * Lector QR con cámara funcional (html5-qrcode)
+  * Panel de resultado con info del estudiante
+  * Historial en tiempo real de los registros del día
+  * Búsqueda/filtrado del historial por carnet, nombre o carrera
+  * Botón Exportar CSV del historial del día (descarga como historial_asistencia_YYYY-MM-DD.csv)
+  * Auto-recarga del historial tras cada escaneo exitoso
+  * Contador de registros en tiempo real
+
+Stage Summary:
+- Paleta corporativa aplicada en TODO el proyecto: Azul #009DD5, Verde #5AB24B, Gris #706F6F
+- Tema cambiado de oscuro glassmórfico a claro profesional
+- Vista del guardia mejorada con 4 secciones: estadísticas, escáner, resultado, historial
+- Historial en tiempo real: se actualiza automáticamente tras cada registro de asistencia
+- Exportación CSV funcional con nombre descriptivo y fecha
+- 13 archivos actualizados con la nueva paleta
+- Capturas guardadas: login-paleta-corporativa.png, dashboard-paleta-corporativa.png, guardia-lector-paleta-corporativa.png
+- Lint: pasa sin errores
+- Dev server: sin errores de runtime

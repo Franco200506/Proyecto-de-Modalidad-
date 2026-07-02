@@ -19,9 +19,9 @@ interface CredentialCardV2Props {
 
 // Mapeo de estado a color de badge (independiente del color de la tarjeta)
 const ESTADO_COLORS: Record<string, string> = {
-  activo: '#34d399',
-  suspendido: '#fbbf24',
-  inactivo: '#94a3b8',
+  activo: '#8FCB82',
+  suspendido: '#F5A623',
+  inactivo: '#706F6F',
 }
 
 const ESTADO_LABELS: Record<string, string> = {
@@ -55,7 +55,7 @@ export function CredentialCardV2({ estudiante }: CredentialCardV2Props) {
         height: 340,
         borderRadius: 16,
         background: `linear-gradient(135deg, ${palette.from} 0%, ${palette.to} 100%)`,
-        boxShadow: '0 20px 60px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.05)',
+        boxShadow: '0 20px 60px rgba(0, 0, 0, 0.4), 0 0 0 1px #E0E2E5',
         position: 'relative',
         overflow: 'hidden',
         display: 'flex',
@@ -198,7 +198,7 @@ export function CredentialCardV2({ estudiante }: CredentialCardV2Props) {
         <div style={{
           fontSize: 15, fontWeight: 500,
           fontFamily: "'Courier New', monospace",
-          color: '#60a5fa',
+          color: '#4DBBE5',
           letterSpacing: '0.15em',
           marginBottom: '0.25rem',
         }}>
@@ -219,7 +219,7 @@ export function CredentialCardV2({ estudiante }: CredentialCardV2Props) {
         >
           <div style={{
             position: 'absolute', top: '50%', left: 0, right: 0, height: 1,
-            background: 'rgba(255, 255, 255, 0.04)',
+            background: '#F0F2F4',
           }} />
         </div>
       </div>
@@ -316,7 +316,7 @@ export function CredentialCardV2WithQR({ estudiante, qrDataUrl }: { estudiante: 
         height: 340,
         borderRadius: 16,
         background: `linear-gradient(135deg, ${palette.from} 0%, ${palette.to} 100%)`,
-        boxShadow: '0 20px 60px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.05)',
+        boxShadow: '0 20px 60px rgba(0, 0, 0, 0.4), 0 0 0 1px #E0E2E5',
         position: 'relative',
         overflow: 'hidden',
         display: 'flex',
@@ -409,7 +409,7 @@ export function CredentialCardV2WithQR({ estudiante, qrDataUrl }: { estudiante: 
         {/* Carnet */}
         <div style={{
           fontSize: 15, fontWeight: 500, fontFamily: "'Courier New', monospace",
-          color: '#60a5fa', letterSpacing: '0.15em', marginBottom: '0.25rem',
+          color: '#4DBBE5', letterSpacing: '0.15em', marginBottom: '0.25rem',
         }}>
           {estudiante.carnet}
         </div>
@@ -422,7 +422,7 @@ export function CredentialCardV2WithQR({ estudiante, qrDataUrl }: { estudiante: 
           background: 'linear-gradient(180deg, #1a1a1a 0%, #0a0a0a 50%, #1a1a1a 100%)',
           position: 'relative',
         }}>
-          <div style={{ position: 'absolute', top: '50%', left: 0, right: 0, height: 1, background: 'rgba(255, 255, 255, 0.04)' }} />
+          <div style={{ position: 'absolute', top: '50%', left: 0, right: 0, height: 1, background: '#F0F2F4' }} />
         </div>
       </div>
 
@@ -450,7 +450,7 @@ export function CredentialCardV2WithQR({ estudiante, qrDataUrl }: { estudiante: 
             <div style={{
               width: 130, height: 130,
               display: 'flex', alignItems: 'center', justifyContent: 'center',
-              color: '#94a3b8', fontSize: 11,
+              color: '#706F6F', fontSize: 11,
             }}>
               Generando QR...
             </div>
@@ -503,7 +503,7 @@ export function imprimirCredencialV2(estudiante: Estudiante, qrDataUrl: string) 
       <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
-          padding: 40px; background: #f1f5f9;
+          padding: 40px; background: #2C2C2C;
           display: flex; justify-content: center; align-items: center;
           min-height: 100vh; font-family: 'Inter', sans-serif;
         }
@@ -548,7 +548,7 @@ export function imprimirCredencialV2(estudiante: Estudiante, qrDataUrl: string) 
         .chip::before, .chip::after { content: ''; position: absolute; background: rgba(0,0,0,0.2); }
         .chip::before { top: 50%; left: 0; right: 0; height: 1px; }
         .chip::after { top: 0; bottom: 0; left: 50%; width: 1px; }
-        .carnet { font-size: 15px; font-weight: 500; font-family: 'Courier New', monospace; color: #60a5fa; letter-spacing: 0.15em; margin-bottom: 4px; }
+        .carnet { font-size: 15px; font-weight: 500; font-family: 'Courier New', monospace; color: #4DBBE5; letter-spacing: 0.15em; margin-bottom: 4px; }
         .spacer { flex: 1; }
         .stripe { height: 24px; margin: 0 -24px; background: linear-gradient(180deg, #1a1a1a 0%, #0a0a0a 50%, #1a1a1a 100%); position: relative; }
         .stripe::after { content: ''; position: absolute; top: 50%; left: 0; right: 0; height: 1px; background: rgba(255,255,255,0.04); }

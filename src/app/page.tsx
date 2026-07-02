@@ -49,8 +49,8 @@ function AppShell() {
 
   if (loading) {
     return (
-      <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#0b0f19' }}>
-        <Loader2 size={32} className="spin text-blue-400" />
+      <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#F5F7FA' }}>
+        <Loader2 size={32} className="spin" style={{ color: '#009DD5' }} />
       </div>
     )
   }
@@ -74,7 +74,7 @@ function AppShell() {
   }
 
   return (
-    <div style={{ display: 'flex', width: '100vw', height: '100vh', background: '#0b0f19' }}>
+    <div style={{ display: 'flex', width: '100vw', height: '100vh', background: '#F5F7FA' }}>
       <Sidebar />
       <div style={{ flex: 1, display: 'flex', flexDirection: 'column', minWidth: 0 }}>
         <Header />
@@ -82,7 +82,7 @@ function AppShell() {
           style={{
             flex: 1,
             overflowY: 'auto',
-            background: 'radial-gradient(circle at top right, #111827, #0f172a)',
+            background: '#F5F7FA',
           }}
         >
           {content}

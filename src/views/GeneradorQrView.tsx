@@ -48,7 +48,7 @@ export function GeneradorQrView() {
   if (loading) {
     return (
       <div style={{ padding: '2rem', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-        <RefreshCw size={28} className="spin text-blue-400" />
+        <RefreshCw size={28} className="spin " />
       </div>
     )
   }
@@ -56,7 +56,7 @@ export function GeneradorQrView() {
   if (error || !estudiante) {
     return (
       <div style={{ padding: '2rem' }}>
-        <div className="glass-card" style={{ padding: '1rem', color: '#f87171', marginBottom: '1rem' }}>{error || 'Error desconocido'}</div>
+        <div className="glass-card" style={{ padding: '1rem', color: '#E57373', marginBottom: '1rem' }}>{error || 'Error desconocido'}</div>
         <button className="btn-secondary" onClick={() => setView('admin-estudiantes')} style={{ display: 'flex', alignItems: 'center', gap: '0.375rem' }}>
           <ArrowLeft size={16} /> Volver a Estudiantes
         </button>
@@ -68,13 +68,13 @@ export function GeneradorQrView() {
     <div style={{ padding: '2rem' }} className="fade-in">
       <div
         onClick={() => setView('admin-estudiantes')}
-        style={{ display: 'inline-flex', alignItems: 'center', gap: '0.375rem', color: '#94a3b8', cursor: 'pointer', fontSize: '0.875rem', marginBottom: '1rem' }}
+        style={{ display: 'inline-flex', alignItems: 'center', gap: '0.375rem', color: '#706F6F', cursor: 'pointer', fontSize: '0.875rem', marginBottom: '1rem' }}
       >
         <ArrowLeft size={16} /> Volver a Estudiantes
       </div>
 
-      <h1 style={{ fontSize: '1.75rem', fontWeight: 600, color: '#f8fafc', margin: '0 0 1.5rem', display: 'flex', alignItems: 'center', gap: '0.625rem', letterSpacing: '-0.025em' }}>
-        <QrCode size={26} className="text-blue-400" />
+      <h1 style={{ fontSize: '1.75rem', fontWeight: 600, color: '#2C2C2C', margin: '0 0 1.5rem', display: 'flex', alignItems: 'center', gap: '0.625rem', letterSpacing: '-0.025em' }}>
+        <QrCode size={26} className="" />
         Generador de Códigos QR
       </h1>
 
@@ -84,20 +84,20 @@ export function GeneradorQrView() {
         </div>
 
         <div className="glass-card" style={{ padding: '1.75rem' }}>
-          <h3 style={{ margin: '0 0 1rem', fontSize: '1.125rem', fontWeight: 600, color: '#f8fafc' }}>
+          <h3 style={{ margin: '0 0 1rem', fontSize: '1.125rem', fontWeight: 600, color: '#2C2C2C' }}>
             Información del QR
           </h3>
-          <p style={{ fontSize: '0.875rem', color: '#94a3b8', lineHeight: 1.6, marginBottom: '1rem' }}>
+          <p style={{ fontSize: '0.875rem', color: '#706F6F', lineHeight: 1.6, marginBottom: '1rem' }}>
             Este código QR contiene el identificador único del estudiante ({estudiante.carnet}). Al ser escaneado por el lector de QR del sistema, se registrará automáticamente la entrada o salida del estudiante según corresponda.
           </p>
           <div
             style={{
-              background: 'rgba(15, 23, 42, 0.6)',
+              background: 'rgba(255, 255, 255, 0.9)',
               border: '1px solid rgba(255,255,255,0.08)',
               borderRadius: 8,
               padding: '0.875rem 1rem',
               fontFamily: 'Courier New, monospace',
-              color: '#60a5fa',
+              color: '#4DBBE5',
               fontSize: '0.8125rem',
               marginBottom: '1.5rem',
               wordBreak: 'break-all',
@@ -107,20 +107,20 @@ export function GeneradorQrView() {
           </div>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-            <div style={{ fontSize: '0.6875rem', textTransform: 'uppercase', letterSpacing: '0.08em', color: '#64748b', fontWeight: 600, marginBottom: '0.25rem' }}>
+            <div style={{ fontSize: '0.6875rem', textTransform: 'uppercase', letterSpacing: '0.08em', color: '#706F6F', fontWeight: 600, marginBottom: '0.25rem' }}>
               Datos del estudiante
             </div>
-            <div style={{ fontSize: '0.875rem', color: '#cbd5e1' }}>
-              <strong style={{ color: '#f8fafc' }}>Nombre:</strong> {estudiante.nombre} {estudiante.apellido}
+            <div style={{ fontSize: '0.875rem', color: '#4A4949' }}>
+              <strong style={{ color: '#2C2C2C' }}>Nombre:</strong> {estudiante.nombre} {estudiante.apellido}
             </div>
-            <div style={{ fontSize: '0.875rem', color: '#cbd5e1' }}>
-              <strong style={{ color: '#f8fafc' }}>Carrera:</strong> {estudiante.carrera}
+            <div style={{ fontSize: '0.875rem', color: '#4A4949' }}>
+              <strong style={{ color: '#2C2C2C' }}>Carrera:</strong> {estudiante.carrera}
             </div>
-            <div style={{ fontSize: '0.875rem', color: '#cbd5e1' }}>
-              <strong style={{ color: '#f8fafc' }}>Carnet:</strong> <span style={{ fontFamily: 'Courier New, monospace', color: '#60a5fa' }}>{estudiante.carnet}</span>
+            <div style={{ fontSize: '0.875rem', color: '#4A4949' }}>
+              <strong style={{ color: '#2C2C2C' }}>Carnet:</strong> <span style={{ fontFamily: 'Courier New, monospace', color: '#4DBBE5' }}>{estudiante.carnet}</span>
             </div>
-            <div style={{ fontSize: '0.875rem', color: '#cbd5e1' }}>
-              <strong style={{ color: '#f8fafc' }}>Estado:</strong> <span className={`badge badge-${estudiante.estado}`} style={{ marginLeft: '0.25rem' }}>{estudiante.estado}</span>
+            <div style={{ fontSize: '0.875rem', color: '#4A4949' }}>
+              <strong style={{ color: '#2C2C2C' }}>Estado:</strong> <span className={`badge badge-${estudiante.estado}`} style={{ marginLeft: '0.25rem' }}>{estudiante.estado}</span>
             </div>
           </div>
 

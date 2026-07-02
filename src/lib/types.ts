@@ -32,14 +32,16 @@ export interface Estudiante {
 }
 
 export const COLORES_TARJETA: { value: ColorTarjeta; label: string; from: string; to: string; chip: string }[] = [
-  { value: 'azul',      label: 'Azul',      from: '#1e3a8a', to: '#0f172a', chip: '#d4af37' },
-  { value: 'verde',     label: 'Verde',     from: '#064e3b', to: '#022c22', chip: '#d4af37' },
-  { value: 'morado',    label: 'Morado',    from: '#4c1d95', to: '#1e1b4b', chip: '#fbbf24' },
-  { value: 'rojo',      label: 'Rojo',      from: '#7f1d1d', to: '#450a0a', chip: '#fbbf24' },
-  { value: 'naranja',   label: 'Naranja',   from: '#7c2d12', to: '#431407', chip: '#fde68a' },
-  { value: 'gris',      label: 'Gris',      from: '#374151', to: '#111827', chip: '#9ca3af' },
-  { value: 'rosa',      label: 'Rosa',      from: '#831843', to: '#500724', chip: '#fbcfe8' },
-  { value: 'turquesa',  label: 'Turquesa',  from: '#134e4a', to: '#042f2e', chip: '#5eead4' },
+  // Paleta corporativa de la universidad
+  { value: 'azul',      label: 'Azul Corporativo',   from: '#009DD5', to: '#007BA8', chip: '#FFD700' },
+  { value: 'verde',     label: 'Verde Corporativo',  from: '#5AB24B', to: '#3F8A33', chip: '#FFD700' },
+  { value: 'gris',      label: 'Gris Corporativo',   from: '#706F6F', to: '#4A4949', chip: '#E0E2E5' },
+  // Variantes derivadas de la paleta corporativa
+  { value: 'morado',    label: 'Morado',             from: '#6B5B95', to: '#3D3260', chip: '#FFD700' },
+  { value: 'rojo',      label: 'Rojo',               from: '#C0392B', to: '#7D1F18', chip: '#FFD700' },
+  { value: 'naranja',   label: 'Naranja',            from: '#E67E22', to: '#A05216', chip: '#FFD700' },
+  { value: 'rosa',      label: 'Rosa',               from: '#D1789B', to: '#8E4A6B', chip: '#FFD700' },
+  { value: 'turquesa',  label: 'Turquesa',           from: '#1ABC9C', to: '#0E7361', chip: '#FFD700' },
 ]
 
 export type TipoAsistencia = 'entrada' | 'salida'

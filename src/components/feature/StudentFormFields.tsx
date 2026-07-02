@@ -73,7 +73,7 @@ export function PhotoUploader({ value, onChange, disabled }: PhotoUploaderProps)
   return (
     <div>
       <label style={{
-        display: 'block', fontSize: '0.8125rem', color: '#cbd5e1',
+        display: 'block', fontSize: '0.8125rem', color: '#4A4949',
         marginBottom: '0.375rem', fontWeight: 500,
       }}>
         Foto del estudiante
@@ -84,7 +84,7 @@ export function PhotoUploader({ value, onChange, disabled }: PhotoUploaderProps)
           style={{
             width: 72, height: 72, borderRadius: 8,
             overflow: 'hidden', flexShrink: 0,
-            background: value ? 'transparent' : 'rgba(15, 23, 42, 0.6)',
+            background: value ? 'transparent' : 'rgba(255, 255, 255, 0.9)',
             border: '2px dashed rgba(255, 255, 255, 0.15)',
             display: 'flex', alignItems: 'center', justifyContent: 'center',
             position: 'relative',
@@ -93,7 +93,7 @@ export function PhotoUploader({ value, onChange, disabled }: PhotoUploaderProps)
           {value ? (
             <img src={value} alt="Preview" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
           ) : (
-            <User size={28} style={{ color: '#475569' }} />
+            <User size={28} style={{ color: '#4A4949' }} />
           )}
         </div>
 
@@ -131,7 +131,7 @@ export function PhotoUploader({ value, onChange, disabled }: PhotoUploaderProps)
                 style={{
                   display: 'flex', alignItems: 'center', gap: '0.375rem',
                   fontSize: '0.8125rem', padding: '0.5rem 0.875rem',
-                  color: '#f87171',
+                  color: '#E57373',
                 }}
               >
                 <X size={14} />
@@ -140,11 +140,11 @@ export function PhotoUploader({ value, onChange, disabled }: PhotoUploaderProps)
             )}
           </div>
           {error && (
-            <div style={{ fontSize: '0.75rem', color: '#f87171', marginTop: '0.375rem' }}>
+            <div style={{ fontSize: '0.75rem', color: '#E57373', marginTop: '0.375rem' }}>
               {error}
             </div>
           )}
-          <div style={{ fontSize: '0.6875rem', color: '#64748b', marginTop: '0.375rem' }}>
+          <div style={{ fontSize: '0.6875rem', color: '#706F6F', marginTop: '0.375rem' }}>
             JPG, PNG o WebP. Máx 2MB. Se recorta a cuadrado 200x200.
           </div>
         </div>
@@ -164,7 +164,7 @@ export function ColorPicker({ value, onChange, disabled }: ColorPickerProps) {
   return (
     <div>
       <label style={{
-        display: 'block', fontSize: '0.8125rem', color: '#cbd5e1',
+        display: 'block', fontSize: '0.8125rem', color: '#4A4949',
         marginBottom: '0.375rem', fontWeight: 500,
       }}>
         Color de la tarjeta
@@ -182,7 +182,7 @@ export function ColorPicker({ value, onChange, disabled }: ColorPickerProps) {
               style={{
                 width: 40, height: 40, borderRadius: 8,
                 background: `linear-gradient(135deg, ${color.from}, ${color.to})`,
-                border: isSelected ? '2px solid #60a5fa' : '2px solid transparent',
+                border: isSelected ? '2px solid #4DBBE5' : '2px solid transparent',
                 cursor: disabled ? 'not-allowed' : 'pointer',
                 position: 'relative',
                 boxShadow: isSelected ? '0 0 0 2px rgba(96, 165, 250, 0.3)' : 'none',
@@ -203,8 +203,8 @@ export function ColorPicker({ value, onChange, disabled }: ColorPickerProps) {
           )
         })}
       </div>
-      <div style={{ fontSize: '0.6875rem', color: '#64748b', marginTop: '0.375rem' }}>
-        Color seleccionado: <strong style={{ color: '#cbd5e1' }}>
+      <div style={{ fontSize: '0.6875rem', color: '#706F6F', marginTop: '0.375rem' }}>
+        Color seleccionado: <strong style={{ color: '#4A4949' }}>
           {COLORES_TARJETA.find((c) => c.value === current)?.label}
         </strong>
       </div>

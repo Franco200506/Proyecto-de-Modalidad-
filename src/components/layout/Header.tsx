@@ -2,6 +2,12 @@
 import { useAuth } from '@/context/AuthContext'
 import { GraduationCap, LogOut } from 'lucide-react'
 
+// Paleta corporativa
+const AZUL = '#009DD5'
+const VERDE = '#5AB24B'
+const GRIS = '#706F6F'
+const GRIS_OSCURO = '#4A4949'
+
 export function Header() {
   const { user, logout } = useAuth()
   if (!user) return null
@@ -12,10 +18,8 @@ export function Header() {
     <header
       style={{
         height: 70,
-        background: 'rgba(255, 255, 255, 0.05)',
-        backdropFilter: 'blur(10px)',
-        WebkitBackdropFilter: 'blur(10px)',
-        borderBottom: '1px solid rgba(255, 255, 255, 0.05)',
+        background: '#FFFFFF',
+        borderBottom: '1px solid #E0E2E5',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'space-between',
@@ -24,15 +28,12 @@ export function Header() {
       }}
     >
       <div style={{ display: 'flex', alignItems: 'center', gap: '0.625rem' }}>
-        <GraduationCap size={24} className="text-blue-400" />
+        <GraduationCap size={24} style={{ color: AZUL }} />
         <h1
           style={{
             fontSize: '1.125rem',
             fontWeight: 700,
-            background: 'linear-gradient(135deg, #60a5fa, #3b82f6)',
-            WebkitBackgroundClip: 'text',
-            WebkitTextFillColor: 'transparent',
-            backgroundClip: 'text',
+            color: GRIS_OSCURO,
             margin: 0,
           }}
         >
@@ -42,12 +43,19 @@ export function Header() {
 
       <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.625rem' }}>
-          <span style={{ fontSize: '0.875rem', color: '#cbd5e1', fontWeight: 500 }}>
+          <span style={{ fontSize: '0.875rem', color: GRIS_OSCURO, fontWeight: 500 }}>
             {user.nombre_completo}
           </span>
           <span className={rolBadgeClass}>{user.rol}</span>
         </div>
-        <button className="btn-secondary" onClick={logout} style={{ display: 'flex', alignItems: 'center', gap: '0.375rem', fontSize: '0.875rem' }}>
+        <button
+          className="btn-secondary"
+          onClick={logout}
+          style={{
+            display: 'flex', alignItems: 'center', gap: '0.375rem',
+            fontSize: '0.875rem', padding: '0.5rem 0.875rem',
+          }}
+        >
           <LogOut size={16} />
           Salir
         </button>

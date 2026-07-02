@@ -21,6 +21,12 @@ const GUARDIA_ITEMS: NavItem[] = [
   { view: 'guardia-asistencia-rapida', label: 'Registro Rápido', icon: Zap },
 ]
 
+// Paleta corporativa
+const AZUL = '#009DD5'
+const AZUL_OSCURO = '#007BA8'
+const GRIS = '#706F6F'
+const GRIS_OSCURO = '#4A4949'
+
 export function Sidebar() {
   const { user, hasRole } = useAuth()
   const { view, setView } = useNav()
@@ -35,10 +41,8 @@ export function Sidebar() {
       style={{
         width: 260,
         height: '100%',
-        background: 'rgba(15, 23, 42, 0.4)',
-        backdropFilter: 'blur(10px)',
-        WebkitBackdropFilter: 'blur(10px)',
-        borderRight: '1px solid rgba(255, 255, 255, 0.05)',
+        background: '#FFFFFF',
+        borderRight: '1px solid #E0E2E5',
         display: 'flex',
         flexDirection: 'column',
         flexShrink: 0,
@@ -48,14 +52,27 @@ export function Sidebar() {
       <div
         style={{
           padding: '1.5rem 1.25rem',
-          borderBottom: '1px solid rgba(255, 255, 255, 0.05)',
+          borderBottom: '1px solid #E0E2E5',
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.625rem' }}>
-          <ShieldCheck size={28} className="text-blue-400" />
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+          <div
+            style={{
+              width: 40, height: 40, borderRadius: 10,
+              background: `linear-gradient(135deg, ${AZUL}, ${AZUL_OSCURO})`,
+              display: 'flex', alignItems: 'center', justifyContent: 'center',
+              boxShadow: '0 4px 12px rgba(0, 157, 213, 0.25)',
+            }}
+          >
+            <ShieldCheck size={22} color="white" />
+          </div>
           <div>
-            <div style={{ fontWeight: 700, fontSize: '1rem', color: '#f8fafc' }}>Menú Principal</div>
-            <div style={{ fontSize: '0.75rem', color: '#64748b' }}>Sistema de Asistencia</div>
+            <div style={{ fontWeight: 700, fontSize: '0.9375rem', color: GRIS_OSCURO, lineHeight: 1.2 }}>
+              Control de Asistencia
+            </div>
+            <div style={{ fontSize: '0.6875rem', color: GRIS, marginTop: 2 }}>
+              Universidad
+            </div>
           </div>
         </div>
       </div>
@@ -69,8 +86,8 @@ export function Sidebar() {
                 fontSize: '0.6875rem',
                 textTransform: 'uppercase',
                 letterSpacing: '0.08em',
-                color: '#475569',
-                fontWeight: 600,
+                color: GRIS,
+                fontWeight: 700,
                 padding: '0 0.75rem',
                 marginBottom: '0.5rem',
               }}
@@ -87,7 +104,7 @@ export function Sidebar() {
                   onClick={() => setView(item.view)}
                 >
                   <Icon size={18} />
-                  <span style={{ fontSize: '0.875rem', fontWeight: 500 }}>{item.label}</span>
+                  <span>{item.label}</span>
                 </div>
               )
             })}
@@ -101,8 +118,8 @@ export function Sidebar() {
                 fontSize: '0.6875rem',
                 textTransform: 'uppercase',
                 letterSpacing: '0.08em',
-                color: '#475569',
-                fontWeight: 600,
+                color: GRIS,
+                fontWeight: 700,
                 padding: '0 0.75rem',
                 marginBottom: '0.5rem',
               }}
@@ -119,7 +136,7 @@ export function Sidebar() {
                   onClick={() => setView(item.view)}
                 >
                   <Icon size={18} />
-                  <span style={{ fontSize: '0.875rem', fontWeight: 500 }}>{item.label}</span>
+                  <span>{item.label}</span>
                 </div>
               )
             })}
@@ -131,9 +148,9 @@ export function Sidebar() {
       <div
         style={{
           padding: '0.75rem 1.25rem',
-          borderTop: '1px solid rgba(255, 255, 255, 0.05)',
+          borderTop: '1px solid #E0E2E5',
           fontSize: '0.6875rem',
-          color: '#475569',
+          color: GRIS,
         }}
       >
         v1.0.0 (2026)

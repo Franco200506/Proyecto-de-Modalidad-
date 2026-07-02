@@ -179,11 +179,11 @@ export function EstudiantesView() {
       {/* Header limpio sin emojis */}
       <div style={{ marginBottom: '1.5rem', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '1rem' }}>
         <div>
-          <h1 style={{ fontSize: '1.75rem', fontWeight: 600, color: '#f8fafc', margin: 0, display: 'flex', alignItems: 'center', gap: '0.625rem', letterSpacing: '-0.025em' }}>
-            <Users size={26} className="text-blue-400" />
+          <h1 style={{ fontSize: '1.75rem', fontWeight: 600, color: '#2C2C2C', margin: 0, display: 'flex', alignItems: 'center', gap: '0.625rem', letterSpacing: '-0.025em' }}>
+            <Users size={26} className="" />
             Gestión de Estudiantes
           </h1>
-          <p style={{ fontSize: '0.875rem', color: '#64748b', margin: '0.375rem 0 0' }}>
+          <p style={{ fontSize: '0.875rem', color: '#706F6F', margin: '0.375rem 0 0' }}>
             Administra los estudiantes registrados en el sistema
           </p>
         </div>
@@ -200,7 +200,7 @@ export function EstudiantesView() {
       {/* Filters */}
       <div className="glass-card" style={{ padding: '1rem', marginBottom: '1rem', display: 'flex', flexWrap: 'wrap', gap: '0.75rem', alignItems: 'center' }}>
         <div style={{ position: 'relative', flex: '1 1 240px', maxWidth: 400 }}>
-          <Search size={16} style={{ position: 'absolute', left: '0.75rem', top: '50%', transform: 'translateY(-50%)', color: '#64748b' }} />
+          <Search size={16} style={{ position: 'absolute', left: '0.75rem', top: '50%', transform: 'translateY(-50%)', color: '#706F6F' }} />
           <input
             className="input-glass"
             placeholder="Buscar por carnet, nombre o carrera..."
@@ -220,7 +220,7 @@ export function EstudiantesView() {
       </div>
 
       {error && (
-        <div className="glass-card" style={{ padding: '1rem', marginBottom: '1rem', color: '#f87171' }}>
+        <div className="glass-card" style={{ padding: '1rem', marginBottom: '1rem', color: '#E57373' }}>
           {error}
         </div>
       )}
@@ -228,11 +228,11 @@ export function EstudiantesView() {
       {/* Table */}
       <div className="glass-card" style={{ padding: '1.5rem' }}>
         {loading ? (
-          <div style={{ padding: '2rem', textAlign: 'center', color: '#64748b' }}>
+          <div style={{ padding: '2rem', textAlign: 'center', color: '#706F6F' }}>
             <RefreshCw size={24} className="spin" style={{ margin: '0 auto' }} />
           </div>
         ) : filtered.length === 0 ? (
-          <div style={{ padding: '2.5rem', textAlign: 'center', color: '#64748b', fontSize: '0.875rem' }}>
+          <div style={{ padding: '2.5rem', textAlign: 'center', color: '#706F6F', fontSize: '0.875rem' }}>
             No se encontraron estudiantes
           </div>
         ) : (
@@ -253,15 +253,15 @@ export function EstudiantesView() {
                   <tr key={e.id}>
                     <td><span className="badge badge-carnet">{e.carnet}</span></td>
                     <td>
-                      <div style={{ fontWeight: 500, color: '#f8fafc' }}>{e.apellido}, {e.nombre}</div>
+                      <div style={{ fontWeight: 500, color: '#2C2C2C' }}>{e.apellido}, {e.nombre}</div>
                     </td>
-                    <td style={{ color: '#cbd5e1' }}>{e.carrera}</td>
+                    <td style={{ color: '#4A4949' }}>{e.carrera}</td>
                     <td>
-                      <div style={{ fontSize: '0.8125rem', display: 'flex', alignItems: 'center', gap: '0.25rem', color: '#94a3b8' }}>
+                      <div style={{ fontSize: '0.8125rem', display: 'flex', alignItems: 'center', gap: '0.25rem', color: '#706F6F' }}>
                         <Mail size={12} /> {e.correo}
                       </div>
                       {e.telefono && (
-                        <div style={{ fontSize: '0.8125rem', display: 'flex', alignItems: 'center', gap: '0.25rem', color: '#64748b' }}>
+                        <div style={{ fontSize: '0.8125rem', display: 'flex', alignItems: 'center', gap: '0.25rem', color: '#706F6F' }}>
                           <Phone size={12} /> {e.telefono}
                         </div>
                       )}
@@ -293,16 +293,16 @@ export function EstudiantesView() {
         <div className="modal-backdrop" onClick={() => !formLoading && setShowForm(false)}>
           <div className="glass-card-strong slide-in" style={{ maxWidth: 540, width: '100%', maxHeight: '90vh', overflowY: 'auto' }} onClick={(e) => e.stopPropagation()}>
             <div style={{ padding: '1.25rem 1.5rem', borderBottom: '1px solid rgba(255,255,255,0.05)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <h3 style={{ margin: 0, fontSize: '1.125rem', fontWeight: 700, color: '#f8fafc', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                {editing ? <><Pencil size={18} className="text-blue-400" /> Editar Estudiante</> : <><Plus size={18} className="text-blue-400" /> Nuevo Estudiante</>}
+              <h3 style={{ margin: 0, fontSize: '1.125rem', fontWeight: 700, color: '#2C2C2C', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                {editing ? <><Pencil size={18} className="" /> Editar Estudiante</> : <><Plus size={18} className="" /> Nuevo Estudiante</>}
               </h3>
-              <button onClick={() => !formLoading && setShowForm(false)} style={{ background: 'none', border: 'none', color: '#94a3b8', cursor: 'pointer' }}>
+              <button onClick={() => !formLoading && setShowForm(false)} style={{ background: 'none', border: 'none', color: '#706F6F', cursor: 'pointer' }}>
                 <X size={20} />
               </button>
             </div>
             <div style={{ padding: '1.5rem' }}>
               {formError && (
-                <div style={{ background: 'rgba(239, 68, 68, 0.1)', border: '1px solid rgba(239, 68, 68, 0.3)', borderRadius: 8, padding: '0.625rem 0.875rem', marginBottom: '1rem', color: '#f87171', fontSize: '0.8125rem' }}>
+                <div style={{ background: 'rgba(239, 68, 68, 0.1)', border: '1px solid rgba(220, 53, 69, 0.3)', borderRadius: 8, padding: '0.625rem 0.875rem', marginBottom: '1rem', color: '#E57373', fontSize: '0.8125rem' }}>
                   {formError}
                 </div>
               )}
@@ -316,7 +316,7 @@ export function EstudiantesView() {
                     disabled={!!editing || formLoading}
                     style={{ fontFamily: 'Courier New, monospace' }}
                   />
-                  <div style={{ fontSize: '0.6875rem', color: '#64748b', marginTop: '0.25rem' }}>Cualquier formato es válido</div>
+                  <div style={{ fontSize: '0.6875rem', color: '#706F6F', marginTop: '0.25rem' }}>Cualquier formato es válido</div>
                 </Field>
                 <Field label="Estado">
                   <select className="input-glass" value={form.estado} onChange={(e) => setForm({ ...form, estado: e.target.value as any })} disabled={formLoading}>
@@ -378,11 +378,11 @@ export function EstudiantesView() {
         <div className="modal-backdrop" onClick={() => setShowQR(false)}>
           <div className="glass-card-strong slide-in" style={{ maxWidth: 600, width: '100%' }} onClick={(e) => e.stopPropagation()}>
             <div style={{ padding: '1.25rem 1.5rem', borderBottom: '1px solid rgba(255,255,255,0.05)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <h3 style={{ margin: 0, fontSize: '1.125rem', fontWeight: 700, color: '#f8fafc', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                <QrCode size={18} className="text-blue-400" />
+              <h3 style={{ margin: 0, fontSize: '1.125rem', fontWeight: 700, color: '#2C2C2C', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                <QrCode size={18} className="" />
                 Credencial del Estudiante
               </h3>
-              <button onClick={() => setShowQR(false)} style={{ background: 'none', border: 'none', color: '#94a3b8', cursor: 'pointer' }}>
+              <button onClick={() => setShowQR(false)} style={{ background: 'none', border: 'none', color: '#706F6F', cursor: 'pointer' }}>
                 <X size={20} />
               </button>
             </div>
@@ -414,7 +414,7 @@ export function EstudiantesView() {
 function Field({ label, children, full }: { label: string; children: React.ReactNode; full?: boolean }) {
   return (
     <div style={{ gridColumn: full ? '1 / -1' : undefined }}>
-      <label style={{ display: 'block', fontSize: '0.8125rem', color: '#cbd5e1', marginBottom: '0.375rem', fontWeight: 500 }}>{label}</label>
+      <label style={{ display: 'block', fontSize: '0.8125rem', color: '#4A4949', marginBottom: '0.375rem', fontWeight: 500 }}>{label}</label>
       {children}
     </div>
   )

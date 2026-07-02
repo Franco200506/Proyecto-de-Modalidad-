@@ -82,14 +82,14 @@ export function AsistenciaRapidaView() {
 
   return (
     <div style={{ padding: '1.5rem' }} className="fade-in">
-      <h1 style={{ fontSize: '1.5rem', fontWeight: 700, color: '#f8fafc', margin: '0 0 1.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-        <Zap size={28} className="text-amber-400" /> Registro Rápido (Manual)
+      <h1 style={{ fontSize: '1.5rem', fontWeight: 700, color: '#2C2C2C', margin: '0 0 1.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+        <Zap size={28} className="" /> Registro Rápido (Manual)
       </h1>
 
       <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1.2fr) minmax(0, 1fr)', gap: '1rem' }} className="rapida-grid">
         {/* Search card */}
         <div className="glass-card" style={{ padding: '1.25rem' }}>
-          <h3 style={{ margin: '0 0 1rem', fontSize: '1rem', fontWeight: 600, color: '#f8fafc' }}>Buscar Estudiante</h3>
+          <h3 style={{ margin: '0 0 1rem', fontSize: '1rem', fontWeight: 600, color: '#2C2C2C' }}>Buscar Estudiante</h3>
 
           <div style={{ display: 'flex', gap: '0.5rem', marginBottom: '1rem' }}>
             <input
@@ -107,36 +107,36 @@ export function AsistenciaRapidaView() {
           </div>
 
           {error && (
-            <div style={{ background: 'rgba(239, 68, 68, 0.1)', border: '1px solid rgba(239, 68, 68, 0.3)', borderRadius: 8, padding: '0.625rem 0.875rem', marginBottom: '1rem', color: '#f87171', fontSize: '0.875rem', display: 'flex', alignItems: 'center', gap: '0.375rem' }}>
+            <div style={{ background: 'rgba(239, 68, 68, 0.1)', border: '1px solid rgba(220, 53, 69, 0.3)', borderRadius: 8, padding: '0.625rem 0.875rem', marginBottom: '1rem', color: '#E57373', fontSize: '0.875rem', display: 'flex', alignItems: 'center', gap: '0.375rem' }}>
               <XCircle size={16} /> {error}
             </div>
           )}
           {success && (
-            <div style={{ background: 'rgba(16, 185, 129, 0.1)', border: '1px solid rgba(16, 185, 129, 0.3)', borderRadius: 8, padding: '0.625rem 0.875rem', marginBottom: '1rem', color: '#34d399', fontSize: '0.875rem', display: 'flex', alignItems: 'center', gap: '0.375rem' }}>
+            <div style={{ background: 'rgba(16, 185, 129, 0.1)', border: '1px solid rgba(90, 178, 75, 0.3)', borderRadius: 8, padding: '0.625rem 0.875rem', marginBottom: '1rem', color: '#8FCB82', fontSize: '0.875rem', display: 'flex', alignItems: 'center', gap: '0.375rem' }}>
               <CheckCircle size={16} /> {success}
             </div>
           )}
 
           {estudiante && (
-            <div className="fade-in" style={{ background: 'rgba(15, 23, 42, 0.4)', borderRadius: 12, padding: '1rem', marginBottom: '1rem' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#94a3b8', marginBottom: '0.75rem', fontSize: '0.8125rem' }}>
+            <div className="fade-in" style={{ background: 'rgba(0, 157, 213, 0.05)', borderRadius: 12, padding: '1rem', marginBottom: '1rem' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#706F6F', marginBottom: '0.75rem', fontSize: '0.8125rem' }}>
                 <User size={14} /> Información del estudiante
               </div>
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
                 <div>
-                  <div style={{ fontSize: '0.6875rem', textTransform: 'uppercase', color: '#64748b', marginBottom: '0.25rem' }}>Nombre</div>
-                  <div style={{ fontWeight: 600, color: '#f8fafc' }}>{estudiante.nombre} {estudiante.apellido}</div>
+                  <div style={{ fontSize: '0.6875rem', textTransform: 'uppercase', color: '#706F6F', marginBottom: '0.25rem' }}>Nombre</div>
+                  <div style={{ fontWeight: 600, color: '#2C2C2C' }}>{estudiante.nombre} {estudiante.apellido}</div>
                 </div>
                 <div>
-                  <div style={{ fontSize: '0.6875rem', textTransform: 'uppercase', color: '#64748b', marginBottom: '0.25rem' }}>Carnet</div>
+                  <div style={{ fontSize: '0.6875rem', textTransform: 'uppercase', color: '#706F6F', marginBottom: '0.25rem' }}>Carnet</div>
                   <span className="badge badge-carnet">{estudiante.carnet}</span>
                 </div>
                 <div>
-                  <div style={{ fontSize: '0.6875rem', textTransform: 'uppercase', color: '#64748b', marginBottom: '0.25rem' }}>Carrera</div>
-                  <div style={{ color: '#cbd5e1' }}>{estudiante.carrera}</div>
+                  <div style={{ fontSize: '0.6875rem', textTransform: 'uppercase', color: '#706F6F', marginBottom: '0.25rem' }}>Carrera</div>
+                  <div style={{ color: '#4A4949' }}>{estudiante.carrera}</div>
                 </div>
                 <div>
-                  <div style={{ fontSize: '0.6875rem', textTransform: 'uppercase', color: '#64748b', marginBottom: '0.25rem' }}>Estado</div>
+                  <div style={{ fontSize: '0.6875rem', textTransform: 'uppercase', color: '#706F6F', marginBottom: '0.25rem' }}>Estado</div>
                   <span className={`badge badge-${estudiante.estado}`}>{estudiante.estado}</span>
                 </div>
               </div>
@@ -150,12 +150,12 @@ export function AsistenciaRapidaView() {
                     onClick={() => registrarAsistenciaManual('salida')}
                     style={{
                       flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.375rem',
-                      background: 'rgba(255, 255, 255, 0.05)', color: '#f1f5f9',
+                      background: '#E0E2E5', color: '#2C2C2C',
                       border: '1px solid rgba(255, 255, 255, 0.1)', borderRadius: 8,
                       padding: '0.625rem 1.25rem', fontWeight: 600, cursor: 'pointer', transition: 'all 0.2s',
                     }}
-                    onMouseEnter={(e) => { (e.currentTarget as HTMLButtonElement).style.borderColor = 'rgba(245, 158, 11, 0.5)'; (e.currentTarget as HTMLButtonElement).style.color = '#fbbf24' }}
-                    onMouseLeave={(e) => { (e.currentTarget as HTMLButtonElement).style.borderColor = 'rgba(255, 255, 255, 0.1)'; (e.currentTarget as HTMLButtonElement).style.color = '#f1f5f9' }}
+                    onMouseEnter={(e) => { (e.currentTarget as HTMLButtonElement).style.borderColor = 'rgba(245, 158, 11, 0.5)'; (e.currentTarget as HTMLButtonElement).style.color = '#F5A623' }}
+                    onMouseLeave={(e) => { (e.currentTarget as HTMLButtonElement).style.borderColor = 'rgba(255, 255, 255, 0.1)'; (e.currentTarget as HTMLButtonElement).style.color = '#2C2C2C' }}
                   >
                     <LogOut size={16} /> Registrar Salida
                   </button>
@@ -168,18 +168,18 @@ export function AsistenciaRapidaView() {
         {/* History card */}
         <div className="glass-card" style={{ padding: '1.25rem' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
-            <h3 style={{ margin: 0, fontSize: '1rem', fontWeight: 600, color: '#f8fafc', display: 'flex', alignItems: 'center', gap: '0.5rem' }}><Clock size={16} className="text-blue-400" /> Registros Manuales de Hoy</h3>
+            <h3 style={{ margin: 0, fontSize: '1rem', fontWeight: 600, color: '#2C2C2C', display: 'flex', alignItems: 'center', gap: '0.5rem' }}><Clock size={16} className="" /> Registros Manuales de Hoy</h3>
             <button className="btn-secondary" onClick={cargarHistorial} style={{ padding: '0.375rem 0.5rem', display: 'flex', alignItems: 'center', gap: '0.25rem', fontSize: '0.75rem' }}>
               <RefreshCw size={14} className={loadingHist ? 'spin' : ''} /> Recargar
             </button>
           </div>
 
           {loadingHist ? (
-            <div style={{ padding: '2rem', textAlign: 'center', color: '#64748b' }}>
+            <div style={{ padding: '2rem', textAlign: 'center', color: '#706F6F' }}>
               <RefreshCw size={24} className="spin" style={{ margin: '0 auto' }} />
             </div>
           ) : historial.length === 0 ? (
-            <div style={{ padding: '2rem', textAlign: 'center', color: '#64748b', fontSize: '0.875rem' }}>
+            <div style={{ padding: '2rem', textAlign: 'center', color: '#706F6F', fontSize: '0.875rem' }}>
               No hay registros hoy
             </div>
           ) : (
@@ -204,7 +204,7 @@ export function AsistenciaRapidaView() {
                           <span className="badge badge-salida">Salida</span>
                         )}
                       </td>
-                      <td style={{ fontSize: '0.8125rem', color: '#94a3b8' }}>{formatTime(r.fecha_hora)}</td>
+                      <td style={{ fontSize: '0.8125rem', color: '#706F6F' }}>{formatTime(r.fecha_hora)}</td>
                       <td>
                         <span className={`badge ${r.metodo === 'qr' ? 'badge-qr' : 'badge-manual'}`}>{r.metodo.toUpperCase()}</span>
                       </td>
