@@ -121,6 +121,48 @@ async function getDashboard() {
     carrera: a.estudiante?.carrera || 'N/A',
   }))
 
+  // === DATOS PARA KPIs INTERACTIVOS ===
+
+  // Lista de todos los estudiantes activos (para KPI Total)
+  const listaEstudiantes = await db.estudiante.findMany({
+    where: { estado: 'activo' },
+    select: { id: true, carnet: true, nombre: true, apellido: true, carrera: true, estado: true },
+    orderBy: { nombre: 'asc' },
+    take: 50,
+  })
+
+  // Lista de estudiantes presentes hoy (para KPI Presentes)
+  const presentesCarnets = entradasHoy.map(e => e.carnet)
+  const listaPresentes = presentesCarnets.length > 0
+    ? await db.estudiante.findMany({
+        where: { carnet: { in: presentesCarnets } },
+        select: { id: true, carnet: true, nombre: true, apellido: true, carrera: true },
+        orderBy: { nombre: 'asc' },
+      })
+    : []
+
+  // Lista de estudiantes ausentes hoy (para KPI Ausentes)
+  const listaAusentes = await db.estudiante.findMany({
+    where: {
+      estado: 'activo',
+      carnet: { notIn: presentesCarnets },
+    },
+    select: { id: true, carnet: true, nombre: true, apellido: true, carrera: true },
+    orderBy: { nombre: 'asc' },
+    take: 50,
+  })
+
+  // Detalle de tasa de asistencia por carrera (para KPI Tasa)
+  const tasaPorCarrera = distribucionCarreras.map(dc => {
+    const presentesCarrera = listaPresentes.filter(p => p.carrera === dc.carrera).length
+    return {
+      carrera: dc.carrera,
+      total: dc.cantidad,
+      presentes: presentesCarrera,
+      porcentaje: dc.cantidad > 0 ? Math.round((presentesCarrera / dc.cantidad) * 100) : 0,
+    }
+  })
+
   return NextResponse.json({
     totalEstudiantes,
     presentesHoy,
@@ -129,6 +171,11 @@ async function getDashboard() {
     distribucionCarreras,
     asistenciaSemanal,
     ultimosRegistros,
+    // Listas para KPIs interactivos
+    listaEstudiantes,
+    listaPresentes,
+    listaAusentes,
+    tasaPorCarrera,
   })
 }
 

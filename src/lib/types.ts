@@ -100,6 +100,11 @@ export interface DashboardStats {
     nombre_completo: string
     carrera: string
   }[]
+  // Listas para KPIs interactivos
+  listaEstudiantes: { id: number; carnet: string; nombre: string; apellido: string; carrera: string; estado: string }[]
+  listaPresentes: { id: number; carnet: string; nombre: string; apellido: string; carrera: string }[]
+  listaAusentes: { id: number; carnet: string; nombre: string; apellido: string; carrera: string }[]
+  tasaPorCarrera: { carrera: string; total: number; presentes: number; porcentaje: number }[]
 }
 
 export interface ReportePorcentajeItem {
