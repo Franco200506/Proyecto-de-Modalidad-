@@ -5,9 +5,9 @@
  * - ColorPicker: selector de color de tarjeta
  */
 import { useRef, useState } from 'react'
-import type { ColorTarjeta, TemplateCarnet } from '@/lib/types'
-import { COLORES_TARJETA, TEMPLATES_CARNET } from '@/lib/types'
-import { Upload, X, User } from 'lucide-react'
+import type { ColorTarjeta, TemplateCarnet, QrPosition } from '@/lib/types'
+import { COLORES_TARJETA, TEMPLATES_CARNET, QR_POSITIONS } from '@/lib/types'
+import { Upload, X, User, Image as ImageIcon } from 'lucide-react'
 
 interface PhotoUploaderProps {
   value: string | null | undefined
@@ -221,11 +221,12 @@ interface TemplatePickerProps {
 export function TemplatePicker({ value, onChange, disabled }: TemplatePickerProps) {
   const current = value || 'minimalista'
   const previews: Record<TemplateCarnet, { bg: string; accent: string; label: string }> = {
-    'minimalista':  { bg: '#FFFFFF', accent: '#5AB24B', label: 'Blanco' },
-    'zona-verde':   { bg: '#5AB24B', accent: '#FFFFFF', label: 'Verde' },
-    'clasico':      { bg: '#009DD5', accent: '#FFFFFF', label: 'Azul' },
-    'moderno':      { bg: '#007BA8', accent: '#4DBBE5', label: 'Oscuro' },
-    'corporativo':  { bg: '#3F8A33', accent: '#FFFFFF', label: 'Split' },
+    'minimalista':   { bg: '#FFFFFF', accent: '#5AB24B', label: 'Blanco' },
+    'zona-verde':    { bg: '#5AB24B', accent: '#FFFFFF', label: 'Verde' },
+    'clasico':       { bg: '#009DD5', accent: '#FFFFFF', label: 'Azul' },
+    'moderno':       { bg: '#007BA8', accent: '#4DBBE5', label: 'Oscuro' },
+    'corporativo':   { bg: '#3F8A33', accent: '#FFFFFF', label: 'Split' },
+    'personalizado': { bg: '#F0F2F4', accent: '#5AB24B', label: 'Subir' },
   }
 
   return (
@@ -307,6 +308,261 @@ export function TemplatePicker({ value, onChange, disabled }: TemplatePickerProp
       </div>
       <div style={{ fontSize: '0.6875rem', color: '#000000', marginTop: '0.375rem' }}>
         {TEMPLATES_CARNET.find((t) => t.value === current)?.description}
+      </div>
+    </div>
+  )
+}
+
+/* ============================================================
+   CustomTemplateUploader — Subir diseño propio de carnet
+   ============================================================ */
+interface CustomTemplateUploaderProps {
+  value: string | null | undefined
+  onChange: (image: string | null) => void
+  disabled?: boolean
+}
+
+export function CustomTemplateUploader({ value, onChange, disabled }: CustomTemplateUploaderProps) {
+  const inputRef = useRef<HTMLInputElement>(null)
+  const [error, setError] = useState('')
+
+  function handleFile(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0]
+    if (!file) return
+    setError('')
+
+    if (!file.type.startsWith('image/')) {
+      setError('El archivo debe ser una imagen')
+      return
+    }
+
+    if (file.size > 3 * 1024 * 1024) {
+      setError('La imagen no debe superar 3MB')
+      return
+    }
+
+    const reader = new FileReader()
+    reader.onload = (ev) => {
+      // Redimensionar a 540x340 manteniendo proporción (recorte desde centro)
+      const img = new Image()
+      img.onload = () => {
+        const canvas = document.createElement('canvas')
+        const targetW = 540
+        const targetH = 340
+        canvas.width = targetW
+        canvas.height = targetH
+        const ctx = canvas.getContext('2d')
+        if (!ctx) {
+          setError('Error procesando imagen')
+          return
+        }
+        // Recorte desde el centro para llenar 540x340
+        const scale = Math.max(targetW / img.width, targetH / img.height)
+        const scaledW = img.width * scale
+        const scaledH = img.height * scale
+        const sx = (scaledW - targetW) / 2 / scale
+        const sy = (scaledH - targetH) / 2 / scale
+        ctx.drawImage(img, sx, sy, targetW / scale, targetH / scale, 0, 0, targetW, targetH)
+        const dataUrl = canvas.toDataURL('image/jpeg', 0.9)
+        onChange(dataUrl)
+      }
+      img.onerror = () => setError('Error cargando imagen')
+      img.src = ev.target?.result as string
+    }
+    reader.onerror = () => setError('Error leyendo archivo')
+    reader.readAsDataURL(file)
+  }
+
+  function removeImage() {
+    onChange(null)
+    if (inputRef.current) inputRef.current.value = ''
+  }
+
+  return (
+    <div style={{
+      background: '#F5F7FA',
+      border: '1px solid #D0D3D6',
+      borderRadius: 8,
+      padding: '1rem',
+    }}>
+      <label style={{
+        display: 'block', fontSize: '0.8125rem', color: '#000000',
+        marginBottom: '0.5rem', fontWeight: 600,
+      }}>
+        Sube tu diseño de carnet
+      </label>
+
+      {value ? (
+        <div style={{ display: 'flex', gap: '0.875rem', alignItems: 'flex-start' }}>
+          {/* Preview */}
+          <div style={{
+            width: 162, height: 102, borderRadius: 6,
+            overflow: 'hidden', flexShrink: 0,
+            border: '1px solid #D0D3D6',
+            position: 'relative',
+          }}>
+            <img src={value} alt="Preview diseño" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+            {/* Indicador de posición QR */}
+            <div style={{
+              position: 'absolute', bottom: 4, right: 4,
+              width: 24, height: 24, borderRadius: 3,
+              background: 'rgba(255,255,255,0.8)',
+              border: '1px solid #5AB24B',
+              display: 'flex', alignItems: 'center', justifyContent: 'center',
+              fontSize: 8, fontWeight: 700, color: '#5AB24B',
+            }}>
+              QR
+            </div>
+          </div>
+          {/* Controles */}
+          <div style={{ flex: 1 }}>
+            <input
+              ref={inputRef}
+              type="file"
+              accept="image/*"
+              onChange={handleFile}
+              disabled={disabled}
+              style={{ display: 'none' }}
+            />
+            <div style={{ display: 'flex', gap: '0.5rem', marginBottom: '0.5rem' }}>
+              <button
+                type="button"
+                className="btn-blue"
+                onClick={() => inputRef.current?.click()}
+                disabled={disabled}
+                style={{ display: 'flex', alignItems: 'center', gap: '0.375rem', fontSize: '0.8125rem', padding: '0.5rem 0.875rem' }}
+              >
+                <Upload size={14} /> Cambiar diseño
+              </button>
+              <button
+                type="button"
+                className="btn-secondary"
+                onClick={removeImage}
+                disabled={disabled}
+                style={{ display: 'flex', alignItems: 'center', gap: '0.375rem', fontSize: '0.8125rem', padding: '0.5rem 0.875rem', color: '#DC3545' }}
+              >
+                <X size={14} /> Quitar
+              </button>
+            </div>
+            <div style={{ fontSize: '0.6875rem', color: '#000000', lineHeight: 1.5 }}>
+              ✅ Tu diseño se usa como fondo del carnet<br />
+              ✅ El sistema agrega automáticamente el código QR<br />
+              ✅ Selecciona la posición del QR abajo
+            </div>
+          </div>
+        </div>
+      ) : (
+        <div>
+          <input
+            ref={inputRef}
+            type="file"
+            accept="image/*"
+            onChange={handleFile}
+            disabled={disabled}
+            style={{ display: 'none' }}
+          />
+          <button
+            type="button"
+            onClick={() => inputRef.current?.click()}
+            disabled={disabled}
+            style={{
+              width: '100%',
+              padding: '1.5rem',
+              border: '2px dashed #5AB24B',
+              borderRadius: 8,
+              background: '#FFFFFF',
+              cursor: disabled ? 'not-allowed' : 'pointer',
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              gap: '0.5rem',
+              color: '#000000',
+            }}
+          >
+            <ImageIcon size={32} style={{ color: '#5AB24B' }} />
+            <span style={{ fontSize: '0.875rem', fontWeight: 600 }}>Haz clic para subir tu diseño</span>
+            <span style={{ fontSize: '0.6875rem', color: '#000000' }}>
+              JPG, PNG o WebP. Máx 3MB. Se redimensiona a 540×340px.
+            </span>
+          </button>
+        </div>
+      )}
+
+      {error && (
+        <div style={{ fontSize: '0.75rem', color: '#DC3545', marginTop: '0.5rem' }}>
+          {error}
+        </div>
+      )}
+    </div>
+  )
+}
+
+/* ============================================================
+   QrPositionSelector — Selector de posición del QR
+   ============================================================ */
+interface QrPositionSelectorProps {
+  value: QrPosition | undefined
+  onChange: (pos: QrPosition) => void
+  disabled?: boolean
+}
+
+export function QrPositionSelector({ value, onChange, disabled }: QrPositionSelectorProps) {
+  const current = value || 'bottom-right'
+
+  const positionStyles: Record<QrPosition, React.CSSProperties> = {
+    'top-left': { top: 4, left: 4 },
+    'top-right': { top: 4, right: 4 },
+    'bottom-left': { bottom: 4, left: 4 },
+    'bottom-right': { bottom: 4, right: 4 },
+    'center': { top: '50%', left: '50%', transform: 'translate(-50%, -50%)' },
+  }
+
+  return (
+    <div>
+      <label style={{
+        display: 'block', fontSize: '0.8125rem', color: '#000000',
+        marginBottom: '0.375rem', fontWeight: 500,
+      }}>
+        Posición del código QR
+      </label>
+      <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', flexWrap: 'wrap' }}>
+        {/* Selector visual */}
+        <div style={{
+          width: 80, height: 50, borderRadius: 4,
+          background: '#F0F2F4', border: '1px solid #D0D3D6',
+          position: 'relative', flexShrink: 0,
+        }}>
+          {(Object.keys(positionStyles) as QrPosition[]).map((pos) => (
+            <div
+              key={pos}
+              onClick={() => !disabled && onChange(pos)}
+              style={{
+                position: 'absolute',
+                width: 12, height: 12, borderRadius: 2,
+                background: current === pos ? '#5AB24B' : '#D0D3D6',
+                border: current === pos ? '1px solid #3F8A33' : '1px solid transparent',
+                cursor: disabled ? 'not-allowed' : 'pointer',
+                transition: 'all 0.2s',
+                ...positionStyles[pos],
+              }}
+            />
+          ))}
+        </div>
+        {/* Selector dropdown */}
+        <select
+          className="input-glass"
+          value={current}
+          onChange={(e) => onChange(e.target.value as QrPosition)}
+          disabled={disabled}
+          style={{ width: 'auto', minWidth: 180, fontSize: '0.8125rem' }}
+        >
+          {QR_POSITIONS.map((p) => (
+            <option key={p.value} value={p.value}>{p.label}</option>
+          ))}
+        </select>
+      </div>
+      <div style={{ fontSize: '0.6875rem', color: '#000000', marginTop: '0.375rem' }}>
+        El QR se colocará en: <strong>{QR_POSITIONS.find((p) => p.value === current)?.label}</strong>
       </div>
     </div>
   )

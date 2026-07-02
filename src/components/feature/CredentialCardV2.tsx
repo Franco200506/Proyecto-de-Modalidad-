@@ -59,6 +59,8 @@ export function CredentialCardV2WithQR({ estudiante, qrDataUrl }: { estudiante: 
       return <TemplateModerno estudiante={estudiante} qrDataUrl={qrDataUrl} />
     case 'corporativo':
       return <TemplateCorporativo estudiante={estudiante} qrDataUrl={qrDataUrl} />
+    case 'personalizado':
+      return <TemplatePersonalizado estudiante={estudiante} qrDataUrl={qrDataUrl} />
     case 'minimalista':
     default:
       return <TemplateMinimalista estudiante={estudiante} qrDataUrl={qrDataUrl} />
@@ -462,6 +464,77 @@ function TemplateCorporativo({ estudiante, qrDataUrl }: CredentialCardV2Props) {
   )
 }
 
+/* ============================================================
+   PLANTILLA 6: PERSONALIZADO (imagen subida por el usuario)
+   ============================================================ */
+function TemplatePersonalizado({ estudiante, qrDataUrl }: CredentialCardV2Props) {
+  const qrPos = estudiante.custom_qr_position || 'bottom-right'
+  const customImage = estudiante.custom_template_image
+
+  // Posiciones del QR
+  const qrPositions: Record<string, React.CSSProperties> = {
+    'top-left':     { top: 12, left: 12 },
+    'top-right':    { top: 12, right: 12 },
+    'bottom-left':  { bottom: 12, left: 12 },
+    'bottom-right': { bottom: 12, right: 12 },
+    'center':       { top: '50%', left: '50%', transform: 'translate(-50%, -50%)' },
+  }
+
+  if (!customImage) {
+    // Si no hay imagen, mostrar mensaje
+    return (
+      <div style={{
+        width: 540, height: 340, borderRadius: 12,
+        background: '#FFFFFF', border: '1px solid #D0D3D6',
+        boxShadow: '0 4px 20px rgba(0,0,0,0.1)',
+        display: 'flex', flexDirection: 'column',
+        alignItems: 'center', justifyContent: 'center',
+        fontFamily: "'Inter', sans-serif", color: '#706F6F',
+        gap: '0.5rem',
+      }}>
+        <div style={{ fontSize: 14, fontWeight: 600 }}>Diseño personalizado no configurado</div>
+        <div style={{ fontSize: 11, color: '#A8A7A7' }}>Edita el estudiante y sube una imagen de diseño</div>
+      </div>
+    )
+  }
+
+  return (
+    <div style={{
+      width: 540, height: 340, borderRadius: 12,
+      boxShadow: '0 4px 20px rgba(0,0,0,0.1)',
+      position: 'relative', overflow: 'hidden',
+      fontFamily: "'Inter', sans-serif",
+    }}>
+      {/* Imagen de fondo (diseño del usuario) */}
+      <img
+        src={customImage}
+        alt="Diseño personalizado"
+        style={{
+          width: '100%', height: '100%',
+          objectFit: 'cover', display: 'block',
+          position: 'absolute', top: 0, left: 0,
+        }}
+      />
+      {/* QR superpuesto en la posición seleccionada */}
+      <div style={{
+        position: 'absolute',
+        ...qrPositions[qrPos],
+        background: '#FFFFFF',
+        padding: 6, borderRadius: 6,
+        boxShadow: '0 2px 8px rgba(0,0,0,0.3)',
+        border: '1px solid #D0D3D6',
+        zIndex: 2,
+      }}>
+        {qrDataUrl ? (
+          <img src={qrDataUrl} alt="QR" style={{ width: 80, height: 80, display: 'block' }} />
+        ) : (
+          <div style={{ width: 80, height: 80, display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#A8A7A7', fontSize: 9 }}>...</div>
+        )}
+      </div>
+    </div>
+  )
+}
+
 /**
  * Genera el HTML para impresión de la credencial según la plantilla seleccionada
  */
@@ -580,6 +653,23 @@ export function imprimirCredencialV2(estudiante: Estudiante, qrDataUrl: string) 
             <div class="estado-badge"><span class="dot"></span>${estadoLabel}</div>
             <div class="qr-small"><img src="${qrDataUrl}" alt="QR" /></div>
           </div>
+        </div>
+      </div>`
+  } else if (template === 'personalizado') {
+    const qrPosCss: Record<string, string> = {
+      'top-left':     'top: 12px; left: 12px;',
+      'top-right':    'top: 12px; right: 12px;',
+      'bottom-left':  'bottom: 12px; left: 12px;',
+      'bottom-right': 'bottom: 12px; right: 12px;',
+      'center':       'top: 50%; left: 50%; transform: translate(-50%, -50%);',
+    }
+    const posCss = qrPosCss[estudiante.custom_qr_position || 'bottom-right'] || qrPosCss['bottom-right']
+    const customImg = estudiante.custom_template_image || ''
+    cardHtml = `
+      <div class="card personalizado" style="background: #FFFFFF; border: 1px solid #D0D3D6;">
+        ${customImg ? `<img src="${customImg}" alt="Diseño" style="width:100%;height:100%;object-fit:cover;position:absolute;top:0;left:0;" />` : '<div style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;color:#706F6F;font-size:14px;">Diseño personalizado no configurado</div>'}
+        <div style="position:absolute;${posCss}background:#FFFFFF;padding:6px;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,0.3);border:1px solid #D0D3D6;z-index:2;">
+          <img src="${qrDataUrl}" alt="QR" style="width:80px;height:80px;display:block;" />
         </div>
       </div>`
   } else {

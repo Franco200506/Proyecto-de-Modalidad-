@@ -5,7 +5,7 @@ import type { Estudiante } from '@/lib/types'
 import { CARRERAS_DISPONIBLES } from '@/lib/types'
 import { useNav } from '@/lib/nav'
 import { CredentialCardV2WithQR as CredentialCardV2, imprimirCredencialV2 } from '@/components/feature/CredentialCardV2'
-import { PhotoUploader, ColorPicker, TemplatePicker } from '@/components/feature/StudentFormFields'
+import { PhotoUploader, ColorPicker, TemplatePicker, CustomTemplateUploader, QrPositionSelector } from '@/components/feature/StudentFormFields'
 import {
   Plus, Search, QrCode, Pencil, Trash2, X, RefreshCw, Mail, Phone, Download, Printer, Users,
 } from 'lucide-react'
@@ -40,7 +40,7 @@ export function EstudiantesView() {
       carnet: '', nombre: '', apellido: '', carrera: CARRERAS_DISPONIBLES[0],
       universidad: 'Universidad de Control',
       correo: '', telefono: '', foto: null, color_tarjeta: 'azul',
-      template: 'minimalista',
+      template: 'minimalista', custom_template_image: null, custom_qr_position: 'bottom-right',
       estado: 'activo',
     }
   }
@@ -371,6 +371,26 @@ export function EstudiantesView() {
                     disabled={formLoading}
                   />
                 </div>
+
+                {/* Diseño personalizado (solo si template === 'personalizado') */}
+                {form.template === 'personalizado' && (
+                  <>
+                    <div style={{ gridColumn: '1 / -1' }}>
+                      <CustomTemplateUploader
+                        value={form.custom_template_image}
+                        onChange={(img) => setForm({ ...form, custom_template_image: img })}
+                        disabled={formLoading}
+                      />
+                    </div>
+                    <div style={{ gridColumn: '1 / -1' }}>
+                      <QrPositionSelector
+                        value={form.custom_qr_position}
+                        onChange={(pos) => setForm({ ...form, custom_qr_position: pos })}
+                        disabled={formLoading}
+                      />
+                    </div>
+                  </>
+                )}
               </div>
             </div>
             <div style={{ padding: '1rem 1.5rem', borderTop: '1px solid rgba(255,255,255,0.05)', display: 'flex', justifyContent: 'flex-end', gap: '0.5rem' }}>

@@ -33,7 +33,9 @@ model Estudiante {
   telefono       String?
   foto           String?   // base64 data URL de la foto del estudiante
   color_tarjeta  String    @default("azul") // color del carnet: azul, verde, morado, rojo, naranja, gris
-  template       String    @default("minimalista") // plantilla: minimalista, zona-verde, clasico, moderno, corporativo
+  template       String    @default("minimalista") // plantilla: minimalista, zona-verde, clasico, moderno, corporativo, personalizado
+  custom_template_image String? // base64 data URL del diseño personalizado de carnet
+  custom_qr_position String @default("bottom-right") // posición del QR en diseño personalizado
   estado         String    @default("activo") // 'activo' | 'inactivo' | 'suspendido'
   qr_generado    Boolean   @default(false)
   fecha_registro DateTime  @default(now())

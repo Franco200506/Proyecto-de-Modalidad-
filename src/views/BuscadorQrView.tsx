@@ -13,7 +13,7 @@ import { apiFetch } from '@/lib/api-client'
 import type { Estudiante } from '@/lib/types'
 import { CARRERAS_DISPONIBLES } from '@/lib/types'
 import { CredentialCardV2WithQR as CredentialCardV2, imprimirCredencialV2 } from '@/components/feature/CredentialCardV2'
-import { PhotoUploader, ColorPicker, TemplatePicker } from '@/components/feature/StudentFormFields'
+import { PhotoUploader, ColorPicker, TemplatePicker, CustomTemplateUploader, QrPositionSelector } from '@/components/feature/StudentFormFields'
 import {
   QrCode, Search, Download, Printer, RotateCcw, AlertCircle, Loader2,
   X, Plus, UserPlus,
@@ -43,7 +43,7 @@ export function BuscadorQrView() {
       carnet: '', nombre: '', apellido: '', carrera: CARRERAS_DISPONIBLES[0],
       universidad: 'Universidad de Control',
       correo: '', telefono: '', foto: null, color_tarjeta: 'azul',
-      template: 'minimalista',
+      template: 'minimalista', custom_template_image: null, custom_qr_position: 'bottom-right',
       estado: 'activo',
     }
   }
@@ -559,6 +559,26 @@ export function BuscadorQrView() {
                     disabled={createLoading}
                   />
                 </div>
+
+                {/* Diseño personalizado (solo si template === 'personalizado') */}
+                {createForm.template === 'personalizado' && (
+                  <>
+                    <div style={{ gridColumn: '1 / -1' }}>
+                      <CustomTemplateUploader
+                        value={createForm.custom_template_image}
+                        onChange={(img) => setCreateForm({ ...createForm, custom_template_image: img })}
+                        disabled={createLoading}
+                      />
+                    </div>
+                    <div style={{ gridColumn: '1 / -1' }}>
+                      <QrPositionSelector
+                        value={createForm.custom_qr_position}
+                        onChange={(pos) => setCreateForm({ ...createForm, custom_qr_position: pos })}
+                        disabled={createLoading}
+                      />
+                    </div>
+                  </>
+                )}
               </div>
             </div>
 

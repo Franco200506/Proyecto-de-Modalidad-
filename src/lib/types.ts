@@ -14,7 +14,8 @@ export interface Usuario {
 
 export type EstadoEstudiante = 'activo' | 'inactivo' | 'suspendido'
 export type ColorTarjeta = 'azul' | 'verde' | 'morado' | 'rojo' | 'naranja' | 'gris' | 'rosa' | 'turquesa'
-export type TemplateCarnet = 'minimalista' | 'zona-verde' | 'clasico' | 'moderno' | 'corporativo'
+export type TemplateCarnet = 'minimalista' | 'zona-verde' | 'clasico' | 'moderno' | 'corporativo' | 'personalizado'
+export type QrPosition = 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right' | 'center'
 
 export interface Estudiante {
   id?: number
@@ -28,6 +29,8 @@ export interface Estudiante {
   foto?: string | null  // base64 data URL
   color_tarjeta?: ColorTarjeta
   template?: TemplateCarnet
+  custom_template_image?: string | null  // base64 data URL del diseño personalizado
+  custom_qr_position?: QrPosition
   estado: EstadoEstudiante
   qr_generado?: boolean
   fecha_registro?: string
@@ -39,6 +42,15 @@ export const TEMPLATES_CARNET: { value: TemplateCarnet; label: string; descripti
   { value: 'clasico', label: 'Clásico', description: 'Banda superior azul, diseño tradicional' },
   { value: 'moderno', label: 'Moderno', description: 'Fondo oscuro con acentos verde y azul' },
   { value: 'corporativo', label: 'Corporativo', description: 'Diseño dividido azul/verde corporativo' },
+  { value: 'personalizado', label: 'Diseño Propio', description: 'Sube tu propia imagen de diseño y el sistema le agrega el QR' },
+]
+
+export const QR_POSITIONS: { value: QrPosition; label: string }[] = [
+  { value: 'top-left', label: 'Superior Izquierda' },
+  { value: 'top-right', label: 'Superior Derecha' },
+  { value: 'bottom-left', label: 'Inferior Izquierda' },
+  { value: 'bottom-right', label: 'Inferior Derecha' },
+  { value: 'center', label: 'Centro' },
 ]
 
 export const COLORES_TARJETA: { value: ColorTarjeta; label: string; from: string; to: string; chip: string }[] = [
