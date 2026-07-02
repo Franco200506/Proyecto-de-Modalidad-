@@ -151,55 +151,60 @@
 }
 
 /* ============================================================
-   TARJETAS Y SUPERFICIES — blancas sobre fondo blanco
+   TARJETAS Y SUPERFICIES — diseño mejorado con profundidad
    ============================================================ */
 .glass-card {
   background: #FFFFFF;
-  border: 1px solid #D0D3D6;
-  border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  border: 1px solid #E0E2E5;
+  border-radius: 14px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
 }
 
 .glass-card-strong {
   background: #FFFFFF;
   border: 1px solid #D0D3D6;
   border-radius: 16px;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.10), 0 2px 8px rgba(0, 0, 0, 0.04);
 }
 
 /* ============================================================
-   BOTONES — VERDES
+   BOTONES — diseño mejorado con profundidad
    ============================================================ */
 .btn-primary {
-  background: #5AB24B;
+  background: linear-gradient(135deg, #5AB24B 0%, #4A9F3D 100%);
   color: #000000;
   border: none;
-  border-radius: 8px;
+  border-radius: 10px;
   padding: 0.625rem 1.25rem;
   font-weight: 700;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all 0.25s ease;
+  box-shadow: 0 2px 6px rgba(90, 178, 75, 0.25);
 }
 .btn-primary:hover {
-  background: #3F8A33;
-  box-shadow: 0 4px 12px rgba(90, 178, 75, 0.4);
-  transform: translateY(-1px);
+  background: linear-gradient(135deg, #4A9F3D 0%, #3F8A33 100%);
+  box-shadow: 0 6px 18px rgba(90, 178, 75, 0.35);
+  transform: translateY(-2px);
 }
-.btn-primary:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+.btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; }
 
 .btn-secondary {
   background: #FFFFFF;
   color: #000000;
-  border: 1px solid #5AB24B;
-  border-radius: 8px;
+  border: 1.5px solid #009DD5;
+  border-radius: 10px;
   padding: 0.625rem 1.25rem;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all 0.25s ease;
+  box-shadow: 0 1px 3px rgba(0, 157, 213, 0.08);
 }
 .btn-secondary:hover {
-  background: #F0F2F4;
-  border-color: #3F8A33;
+  background: #F0F7FB;
+  border-color: #007BA8;
+  box-shadow: 0 3px 10px rgba(0, 157, 213, 0.15);
+  transform: translateY(-1px);
 }
 
 .btn-success {
@@ -219,21 +224,22 @@
 
 /* Botón azul corporativo */
 .btn-blue {
-  background: #009DD5;
+  background: linear-gradient(135deg, #009DD5 0%, #007BA8 100%);
   color: #000000;
   border: none;
-  border-radius: 8px;
+  border-radius: 10px;
   padding: 0.625rem 1.25rem;
   font-weight: 700;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all 0.25s ease;
+  box-shadow: 0 2px 6px rgba(0, 157, 213, 0.2);
 }
 .btn-blue:hover {
-  background: #007BA8;
-  box-shadow: 0 4px 12px rgba(0, 157, 213, 0.4);
-  transform: translateY(-1px);
+  background: linear-gradient(135deg, #007BA8 0%, #005C7A 100%);
+  box-shadow: 0 6px 18px rgba(0, 157, 213, 0.3);
+  transform: translateY(-2px);
 }
-.btn-blue:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+.btn-blue:disabled { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; }
 
 .btn-danger {
   background: #DC3545;
@@ -251,25 +257,27 @@
 }
 
 /* ============================================================
-   INPUTS — fondo blanco, texto negro
+   INPUTS — diseño mejorado con mejor foco
    ============================================================ */
 .input-glass {
-  background: #FFFFFF;
-  border: 1px solid #D0D3D6;
+  background: #FAFBFC;
+  border: 1.5px solid #D0D3D6;
   color: #000000;
-  border-radius: 8px;
-  padding: 0.625rem 0.875rem;
+  border-radius: 10px;
+  padding: 0.6875rem 0.9375rem;
   width: 100%;
   font-family: inherit;
+  font-size: 0.875rem;
   outline: none;
-  transition: all 0.2s;
+  transition: all 0.25s ease;
 }
 .input-glass:focus {
-  border-color: #5AB24B;
-  box-shadow: 0 0 0 3px rgba(90, 178, 75, 0.2);
+  border-color: #009DD5;
+  background: #FFFFFF;
+  box-shadow: 0 0 0 4px rgba(0, 157, 213, 0.1);
 }
-.input-glass::placeholder { color: #706F6F; }
-.input-glass:disabled { background: #F0F2F4; opacity: 0.7; cursor: not-allowed; }
+.input-glass::placeholder { color: #A8A7A7; }
+.input-glass:disabled { background: #F0F2F4; opacity: 0.6; cursor: not-allowed; }
 
 /* ============================================================
    BADGES — texto negro
@@ -303,22 +311,23 @@
 }
 .custom-table thead th {
   text-align: left;
-  padding: 0.75rem 1rem;
+  padding: 0.875rem 1rem;
   color: #000000;
-  font-size: 0.75rem;
+  font-size: 0.6875rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
-  border-bottom: 2px solid #5AB24B;
-  background: #F0F2F4;
+  letter-spacing: 0.08em;
+  border-bottom: 2px solid #009DD5;
+  background: #F5F7FA;
 }
 .custom-table tbody td {
-  padding: 0.75rem 1rem;
+  padding: 0.875rem 1rem;
   color: #000000;
-  border-bottom: 1px solid #E0E2E5;
+  border-bottom: 1px solid #E8EAEC;
   font-size: 0.875rem;
+  transition: background 0.15s;
 }
-.custom-table tbody tr:hover { background: #F0F2F4; }
+.custom-table tbody tr:hover { background: #F0F7FB; }
 
 /* ============================================================
    ANIMACIONES
@@ -403,31 +412,34 @@
 }
 
 /* ============================================================
-   SIDEBAR LINKS — intercalado verde/azul
+   SIDEBAR LINKS — diseño mejorado con profundidad
    ============================================================ */
 .sidebar-link {
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  padding: 0.625rem 1rem;
-  border-radius: 8px;
+  padding: 0.6875rem 1rem;
+  border-radius: 10px;
   color: #000000;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all 0.25s ease;
   border-left: 3px solid transparent;
   font-weight: 600;
   font-size: 0.875rem;
+  position: relative;
 }
 .sidebar-link:hover {
-  background: #5AB24B;
+  background: rgba(90, 178, 75, 0.08);
   color: #000000;
-  transform: translateX(2px);
+  border-left-color: #5AB24B;
+  transform: translateX(3px);
 }
 .sidebar-link.active {
-  background: #009DD5;
-  color: #000000;
-  border-left: 3px solid #007BA8;
+  background: linear-gradient(135deg, rgba(0, 157, 213, 0.15), rgba(0, 123, 168, 0.1));
+  color: #007BA8;
+  border-left-color: #009DD5;
   font-weight: 700;
+  box-shadow: inset 3px 0 12px -6px rgba(0, 157, 213, 0.25), 0 1px 4px rgba(0, 157, 213, 0.08);
 }
 
 /* ============================================================

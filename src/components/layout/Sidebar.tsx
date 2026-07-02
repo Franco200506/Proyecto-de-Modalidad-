@@ -22,7 +22,6 @@ const GUARDIA_ITEMS: NavItem[] = [
   { view: 'guardia-asistencia-rapida', label: 'Registro Rápido', icon: Zap },
 ]
 
-// Paleta corporativa
 const AZUL = '#009DD5'
 const VERDE = '#5AB24B'
 const NEGRO = '#000000'
@@ -42,38 +41,36 @@ export function Sidebar() {
         width: 260,
         height: '100%',
         background: '#FFFFFF',
-        borderRight: '1px solid #D0D3D6',
+        borderRight: '1px solid #E0E2E5',
         display: 'flex',
         flexDirection: 'column',
         flexShrink: 0,
+        boxShadow: '2px 0 12px rgba(0, 0, 0, 0.04)',
       }}
     >
-      {/* Brand */}
-      <div
-        style={{
-          padding: '1.5rem 1.25rem',
-          borderBottom: '1px solid #D0D3D6',
-        }}
-      >
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-          <div
-            style={{
-              width: 40, height: 40, borderRadius: 10,
-              background: `linear-gradient(135deg, ${AZUL} 0%, ${VERDE} 100%)`,
-              display: 'flex', alignItems: 'center', justifyContent: 'center',
-              boxShadow: '0 4px 12px rgba(0, 157, 213, 0.25)',
-              border: `2px solid ${NEGRO}`,
-            }}
-          >
-            <ShieldCheck size={22} color={NEGRO} />
+      {/* Brand — diseño mejorado */}
+      <div style={{
+        padding: '1.5rem 1.25rem',
+        borderBottom: '1px solid #E8EAEC',
+        display: 'flex',
+        alignItems: 'center',
+        gap: '0.875rem',
+      }}>
+        <div style={{
+          width: 44, height: 44, borderRadius: 12,
+          background: `linear-gradient(135deg, ${AZUL} 0%, ${VERDE} 100%)`,
+          display: 'flex', alignItems: 'center', justifyContent: 'center',
+          boxShadow: '0 4px 14px rgba(0, 157, 213, 0.2)',
+          border: '1.5px solid rgba(0, 157, 213, 0.15)',
+        }}>
+          <ShieldCheck size={22} color={NEGRO} />
+        </div>
+        <div>
+          <div style={{ fontWeight: 700, fontSize: '0.9375rem', color: NEGRO, lineHeight: 1.25 }}>
+            Control de Asistencia
           </div>
-          <div>
-            <div style={{ fontWeight: 700, fontSize: '0.9375rem', color: NEGRO, lineHeight: 1.2 }}>
-              Control de Asistencia
-            </div>
-            <div style={{ fontSize: '0.6875rem', color: NEGRO, marginTop: 2, fontWeight: 600 }}>
-              Universidad
-            </div>
+          <div style={{ fontSize: '0.6875rem', color: '#706F6F', marginTop: 2, fontWeight: 500 }}>
+            Universidad
           </div>
         </div>
       </div>
@@ -81,18 +78,16 @@ export function Sidebar() {
       {/* Nav */}
       <nav style={{ flex: 1, padding: '1rem 0.75rem', overflowY: 'auto' }}>
         {isAdmin && (
-          <div style={{ marginBottom: '1.25rem' }}>
-            <div
-              style={{
-                fontSize: '0.6875rem',
-                textTransform: 'uppercase',
-                letterSpacing: '0.08em',
-                color: NEGRO,
-                fontWeight: 700,
-                padding: '0 0.75rem',
-                marginBottom: '0.5rem',
-              }}
-            >
+          <div style={{ marginBottom: '1.5rem' }}>
+            <div style={{
+              fontSize: '0.625rem',
+              textTransform: 'uppercase',
+              letterSpacing: '0.12em',
+              color: '#A8A7A7',
+              fontWeight: 700,
+              padding: '0 0.75rem',
+              marginBottom: '0.625rem',
+            }}>
               Administración
             </div>
             {ADMIN_ITEMS.map((item) => {
@@ -114,17 +109,15 @@ export function Sidebar() {
 
         {isGuardia && (
           <div>
-            <div
-              style={{
-                fontSize: '0.6875rem',
-                textTransform: 'uppercase',
-                letterSpacing: '0.08em',
-                color: NEGRO,
-                fontWeight: 700,
-                padding: '0 0.75rem',
-                marginBottom: '0.5rem',
-              }}
-            >
+            <div style={{
+              fontSize: '0.625rem',
+              textTransform: 'uppercase',
+              letterSpacing: '0.12em',
+              color: '#A8A7A7',
+              fontWeight: 700,
+              padding: '0 0.75rem',
+              marginBottom: '0.625rem',
+            }}>
               Seguridad
             </div>
             {GUARDIA_ITEMS.map((item) => {
@@ -146,16 +139,15 @@ export function Sidebar() {
       </nav>
 
       {/* Footer */}
-      <div
-        style={{
-          padding: '0.75rem 1.25rem',
-          borderTop: '1px solid #D0D3D6',
-          fontSize: '0.6875rem',
-          color: NEGRO,
-          fontWeight: 600,
-        }}
-      >
-        v1.0.0 (2026)
+      <div style={{
+        padding: '0.875rem 1.25rem',
+        borderTop: '1px solid #E8EAEC',
+        fontSize: '0.6875rem',
+        color: '#A8A7A7',
+        fontWeight: 500,
+        textAlign: 'center',
+      }}>
+        v1.0.0 · 2026
       </div>
     </aside>
   )
