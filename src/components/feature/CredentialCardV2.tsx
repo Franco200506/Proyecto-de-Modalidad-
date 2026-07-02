@@ -499,72 +499,243 @@ export function imprimirCredencialV2(estudiante: Estudiante, qrDataUrl: string) 
     <head>
       <meta charset="UTF-8" />
       <title>Credencial ${estudiante.carnet}</title>
-      <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+      <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
       <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
+        /* Configuración de página para impresión — sin márgenes */
+        @page {
+          size: landscape;
+          margin: 0;
+        }
+        html, body {
+          width: 100%;
+          height: 100%;
+          font-family: 'Inter', sans-serif;
+          /* Forzar impresión de colores de fondo */
+          -webkit-print-color-adjust: exact !important;
+          print-color-adjust: exact !important;
+          color-adjust: exact !important;
+        }
         body {
-          padding: 40px; background: #000000;
-          display: flex; justify-content: center; align-items: center;
-          min-height: 100vh; font-family: 'Inter', sans-serif;
+          background: white;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          min-height: 100vh;
+          padding: 20px;
         }
         .card {
-          width: 540px; height: 340px; border-radius: 16px;
+          width: 540px;
+          height: 340px;
+          border-radius: 16px;
           background: linear-gradient(135deg, ${palette.from} 0%, ${palette.to} 100%);
-          box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 0 1px rgba(255,255,255,0.05);
-          position: relative; overflow: hidden; display: flex; color: white;
+          box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+          position: relative;
+          overflow: hidden;
+          display: flex;
+          color: white;
+          /* Forzar impresión del fondo */
+          -webkit-print-color-adjust: exact !important;
+          print-color-adjust: exact !important;
         }
         .card::before {
-          content: ''; position: absolute;
+          content: '';
+          position: absolute;
           top: -50%; right: -20%; width: 60%; height: 200%;
-          background: radial-gradient(circle, rgba(255,255,255,0.04) 0%, transparent 70%);
+          background: radial-gradient(circle, rgba(255,255,255,0.06) 0%, transparent 70%);
           transform: rotate(-15deg);
         }
-        .left { width: 324px; padding: 24px 20px 0 24px; display: flex; flex-direction: column; position: relative; z-index: 1; }
-        .header { display: flex; align-items: center; gap: 8px; margin-bottom: 16px; }
-        .logo {
-          width: 30px; height: 30px; border-radius: 50%;
-          background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.25);
-          display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+        /* Banda lateral verde que identifica la credencial */
+        .card::after {
+          content: '';
+          position: absolute;
+          left: 0; top: 0; bottom: 0;
+          width: 6px;
+          background: #5AB24B;
         }
-        .uni-name { font-size: 9px; font-weight: 700; letter-spacing: 0.1em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .uni-sub { font-size: 8px; color: rgba(255,255,255,0.6); letter-spacing: 0.05em; }
-        .photo-row { display: flex; gap: 12px; margin-bottom: 14px; align-items: flex-start; }
+        .left {
+          width: 324px;
+          padding: 20px 16px 0 22px;
+          display: flex;
+          flex-direction: column;
+          position: relative;
+          z-index: 1;
+        }
+        .header {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          margin-bottom: 14px;
+        }
+        .logo {
+          width: 36px; height: 36px;
+          border-radius: 50%;
+          background: rgba(255,255,255,0.2);
+          border: 2px solid rgba(255,255,255,0.4);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          flex-shrink: 0;
+          font-size: 16px;
+          font-weight: 800;
+          color: white;
+        }
+        .uni-name {
+          font-size: 11px;
+          font-weight: 800;
+          letter-spacing: 0.08em;
+          color: white;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+        }
+        .uni-sub {
+          font-size: 9px;
+          font-weight: 600;
+          color: rgba(255,255,255,0.85);
+          letter-spacing: 0.05em;
+        }
+        .photo-row {
+          display: flex;
+          gap: 14px;
+          margin-bottom: 14px;
+          align-items: center;
+        }
         .photo {
-          width: 72px; height: 72px; border-radius: 8px; overflow: hidden; flex-shrink: 0;
-          background: ${estudiante.foto ? 'white' : 'rgba(255,255,255,0.15)'};
-          border: 2px solid rgba(255,255,255,0.3);
-          display: flex; align-items: center; justify-content: center;
+          width: 80px; height: 80px;
+          border-radius: 8px;
+          overflow: hidden;
+          flex-shrink: 0;
+          background: ${estudiante.foto ? 'white' : 'rgba(255,255,255,0.2)'};
+          border: 3px solid rgba(255,255,255,0.5);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          box-shadow: 0 2px 8px rgba(0,0,0,0.2);
         }
         .info { flex: 1; min-width: 0; }
-        .label { font-size: 9px; font-weight: 600; color: rgba(255,255,255,0.5); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 2px; }
-        .name { font-size: 19px; font-weight: 700; line-height: 1.15; margin-bottom: 4px; word-break: break-word; }
-        .carrera { font-size: 11px; font-weight: 500; color: rgba(255,255,255,0.8); line-height: 1.3; }
+        .label {
+          font-size: 9px;
+          font-weight: 700;
+          color: rgba(255,255,255,0.7);
+          letter-spacing: 0.1em;
+          text-transform: uppercase;
+          margin-bottom: 3px;
+        }
+        .name {
+          font-size: 18px;
+          font-weight: 800;
+          line-height: 1.15;
+          margin-bottom: 4px;
+          word-break: break-word;
+          text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+        }
+        .carrera {
+          font-size: 11px;
+          font-weight: 600;
+          color: rgba(255,255,255,0.9);
+          line-height: 1.3;
+        }
         .chip {
-          width: 40px; height: 30px; border-radius: 5px;
+          width: 42px; height: 32px;
+          border-radius: 6px;
           background: linear-gradient(135deg, ${palette.chip} 0%, #b8860b 50%, ${palette.chip} 100%);
-          margin-bottom: 12px; position: relative;
+          margin-bottom: 10px;
+          position: relative;
           box-shadow: inset 0 1px 2px rgba(255,255,255,0.3), inset 0 -1px 2px rgba(0,0,0,0.3);
         }
-        .chip::before, .chip::after { content: ''; position: absolute; background: rgba(0,0,0,0.2); }
+        .chip::before, .chip::after {
+          content: '';
+          position: absolute;
+          background: rgba(0,0,0,0.2);
+        }
         .chip::before { top: 50%; left: 0; right: 0; height: 1px; }
         .chip::after { top: 0; bottom: 0; left: 50%; width: 1px; }
-        .carnet { font-size: 15px; font-weight: 500; font-family: 'Courier New', monospace; color: #4DBBE5; letter-spacing: 0.15em; margin-bottom: 4px; }
-        .spacer { flex: 1; }
-        .stripe { height: 24px; margin: 0 -24px; background: linear-gradient(180deg, #1a1a1a 0%, #0a0a0a 50%, #1a1a1a 100%); position: relative; }
-        .stripe::after { content: ''; position: absolute; top: 50%; left: 0; right: 0; height: 1px; background: rgba(255,255,255,0.04); }
-        .right { width: 216px; padding: 24px 20px 20px 12px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; position: relative; z-index: 1; }
-        .hint { font-size: 8px; font-weight: 600; color: rgba(255,255,255,0.5); letter-spacing: 0.12em; text-transform: uppercase; text-align: center; line-height: 1.4; }
-        .qr-box { background: white; padding: 10px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
-        .qr-box img { width: 130px; height: 130px; display: block; }
-        .estado {
-          display: inline-flex; align-items: center; gap: 6px;
-          padding: 6px 14px; border-radius: 12px;
-          background: ${estadoColor}22; border: 1px solid ${estadoColor}55;
-          color: ${estadoColor}; font-size: 10px; font-weight: 700;
-          letter-spacing: 0.1em; text-transform: uppercase;
+        .carnet {
+          font-size: 16px;
+          font-weight: 700;
+          font-family: 'Courier New', monospace;
+          color: #4DBBE5;
+          letter-spacing: 0.15em;
+          margin-bottom: 4px;
+          text-shadow: 0 1px 2px rgba(0,0,0,0.3);
         }
-        .estado .dot { width: 6px; height: 6px; border-radius: 50%; background: ${estadoColor}; }
-        @media print { body { background: white; padding: 0; } }
+        .spacer { flex: 1; }
+        .stripe {
+          height: 26px;
+          margin: 0 -22px;
+          background: linear-gradient(180deg, #1a1a1a 0%, #0a0a0a 50%, #1a1a1a 100%);
+          position: relative;
+        }
+        .stripe::after {
+          content: '';
+          position: absolute;
+          top: 50%; left: 0; right: 0; height: 1px;
+          background: rgba(255,255,255,0.06);
+        }
+        .right {
+          width: 216px;
+          padding: 20px 18px 18px 10px;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: space-between;
+          position: relative;
+          z-index: 1;
+        }
+        .hint {
+          font-size: 9px;
+          font-weight: 700;
+          color: rgba(255,255,255,0.7);
+          letter-spacing: 0.1em;
+          text-transform: uppercase;
+          text-align: center;
+          line-height: 1.4;
+        }
+        .qr-box {
+          background: white;
+          padding: 8px;
+          border-radius: 10px;
+          box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+        .qr-box img {
+          width: 130px; height: 130px;
+          display: block;
+        }
+        .estado {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          padding: 5px 12px;
+          border-radius: 12px;
+          background: ${estadoColor}33;
+          border: 1px solid ${estadoColor}77;
+          color: ${estadoColor};
+          font-size: 10px;
+          font-weight: 800;
+          letter-spacing: 0.1em;
+          text-transform: uppercase;
+        }
+        .estado .dot {
+          width: 6px; height: 6px;
+          border-radius: 50%;
+          background: ${estadoColor};
+        }
+        /* Estilos específicos para impresión */
+        @media print {
+          body {
+            background: white;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+          }
+          .card {
+            box-shadow: none;
+            margin: 0 auto;
+          }
+        }
       </style>
     </head>
     <body>
@@ -596,7 +767,7 @@ export function imprimirCredencialV2(estudiante: Estudiante, qrDataUrl: string) 
           <div class="estado"><span class="dot"></span>${estadoLabel}</div>
         </div>
       </div>
-      <script>window.onload = () => { window.print(); }</script>
+      <script>window.onload = () => { setTimeout(() => window.print(), 300); }</script>
     </body>
     </html>
   `)
