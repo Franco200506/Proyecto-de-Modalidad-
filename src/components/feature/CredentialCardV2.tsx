@@ -78,7 +78,7 @@ export function CredentialCardV2Default({ estudiante, qrDataUrl }: { estudiante:
 function TemplateMinimalista({ estudiante, qrDataUrl }: CredentialCardV2Props) {
   const estadoColor = ESTADO_COLORS[estudiante.estado] || ESTADO_COLORS.activo
   const estadoLabel = ESTADO_LABELS[estudiante.estado] || 'ACTIVO'
-  const universidad = estudiante.universidad || 'Universidad de Control'
+  const universidad = estudiante.universidad || 'Universidad Nacional Multidisciplinaria Ricardo Morales Avilés'
   const iniciales = getIniciales(estudiante.nombre, estudiante.apellido)
 
   return (
@@ -126,7 +126,7 @@ function TemplateMinimalista({ estudiante, qrDataUrl }: CredentialCardV2Props) {
 function TemplateZonaVerde({ estudiante, qrDataUrl }: CredentialCardV2Props) {
   const estadoColor = ESTADO_COLORS[estudiante.estado] || ESTADO_COLORS.activo
   const estadoLabel = ESTADO_LABELS[estudiante.estado] || 'ACTIVO'
-  const universidad = estudiante.universidad || 'Universidad de Control'
+  const universidad = estudiante.universidad || 'Universidad Nacional Multidisciplinaria Ricardo Morales Avilés'
   const iniciales = getIniciales(estudiante.nombre, estudiante.apellido)
 
   return (
@@ -252,7 +252,7 @@ function TemplateZonaVerde({ estudiante, qrDataUrl }: CredentialCardV2Props) {
 function TemplateClasico({ estudiante, qrDataUrl }: CredentialCardV2Props) {
   const estadoColor = ESTADO_COLORS[estudiante.estado] || ESTADO_COLORS.activo
   const estadoLabel = ESTADO_LABELS[estudiante.estado] || 'ACTIVO'
-  const universidad = estudiante.universidad || 'Universidad de Control'
+  const universidad = estudiante.universidad || 'Universidad Nacional Multidisciplinaria Ricardo Morales Avilés'
   const iniciales = getIniciales(estudiante.nombre, estudiante.apellido)
 
   return (
@@ -331,7 +331,7 @@ function TemplateClasico({ estudiante, qrDataUrl }: CredentialCardV2Props) {
 function TemplateModerno({ estudiante, qrDataUrl }: CredentialCardV2Props) {
   const estadoColor = ESTADO_COLORS[estudiante.estado] || ESTADO_COLORS.activo
   const estadoLabel = ESTADO_LABELS[estudiante.estado] || 'ACTIVO'
-  const universidad = estudiante.universidad || 'Universidad de Control'
+  const universidad = estudiante.universidad || 'Universidad Nacional Multidisciplinaria Ricardo Morales Avilés'
   const iniciales = getIniciales(estudiante.nombre, estudiante.apellido)
 
   return (
@@ -406,7 +406,7 @@ function TemplateModerno({ estudiante, qrDataUrl }: CredentialCardV2Props) {
 function TemplateCorporativo({ estudiante, qrDataUrl }: CredentialCardV2Props) {
   const estadoColor = ESTADO_COLORS[estudiante.estado] || ESTADO_COLORS.activo
   const estadoLabel = ESTADO_LABELS[estudiante.estado] || 'ACTIVO'
-  const universidad = estudiante.universidad || 'Universidad de Control'
+  const universidad = estudiante.universidad || 'Universidad Nacional Multidisciplinaria Ricardo Morales Avilés'
   const iniciales = getIniciales(estudiante.nombre, estudiante.apellido)
 
   return (
@@ -545,7 +545,7 @@ export function imprimirCredencialV2(estudiante: Estudiante, qrDataUrl: string) 
   const template = estudiante.template || 'minimalista'
   const estadoColor = ESTADO_COLORS[estudiante.estado] || ESTADO_COLORS.activo
   const estadoLabel = ESTADO_LABELS[estudiante.estado] || 'ACTIVO'
-  const universidad = estudiante.universidad || 'Universidad de Control'
+  const universidad = estudiante.universidad || 'Universidad Nacional Multidisciplinaria Ricardo Morales Avilés'
   const iniciales = getIniciales(estudiante.nombre, estudiante.apellido)
   const fotoHtml = estudiante.foto
     ? `<img src="${estudiante.foto}" alt="Foto" style="width:100%;height:100%;object-fit:cover;display:block;" />`

@@ -38,7 +38,7 @@ export function EstudiantesView() {
   function blankForm(): Estudiante {
     return {
       carnet: '', nombre: '', apellido: '', carrera: CARRERAS_DISPONIBLES[0],
-      universidad: 'Universidad de Control',
+      universidad: 'Universidad Nacional Multidisciplinaria Ricardo Morales Avilés',
       correo: '', telefono: '', foto: null, color_tarjeta: 'azul',
       template: 'minimalista', custom_template_image: null, custom_qr_position: 'bottom-right',
       estado: 'activo',
@@ -336,7 +336,7 @@ export function EstudiantesView() {
                   </select>
                 </Field>
                 <Field label="Universidad" full>
-                  <input className="input-glass" value={form.universidad || ''} onChange={(e) => setForm({ ...form, universidad: e.target.value })} disabled={formLoading} placeholder="Universidad de Control" />
+                  <input className="input-glass" value={form.universidad || ''} onChange={(e) => setForm({ ...form, universidad: e.target.value })} disabled={formLoading} placeholder="Universidad Nacional Multidisciplinaria Ricardo Morales Avilés" />
                 </Field>
                 <Field label="Correo *">
                   <input className="input-glass" type="email" value={form.correo} onChange={(e) => setForm({ ...form, correo: e.target.value })} disabled={formLoading} />

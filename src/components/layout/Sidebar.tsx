@@ -1,7 +1,7 @@
 'use client'
 import { useAuth } from '@/context/AuthContext'
 import { useNav, type ViewKey } from '@/lib/nav'
-import { LayoutDashboard, Users, FolderClock, ScanLine, Zap, ShieldCheck, QrCode, UserCog } from 'lucide-react'
+import { LayoutDashboard, Users, FolderClock, ScanLine, Zap, QrCode, UserCog } from 'lucide-react'
 
 interface NavItem {
   view: ViewKey
@@ -48,29 +48,35 @@ export function Sidebar() {
         boxShadow: '2px 0 12px rgba(0, 0, 0, 0.04)',
       }}
     >
-      {/* Brand — diseño mejorado */}
+      {/* Brand con logo de la universidad */}
       <div style={{
-        padding: '1.5rem 1.25rem',
+        padding: '1.25rem 1rem',
         borderBottom: '1px solid #E8EAEC',
         display: 'flex',
         alignItems: 'center',
-        gap: '0.875rem',
+        gap: '0.75rem',
       }}>
-        <div style={{
-          width: 44, height: 44, borderRadius: 12,
-          background: `linear-gradient(135deg, ${AZUL} 0%, ${VERDE} 100%)`,
-          display: 'flex', alignItems: 'center', justifyContent: 'center',
-          boxShadow: '0 4px 14px rgba(0, 157, 213, 0.2)',
-          border: '1.5px solid rgba(0, 157, 213, 0.15)',
-        }}>
-          <ShieldCheck size={22} color={NEGRO} />
-        </div>
-        <div>
-          <div style={{ fontWeight: 700, fontSize: '0.9375rem', color: NEGRO, lineHeight: 1.25 }}>
+        {/* Logo de la universidad */}
+        <img
+          src="/logo-universidad.png"
+          alt="Logo Universidad"
+          style={{
+            width: 48,
+            height: 48,
+            objectFit: 'contain',
+            flexShrink: 0,
+            borderRadius: 8,
+          }}
+        />
+        <div style={{ minWidth: 0, flex: 1 }}>
+          <div style={{ fontWeight: 700, fontSize: '0.8125rem', color: NEGRO, lineHeight: 1.2 }}>
             Control de Asistencia
           </div>
-          <div style={{ fontSize: '0.6875rem', color: '#706F6F', marginTop: 2, fontWeight: 500 }}>
-            Universidad
+          <div style={{ fontSize: '0.5625rem', color: '#706F6F', marginTop: 3, fontWeight: 500, lineHeight: 1.3 }}>
+            Univ. Nacional Multidisciplinaria
+          </div>
+          <div style={{ fontSize: '0.5625rem', color: '#A8A7A7', fontWeight: 500 }}>
+            Ricardo Morales Avilés
           </div>
         </div>
       </div>

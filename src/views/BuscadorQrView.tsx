@@ -41,7 +41,7 @@ export function BuscadorQrView() {
   function blankCreateForm(): Estudiante {
     return {
       carnet: '', nombre: '', apellido: '', carrera: CARRERAS_DISPONIBLES[0],
-      universidad: 'Universidad de Control',
+      universidad: 'Universidad Nacional Multidisciplinaria Ricardo Morales Avilés',
       correo: '', telefono: '', foto: null, color_tarjeta: 'azul',
       template: 'minimalista', custom_template_image: null, custom_qr_position: 'bottom-right',
       estado: 'activo',
@@ -497,7 +497,7 @@ export function BuscadorQrView() {
                     value={createForm.universidad || ''}
                     onChange={(e) => setCreateForm({ ...createForm, universidad: e.target.value })}
                     disabled={createLoading}
-                    placeholder="Universidad de Control"
+                    placeholder="Universidad Nacional Multidisciplinaria Ricardo Morales Avilés"
                   />
                 </Field>
 

@@ -1,6 +1,6 @@
 'use client'
 import { useAuth } from '@/context/AuthContext'
-import { GraduationCap, LogOut } from 'lucide-react'
+import { LogOut } from 'lucide-react'
 
 const AZUL = '#009DD5'
 const VERDE = '#5AB24B'
@@ -33,25 +33,31 @@ export function Header() {
         background: `linear-gradient(90deg, ${AZUL} 0%, ${AZUL} 65%, ${VERDE} 65%, ${VERDE} 100%)`,
       }} />
 
+      {/* Logo + nombre */}
       <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-        <div style={{
-          width: 36, height: 36, borderRadius: 10,
-          background: `${AZUL}0D`,
-          display: 'flex', alignItems: 'center', justifyContent: 'center',
-        }}>
-          <GraduationCap size={20} style={{ color: AZUL }} />
+        <img
+          src="/logo-universidad.png"
+          alt="Logo Universidad"
+          style={{ width: 40, height: 40, objectFit: 'contain', borderRadius: 6 }}
+        />
+        <div>
+          <h1 style={{
+            fontSize: '1rem',
+            fontWeight: 700,
+            color: NEGRO,
+            margin: 0,
+            letterSpacing: '-0.01em',
+            lineHeight: 1.2,
+          }}>
+            Control de Asistencia
+          </h1>
+          <div style={{ fontSize: '0.625rem', color: '#706F6F', fontWeight: 500 }}>
+            Univ. Nacional Multidisciplinaria R. Morales Avilés
+          </div>
         </div>
-        <h1 style={{
-          fontSize: '1.0625rem',
-          fontWeight: 700,
-          color: NEGRO,
-          margin: 0,
-          letterSpacing: '-0.01em',
-        }}>
-          Control de Asistencia
-        </h1>
       </div>
 
+      {/* Usuario + logout */}
       <div style={{ display: 'flex', alignItems: 'center', gap: '1.25rem' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
           <div style={{ textAlign: 'right' }}>

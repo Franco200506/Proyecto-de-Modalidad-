@@ -211,7 +211,7 @@ export async function POST(req: NextRequest) {
         nombre,
         apellido,
         carrera,
-        universidad: universidad || 'Universidad de Control',
+        universidad: universidad || 'Universidad Nacional Multidisciplinaria Ricardo Morales Avilés',
         correo,
         telefono: telefono || null,
         foto: foto || null,

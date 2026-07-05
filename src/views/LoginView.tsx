@@ -2,7 +2,7 @@
 import { useState, useEffect } from 'react'
 import { useAuth } from '@/context/AuthContext'
 import { useNav } from '@/lib/nav'
-import { ShieldCheck, User, Lock, AlertTriangle, Loader2 } from 'lucide-react'
+import { User, Lock, AlertTriangle, Loader2 } from 'lucide-react'
 
 const AZUL = '#009DD5'
 const AZUL_OSCURO = '#007BA8'
@@ -87,27 +87,35 @@ export function LoginView() {
           border: '1px solid rgba(255, 255, 255, 0.2)',
         }}
       >
-        {/* Header */}
+        {/* Header con logo de la universidad */}
         <div style={{ textAlign: 'center', marginBottom: '2.25rem' }}>
           <div style={{
-            width: 76,
-            height: 76,
+            width: 90,
+            height: 90,
             margin: '0 auto 1.25rem',
-            borderRadius: '50%',
-            background: `linear-gradient(135deg, ${AZUL} 0%, ${VERDE} 100%)`,
+            borderRadius: 16,
+            background: '#FFFFFF',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            boxShadow: '0 10px 30px rgba(0, 157, 213, 0.3)',
-            border: '3px solid rgba(255, 255, 255, 0.5)',
+            boxShadow: '0 10px 30px rgba(0, 157, 213, 0.15)',
+            border: '2px solid #E0E2E5',
+            overflow: 'hidden',
           }}>
-            <ShieldCheck size={36} color={NEGRO} />
+            <img
+              src="/logo-universidad.png"
+              alt="Logo Universidad"
+              style={{ width: '80%', height: '80%', objectFit: 'contain' }}
+            />
           </div>
-          <h2 style={{ fontSize: '1.625rem', fontWeight: 700, color: NEGRO, marginBottom: '0.5rem', letterSpacing: '-0.02em' }}>
+          <h2 style={{ fontSize: '1.5rem', fontWeight: 700, color: NEGRO, marginBottom: '0.375rem', letterSpacing: '-0.02em' }}>
             Control de Asistencia
           </h2>
-          <p style={{ fontSize: '0.875rem', color: '#706F6F', fontWeight: 500 }}>
-            Inicia sesión para acceder al sistema
+          <p style={{ fontSize: '0.75rem', color: '#706F6F', fontWeight: 500, marginBottom: '0.125rem' }}>
+            Universidad Nacional Multidisciplinaria
+          </p>
+          <p style={{ fontSize: '0.75rem', color: '#A8A7A7', fontWeight: 500 }}>
+            Ricardo Morales Avilés
           </p>
         </div>
 

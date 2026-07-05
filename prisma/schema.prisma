@@ -28,7 +28,7 @@ model Estudiante {
   nombre         String
   apellido       String
   carrera        String
-  universidad    String    @default("Universidad de Control")
+  universidad    String    @default("Universidad Nacional Multidisciplinaria Ricardo Morales Avilés")
   correo         String
   telefono       String?
   foto           String?   // base64 data URL de la foto del estudiante
