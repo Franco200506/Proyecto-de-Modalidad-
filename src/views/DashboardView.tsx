@@ -359,6 +359,9 @@ export function DashboardView() {
                         {(r as any).puntualidad === 'tardia' && (
                           <span className="badge badge-tardia" style={{ fontSize: '0.625rem', padding: '0.125rem 0.375rem' }}>TARDÍA</span>
                         )}
+                        {(r as any).puntualidad === 'puntual' && r.tipo === 'entrada' && (
+                          <span className="badge badge-puntual" style={{ fontSize: '0.625rem', padding: '0.125rem 0.375rem' }}>PUNTUAL</span>
+                        )}
                       </div>
                     </td>
                     <td style={{ fontSize: '0.8125rem', color: '#706F6F', textAlign: 'right', fontFamily: 'Courier New, monospace' }}>{formatDateTime(r.fecha_hora)}</td>

@@ -67,7 +67,10 @@ export function AsistenciaRapidaView() {
         method: 'POST',
         body: JSON.stringify({ carnet: estudiante.carnet, tipo, metodo: 'manual' }),
       })
-      setSuccess(`${asistencia.tipo.toUpperCase()} registrada para ${estudiante.nombre} ${estudiante.apellido} a las ${new Date(asistencia.fecha_hora).toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true })}`)
+      const esTardia = asistencia.puntualidad === 'tardia'
+      const horaStr = new Date(asistencia.fecha_hora).toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true })
+      const msgPuntual = esTardia ? ' — TARDÍA' : ' — PUNTUAL'
+      setSuccess(`${asistencia.tipo.toUpperCase()} registrada para ${estudiante.nombre} ${estudiante.apellido} a las ${horaStr}${msgPuntual}`)
       setCarnet('')
       setEstudiante(null)
       await cargarHistorial()
@@ -198,11 +201,19 @@ export function AsistenciaRapidaView() {
                     <tr key={r.id}>
                       <td><span className="badge badge-carnet">{r.carnet}</span></td>
                       <td>
-                        {r.tipo === 'entrada' ? (
-                          <span className="badge badge-entrada">Entrada</span>
-                        ) : (
-                          <span className="badge badge-salida">Salida</span>
-                        )}
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
+                          {r.tipo === 'entrada' ? (
+                            <span className="badge badge-entrada">Entrada</span>
+                          ) : (
+                            <span className="badge badge-salida">Salida</span>
+                          )}
+                          {(r as any).puntualidad === 'tardia' && (
+                            <span className="badge badge-tardia" style={{ fontSize: '0.625rem', padding: '0.125rem 0.375rem' }}>TARDÍA</span>
+                          )}
+                          {(r as any).puntualidad === 'puntual' && r.tipo === 'entrada' && (
+                            <span className="badge badge-puntual" style={{ fontSize: '0.625rem', padding: '0.125rem 0.375rem' }}>PUNTUAL</span>
+                          )}
+                        </div>
                       </td>
                       <td style={{ fontSize: '0.8125rem', color: '#000000' }}>{formatTime(r.fecha_hora)}</td>
                       <td>
