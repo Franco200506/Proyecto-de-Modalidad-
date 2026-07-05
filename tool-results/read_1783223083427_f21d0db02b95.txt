@@ -1,0 +1,928 @@
+     1→'use client'
+     2→/**
+     3→ * LectorQrView — Vista principal del guardia de seguridad del portón principal.
+     4→ *
+     5→ * Paleta corporativa: Azul #009DD5, Verde #5AB24B, Gris #000000
+     6→ *
+     7→ * Características:
+     8→ * 1. Lector de códigos QR en tiempo real con cámara
+     9→ * 2. Historial en vivo de los estudiantes que van registrando asistencia
+    10→ * 3. Estadísticas rápidas del día (entradas, salidas, total)
+    11→ * 4. Exportación del historial del día a Excel (.xlsx) con plantilla profesional
+    12→ * 5. Exportación del historial del día a Word (.docx)
+    13→ * 6. Búsqueda/filtrado del historial
+    14→ */
+    15→import { useEffect, useRef, useState, useCallback } from 'react'
+    16→import { apiFetch, getToken } from '@/lib/api-client'
+    17→import { useAuth } from '@/context/AuthContext'
+    18→import type { Estudiante, Asistencia } from '@/lib/types'
+    19→import {
+    20→  ScanLine, CheckCircle, XCircle, Clock, RefreshCw, LogOut, User,
+    21→  Download, Search, Users, LogIn, ArrowDownToLine, ArrowUpFromLine,
+    22→  FileText, Loader2, ShieldCheck, AlertTriangle, X,
+    23→} from 'lucide-react'
+    24→
+    25→// Paleta corporativa de la universidad
+    26→const AZUL = '#009DD5'
+    27→const AZUL_OSCURO = '#007BA8'
+    28→const AZUL_CLARO = '#4DBBE5'
+    29→const VERDE = '#5AB24B'
+    30→const VERDE_OSCURO = '#3F8A33'
+    31→const GRIS = '#000000'
+    32→const GRIS_OSCURO = '#000000'
+    33→const GRIS_CLARO = '#000000'
+    34→const ROJO = '#DC3545'
+    35→
+    36→// Carga dinámica de html5-qrcode
+    37→let Html5QrcodeScanner: any = null
+    38→async function loadScanner() {
+    39→  if (!Html5QrcodeScanner) {
+    40→    const mod = await import('html5-qrcode')
+    41→    Html5QrcodeScanner = mod.Html5QrcodeScanner
+    42→  }
+    43→  return Html5QrcodeScanner
+    44→}
+    45→
+    46→interface ScanResult {
+    47→  type: 'success' | 'error' | 'pending'
+    48→  title: string
+    49→  message?: string
+    50→  asistencia?: Asistencia & { estudiante?: any }
+    51→  estudiante?: Estudiante
+    52→  carnetPendiente?: string
+    53→  tipoPendiente?: 'entrada' | 'salida'
+    54→}
+    55→
+    56→interface HistorialItem {
+    57→  id: number
+    58→  carnet: string
+    59→  tipo: string
+    60→  metodo: string
+    61→  fecha_hora: string
+    62→  nombre: string
+    63→  apellido: string
+    64→  carrera: string
+    65→}
+    66→
+    67→export function LectorQrView() {
+    68→  const { user } = useAuth()
+    69→  const scannerRef = useRef<any>(null)
+    70→  const containerRef = useRef<HTMLDivElement>(null)
+    71→  const [scanning, setScanning] = useState(false)
+    72→  const [cooldown, setCooldown] = useState(false)
+    73→  const [pendingConfirm, setPendingConfirm] = useState(false)
+    74→  const [result, setResult] = useState<ScanResult | null>(null)
+    75→
+    76→  // Historial en tiempo real
+    77→  const [historial, setHistorial] = useState<HistorialItem[]>([])
+    78→  const [loadingHist, setLoadingHist] = useState(true)
+    79→  const [searchHist, setSearchHist] = useState('')
+    80→  const [stats, setStats] = useState({ entradas: 0, salidas: 0, total: 0 })
+    81→  const [exportingWord, setExportingWord] = useState(false)
+    82→  const [exportingXLSX, setExportingXLSX] = useState(false)
+    83→
+    84→  const hoy = new Date().toISOString().slice(0, 10)
+    85→  const fechaFormateada = new Date().toLocaleDateString('es-ES', {
+    86→    day: '2-digit', month: 'long', year: 'numeric',
+    87→  })
+    88→
+    89→  // Cargar historial del día
+    90→  const cargarHistorial = useCallback(async () => {
+    91→    try {
+    92→      const res = await apiFetch<any[]>(
+    93→        `/api/asistencias/reportes/general?fechaInicio=${hoy}&fechaFin=${hoy}`
+    94→      )
+    95→      setHistorial(res)
+    96→      const entradas = res.filter(r => r.tipo === 'entrada').length
+    97→      const salidas = res.filter(r => r.tipo === 'salida').length
+    98→      setStats({ entradas, salidas, total: res.length })
+    99→    } catch (err) {
+   100→      console.error('Error cargando historial:', err)
+   101→    } finally {
+   102→      setLoadingHist(false)
+   103→    }
+   104→  }, [hoy])
+   105→
+   106→  useEffect(() => {
+   107→    cargarHistorial()
+   108→  }, [cargarHistorial])
+   109→
+   110→  // Decodificar QR (JSON o carnet plano)
+   111→  function decodeQr(qrData: string): { carnet: string } | null {
+   112→    try {
+   113→      const parsed = JSON.parse(qrData)
+   114→      if (parsed?.carnet) return { carnet: String(parsed.carnet) }
+   115→      return null
+   116→    } catch {
+   117→      const trimmed = qrData.trim()
+   118→      if (trimmed.length >= 1) return { carnet: trimmed }
+   119→      return null
+   120→    }
+   121→  }
+   122→
+   123→  // Beep de confirmación
+   124→  function beep() {
+   125→    try {
+   126→      const AudioCtx = (window as any).AudioContext || (window as any).webkitAudioContext
+   127→      if (!AudioCtx) return
+   128→      const ctx = new AudioCtx()
+   129→      const osc = ctx.createOscillator()
+   130→      const gain = ctx.createGain()
+   131→      osc.type = 'sine'
+   132→      osc.frequency.value = 800
+   133→      gain.gain.setValueAtTime(1, ctx.currentTime)
+   134→      gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.15)
+   135→      osc.connect(gain)
+   136→      gain.connect(ctx.destination)
+   137→      osc.start(ctx.currentTime)
+   138→      osc.stop(ctx.currentTime + 0.15)
+   139→    } catch {}
+   140→  }
+   141→
+   142→  // Procesar asistencia
+   143→  async function procesarAsistencia(carnet: string, tipo?: 'entrada' | 'salida', metodo: 'qr' | 'manual' = 'qr') {
+   144→    try {
+   145→      const asistencia = await apiFetch<any>('/api/asistencias/registrar', {
+   146→        method: 'POST',
+   147→        body: JSON.stringify({ carnet, tipo, metodo }),
+   148→      })
+   149→      beep()
+   150→      setResult({
+   151→        type: 'success',
+   152→        title: 'ASISTENCIA REGISTRADA',
+   153→        asistencia,
+   154→      })
+   155→      await cargarHistorial()
+   156→    } catch (err: any) {
+   157→      let estudianteInfo: Estudiante | undefined
+   158→      try {
+   159→        estudianteInfo = await apiFetch<Estudiante>(`/api/estudiantes?carnet=${encodeURIComponent(carnet)}`)
+   160→      } catch {}
+   161→      setResult({
+   162→        type: 'error',
+   163→        title: 'ACCESO DENEGADO',
+   164→        message: err?.error || 'Error registrando asistencia',
+   165→        estudiante: estudianteInfo,
+   166→      })
+   167→    }
+   168→  }
+   169→
+   170→  async function onScanSuccess(decodedText: string) {
+   171→    // Bloquear si hay cooldown o si hay una confirmación pendiente
+   172→    if (cooldown || pendingConfirm) return
+   173→    setCooldown(true)
+   174→    setTimeout(() => setCooldown(false), 2000)
+   175→
+   176→    const decoded = decodeQr(decodedText)
+   177→    if (!decoded) {
+   178→      setResult({
+   179→        type: 'error',
+   180→        title: 'FORMATO INVÁLIDO',
+   181→        message: 'El código QR escaneado no tiene un formato válido',
+   182→      })
+   183→      return
+   184→    }
+   185→
+   186→    // Consultar datos del estudiante ANTES de registrar
+   187→    try {
+   188→      const estudiante = await apiFetch<Estudiante>(`/api/estudiantes?carnet=${encodeURIComponent(decoded.carnet)}`)
+   189→      // Determinar el tipo que se registrará (entrada o salida)
+   190→      const now = new Date()
+   191→      const startOfToday = new Date(now)
+   192→      startOfToday.setHours(0, 0, 0, 0)
+   193→      const endOfToday = new Date(now)
+   194→      endOfToday.setHours(23, 59, 59, 999)
+   195→
+   196→      // Verificar último registro del día para predecir el tipo
+   197→      let tipoPredicho: 'entrada' | 'salida' = 'entrada'
+   198→      try {
+   199→        const historialEstudiante = await apiFetch<any[]>(
+   200→          `/api/asistencias/historial/${encodeURIComponent(decoded.carnet)}`
+   201→        )
+   202→        const registroHoy = historialEstudiante.find((r) => {
+   203→          const fh = new Date(r.fecha_hora)
+   204→          return fh >= startOfToday && fh <= endOfToday && r.estado === 'exitoso'
+   205→        })
+   206→        if (registroHoy && registroHoy.tipo === 'entrada') {
+   207→          tipoPredicho = 'salida'
+   208→        }
+   209→      } catch {}
+   210→
+   211→      // Mostrar panel de confirmación
+   212→      setPendingConfirm(true)
+   213→      setResult({
+   214→        type: 'pending',
+   215→        title: 'CONFIRMAR REGISTRO',
+   216→        estudiante,
+   217→        carnetPendiente: decoded.carnet,
+   218→        tipoPendiente: tipoPredicho,
+   219→      })
+   220→    } catch (err: any) {
+   221→      // El estudiante no existe o hubo error
+   222→      setPendingConfirm(true)
+   223→      setResult({
+   224→        type: 'error',
+   225→        title: 'ESTUDIANTE NO ENCONTRADO',
+   226→        message: `No se encontró ningún estudiante con carnet "${decoded.carnet}". Verifica que el QR sea correcto.`,
+   227→      })
+   228→    }
+   229→  }
+   230→
+   231→  // Confirmar el registro de asistencia
+   232→  async function confirmarRegistro() {
+   233→    if (!result || result.type !== 'pending' || !result.carnetPendiente) return
+   234→    await procesarAsistencia(result.carnetPendiente, result.tipoPendiente, 'qr')
+   235→    setPendingConfirm(false)
+   236→  }
+   237→
+   238→  // Cancelar el registro pendiente
+   239→  function cancelarRegistro() {
+   240→    setPendingConfirm(false)
+   241→    setResult(null)
+   242→  }
+   243→
+   244→  // Inicializar escáner
+   245→  useEffect(() => {
+   246→    let mounted = true
+   247→    ;(async () => {
+   248→      const Scanner = await loadScanner()
+   249→      if (!mounted || !containerRef.current) return
+   250→      try {
+   251→        const scanner = new Scanner(
+   252→          'reader',
+   253→          {
+   254→            fps: 10,
+   255→            qrbox: { width: 230, height: 230 },
+   256→            aspectRatio: 1.0,
+   257→            showTorchButtonIfSupported: true,
+   258→          },
+   259→          false
+   260→        )
+   261→        scanner.render(
+   262→          (text: string) => onScanSuccess(text),
+   263→          (err: any) => {}
+   264→        )
+   265→        scannerRef.current = scanner
+   266→        setScanning(true)
+   267→      } catch (err) {
+   268→        console.error('Error inicializando escáner:', err)
+   269→        setScanning(false)
+   270→      }
+   271→    })()
+   272→
+   273→    return () => {
+   274→      mounted = false
+   275→      if (scannerRef.current) {
+   276→        try {
+   277→          scannerRef.current.clear()
+   278→        } catch {}
+   279→        scannerRef.current = null
+   280→      }
+   281→    }
+   282→  }, [])
+   283→
+   284→  async function registrarSalidaManual() {
+   285→    if (!result?.asistencia?.carnet) return
+   286→    await procesarAsistencia(result.asistencia.carnet, 'salida', 'manual')
+   287→  }
+   288→
+   289→  // Exportar historial del día a XLSX con plantilla
+   290→  async function exportarXLSX() {
+   291→    if (historial.length === 0) return
+   292→    setExportingXLSX(true)
+   293→    try {
+   294→      const { exportToXLSX } = await import('@/lib/export-xlsx')
+   295→      await exportToXLSX({
+   296→        title: 'Historial de Asistencia',
+   297→        subtitle: `Fecha: ${new Date(hoy + 'T00:00:00').toLocaleDateString('es-ES', { day: '2-digit', month: 'long', year: 'numeric' })}`,
+   298→        guardia: user?.nombre_completo,
+   299→        sheetName: 'Historial',
+   300→        fileName: `Historial_Asistencia_${hoy}`,
+   301→        columns: [
+   302→          { header: 'Carnet', key: 'carnet', width: 18 },
+   303→          { header: 'Nombre', key: 'nombre', width: 18 },
+   304→          { header: 'Apellido', key: 'apellido', width: 18 },
+   305→          { header: 'Carrera', key: 'carrera', width: 28 },
+   306→          { header: 'Tipo', key: 'tipo', width: 12, align: 'center' },
+   307→          { header: 'Método', key: 'metodo', width: 12, align: 'center' },
+   308→          { header: 'Fecha y Hora', key: 'fecha_hora', width: 24 },
+   309→        ],
+   310→        data: historialFiltrado.map(r => ({
+   311→          carnet: r.carnet,
+   312→          nombre: r.nombre,
+   313→          apellido: r.apellido,
+   314→          carrera: r.carrera,
+   315→          tipo: r.tipo,
+   316→          metodo: r.metodo,
+   317→          fecha_hora: r.fecha_hora,
+   318→        })),
+   319→        summaryStats: [
+   320→          { label: 'Entradas', value: stats.entradas, color: '3F8A33' },
+   321→          { label: 'Salidas', value: stats.salidas, color: '007BA8' },
+   322→          { label: 'Total', value: stats.total, color: '4A4949' },
+   323→        ],
+   324→      })
+   325→    } catch (err: any) {
+   326→      console.error('Error exportando XLSX:', err)
+   327→      alert('Error al generar el archivo Excel. Inténtalo de nuevo.')
+   328→    } finally {
+   329→      setExportingXLSX(false)
+   330→    }
+   331→  }
+   332→
+   333→  // Exportar historial del día a Word (.docx)
+   334→  async function exportarWord() {
+   335→    if (historial.length === 0) return
+   336→    setExportingWord(true)
+   337→    try {
+   338→      const token = getToken()
+   339→      const res = await fetch(`/api/reportes/historial-word?fecha=${hoy}`, {
+   340→        headers: token ? { Authorization: `Bearer ${token}` } : {},
+   341→      })
+   342→      if (!res.ok) throw new Error('Error generando reporte Word')
+   343→      const blob = await res.blob()
+   344→      const url = URL.createObjectURL(blob)
+   345→      const a = document.createElement('a')
+   346→      a.href = url
+   347→      a.download = `Historial_Asistencia_${hoy}.docx`
+   348→      document.body.appendChild(a)
+   349→      a.click()
+   350→      document.body.removeChild(a)
+   351→      URL.revokeObjectURL(url)
+   352→    } catch (err: any) {
+   353→      console.error('Error exportando Word:', err)
+   354→      alert('Error al generar el reporte Word. Inténtalo de nuevo.')
+   355→    } finally {
+   356→      setExportingWord(false)
+   357→    }
+   358→  }
+   359→
+   360→  function formatTime(iso: string) {
+   361→    return new Date(iso).toLocaleTimeString('es-ES', {
+   362→      hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true,
+   363→    })
+   364→  }
+   365→
+   366→  // Filtrar historial por búsqueda
+   367→  const historialFiltrado = historial.filter(r => {
+   368→    const q = searchHist.trim().toLowerCase()
+   369→    if (!q) return true
+   370→    return r.carnet.toLowerCase().includes(q) ||
+   371→      r.nombre.toLowerCase().includes(q) ||
+   372→      r.apellido.toLowerCase().includes(q) ||
+   373→      r.carrera.toLowerCase().includes(q)
+   374→  })
+   375→
+   376→  return (
+   377→    <div style={{ padding: '2rem' }} className="fade-in">
+   378→      {/* Encabezado con badge de seguridad */}
+   379→      <div style={{ marginBottom: '2rem', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '1rem' }}>
+   380→        <div>
+   381→          <div style={{ display: 'flex', alignItems: 'center', gap: '0.625rem', marginBottom: '0.5rem' }}>
+   382→            <div style={{
+   383→              display: 'inline-flex', alignItems: 'center', gap: '0.375rem',
+   384→              padding: '0.25rem 0.75rem', borderRadius: 12,
+   385→              background: `${VERDE}15`, border: `1px solid ${VERDE}33`,
+   386→              color: VERDE_OSCURO, fontSize: '0.6875rem', fontWeight: 700,
+   387→              textTransform: 'uppercase', letterSpacing: '0.08em',
+   388→            }}>
+   389→              <ShieldCheck size={12} />
+   390→              Zona de Seguridad
+   391→            </div>
+   392→          </div>
+   393→          <h1 style={{ fontSize: '1.75rem', fontWeight: 600, color: '#000000', margin: 0, display: 'flex', alignItems: 'center', gap: '0.625rem', letterSpacing: '-0.025em' }}>
+   394→            <ScanLine size={28} style={{ color: AZUL }} />
+   395→            Portón Principal — Lector QR
+   396→          </h1>
+   397→          <p style={{ fontSize: '0.875rem', color: '#000000', margin: '0.375rem 0 0', textTransform: 'capitalize' }}>
+   398→            Control de acceso — {fechaFormateada}
+   399→          </p>
+   400→        </div>
+   401→        <button
+   402→          className="btn-blue"
+   403→          onClick={cargarHistorial}
+   404→          style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', padding: '0.625rem 1.125rem' }}
+   405→        >
+   406→          <RefreshCw size={16} className={loadingHist ? 'spin' : ''} />
+   407→          <span style={{ fontSize: '0.875rem' }}>Actualizar</span>
+   408→        </button>
+   409→      </div>
+   410→
+   411→      {/* Estadísticas rápidas del día — estilo KPI con línea de acento */}
+   412→      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1.5rem', marginBottom: '2rem' }}>
+   413→        <StatCard
+   414→          icon={<ArrowDownToLine size={22} />}
+   415→          label="Entradas Hoy"
+   416→          value={stats.entradas}
+   417→          color={VERDE}
+   418→        />
+   419→        <StatCard
+   420→          icon={<ArrowUpFromLine size={22} />}
+   421→          label="Salidas Hoy"
+   422→          value={stats.salidas}
+   423→          color={AZUL}
+   424→        />
+   425→        <StatCard
+   426→          icon={<Users size={22} />}
+   427→          label="Total Registros"
+   428→          value={stats.total}
+   429→          color={GRIS}
+   430→        />
+   431→      </div>
+   432→
+   433→      {/* Grid principal: escáner + resultado */}
+   434→      <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr)', gap: '1.5rem', marginBottom: '2rem' }} className="lector-grid">
+   435→        {/* Scanner card */}
+   436→        <div className="glass-card" style={{ padding: '1.5rem', position: 'relative', overflow: 'hidden' }}>
+   437→          {/* Línea de acento superior */}
+   438→          <div style={{
+   439→            position: 'absolute', top: 0, left: 0, right: 0, height: 3,
+   440→            background: `linear-gradient(90deg, ${AZUL}, ${AZUL_CLARO})`,
+   441→          }} />
+   442→          {/* Header del escáner */}
+   443→          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.25rem' }}>
+   444→            <div style={{ display: 'flex', alignItems: 'center', gap: '0.625rem' }}>
+   445→              <span className={`pulse-indicator ${pendingConfirm ? 'inactive' : scanning ? '' : 'inactive'}`} />
+   446→              <span style={{
+   447→                fontSize: '0.6875rem', color: '#000000', fontWeight: 700,
+   448→                textTransform: 'uppercase', letterSpacing: '0.08em',
+   449→              }}>
+   450→                {pendingConfirm ? 'Confirmación Pendiente' : scanning ? 'Escáner Activo' : 'Escáner Detenido'}
+   451→              </span>
+   452→            </div>
+   453→            <ScanLine size={18} style={{ color: pendingConfirm ? VERDE : AZUL }} />
+   454→          </div>
+   455→          {/* Aviso de confirmación pendiente */}
+   456→          {pendingConfirm && (
+   457→            <div style={{
+   458→              marginBottom: '1rem',
+   459→              padding: '0.75rem 1rem',
+   460→              background: `${VERDE}15`,
+   461→              border: `1px solid ${VERDE}`,
+   462→              borderRadius: 8,
+   463→              display: 'flex',
+   464→              alignItems: 'center',
+   465→              gap: '0.5rem',
+   466→              color: VERDE_OSCURO,
+   467→              fontSize: '0.8125rem',
+   468→              fontWeight: 600,
+   469→            }}>
+   470→              <AlertTriangle size={16} />
+   471→              Hay un registro pendiente de confirmación. Confirma o cancela antes de escanear otro QR.
+   472→            </div>
+   473→          )}
+   474→          {/* Contenedor del lector */}
+   475→          <div
+   476→            id="reader"
+   477→            ref={containerRef}
+   478→            style={{ width: '100%', minHeight: 300, borderRadius: 12, overflow: 'hidden' }}
+   479→          />
+   480→          {cooldown && (
+   481→            <div
+   482→              style={{
+   483→                marginTop: '1rem',
+   484→                padding: '0.625rem 0.875rem',
+   485→                background: `${AZUL}15`,
+   486→                border: `1px solid ${AZUL}33`,
+   487→                borderRadius: 8,
+   488→                color: AZUL_OSCURO,
+   489→                fontSize: '0.8125rem',
+   490→                display: 'flex',
+   491→                alignItems: 'center',
+   492→                gap: '0.375rem',
+   493→              }}
+   494→            >
+   495→              <Clock size={14} className="spin" /> Procesando... Espere 2 segundos
+   496→            </div>
+   497→          )}
+   498→        </div>
+   499→
+   500→        {/* Result card */}
+   501→        <div
+   502→          className="glass-card"
+   503→          style={{
+   504→            padding: '1.5rem',
+   505→            position: 'relative',
+   506→            overflow: 'hidden',
+   507→            borderColor: result?.type === 'success'
+   508→              ? `${VERDE}66`
+   509→              : result?.type === 'error'
+   510→              ? `${ROJO}66`
+   511→              : '#007BA8',
+   512→            background: result?.type === 'success'
+   513→              ? `${VERDE}08`
+   514→              : result?.type === 'error'
+   515→              ? `${ROJO}08`
+   516→              : '#4DBBE5',
+   517→          }}
+   518→        >
+   519→          {/* Línea de acento superior según resultado */}
+   520→          <div style={{
+   521→            position: 'absolute', top: 0, left: 0, right: 0, height: 3,
+   522→            background: result?.type === 'success'
+   523→              ? `linear-gradient(90deg, ${VERDE}, ${VERDE_OSCURO})`
+   524→              : result?.type === 'error'
+   525→              ? `linear-gradient(90deg, ${ROJO}, #B02A37)`
+   526→              : `linear-gradient(90deg, ${GRIS}, ${GRIS_CLARO})`,
+   527→          }} />
+   528→          {!result ? (
+   529→            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', minHeight: 320, color: '#000000' }}>
+   530→              <div style={{
+   531→                width: 64, height: 64, borderRadius: 16,
+   532→                background: `${GRIS}15`,
+   533→                display: 'flex', alignItems: 'center', justifyContent: 'center',
+   534→                marginBottom: '1rem',
+   535→              }}>
+   536→                <ScanLine size={32} style={{ color: '#000000' }} />
+   537→              </div>
+   538→              <div style={{ fontSize: '0.9375rem', fontWeight: 600, color: '#000000' }}>Esperando Escaneo</div>
+   539→              <div style={{ fontSize: '0.8125rem', marginTop: '0.375rem', color: '#000000', textAlign: 'center', maxWidth: 280 }}>
+   540→                Apunta la cámara al código QR del estudiante para registrar su asistencia
+   541→              </div>
+   542→            </div>
+   543→          ) : result.type === 'pending' ? (
+   544→            <div className="slide-in" style={{ minHeight: 320 }}>
+   545→              <div style={{ display: 'flex', alignItems: 'center', gap: '0.625rem', marginBottom: '1.25rem' }}>
+   546→                <div style={{
+   547→                  width: 40, height: 40, borderRadius: 10,
+   548→                  background: `${AZUL}15`,
+   549→                  display: 'flex', alignItems: 'center', justifyContent: 'center',
+   550→                }}>
+   551→                  <Clock size={24} style={{ color: AZUL }} />
+   552→                </div>
+   553→                <span style={{ fontSize: '1.125rem', fontWeight: 700, color: AZUL_OSCURO }}>{result.title}</span>
+   554→              </div>
+   555→
+   556→              {/* Aviso de confirmación */}
+   557→              <div style={{
+   558→                background: `${AZUL}10`,
+   559→                border: `2px solid ${AZUL}`,
+   560→                borderRadius: 10,
+   561→                padding: '1rem 1.25rem',
+   562→                marginBottom: '1rem',
+   563→                display: 'flex',
+   564→                alignItems: 'flex-start',
+   565→                gap: '0.625rem',
+   566→              }}>
+   567→                <AlertTriangle size={20} style={{ color: AZUL_OSCURO, flexShrink: 0, marginTop: 2 }} />
+   568→                <div>
+   569→                  <div style={{ fontSize: '0.875rem', fontWeight: 700, color: AZUL_OSCURO, marginBottom: '0.25rem' }}>
+   570→                    ¿Confirmar registro de {result.tipoPendiente}?
+   571→                  </div>
+   572→                  <div style={{ fontSize: '0.75rem', color: '#000000' }}>
+   573→                    Verifica los datos del estudiante antes de confirmar. El registro se guardará en el historial.
+   574→                  </div>
+   575→                </div>
+   576→              </div>
+   577→
+   578→              {/* Datos del estudiante */}
+   579→              {result.estudiante && (
+   580→                <div style={{
+   581→                  background: `${AZUL}08`, borderRadius: 12, padding: '1.25rem',
+   582→                  marginBottom: '1rem',
+   583→                }}>
+   584→                  <div style={{
+   585→                    display: 'flex', alignItems: 'center', gap: '0.375rem',
+   586→                    color: '#000000', marginBottom: '0.75rem',
+   587→                    fontSize: '0.6875rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em',
+   588→                  }}>
+   589→                    <User size={12} /> Datos del Estudiante
+   590→                  </div>
+   591→                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
+   592→                    <InfoRow label="Estudiante" value={`${result.estudiante.nombre} ${result.estudiante.apellido}`} />
+   593→                    <InfoRow label="Carnet" value={result.estudiante.carnet} mono />
+   594→                    <InfoRow label="Carrera" value={result.estudiante.carrera} />
+   595→                    <InfoRow label="Estado" value={result.estudiante.estado} badge={`badge-${result.estudiante.estado}`} />
+   596→                    <InfoRow label="Tipo de Registro" value={result.tipoPendiente || 'entrada'} badge={result.tipoPendiente === 'entrada' ? 'badge-entrada' : 'badge-salida'} />
+   597→                    <InfoRow label="Método" value="QR" badge="badge-qr" />
+   598→                  </div>
+   599→                </div>
+   600→              )}
+   601→
+   602→              {/* Botones de confirmación */}
+   603→              <div style={{ display: 'flex', gap: '0.625rem' }}>
+   604→                <button
+   605→                  className="btn-blue"
+   606→                  onClick={cancelarRegistro}
+   607→                  style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem' }}
+   608→                >
+   609→                  <X size={16} /> Cancelar
+   610→                </button>
+   611→                <button
+   612→                  className="btn-primary"
+   613→                  onClick={confirmarRegistro}
+   614→                  style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem' }}
+   615→                >
+   616→                  <CheckCircle size={16} /> Confirmar Registro
+   617→                </button>
+   618→              </div>
+   619→            </div>
+   620→          ) : result.type === 'success' ? (
+   621→            <div className="slide-in" style={{ minHeight: 320 }}>
+   622→              <div style={{ display: 'flex', alignItems: 'center', gap: '0.625rem', marginBottom: '1.25rem' }}>
+   623→                <div style={{
+   624→                  width: 40, height: 40, borderRadius: 10,
+   625→                  background: `${VERDE}15`,
+   626→                  display: 'flex', alignItems: 'center', justifyContent: 'center',
+   627→                }}>
+   628→                  <CheckCircle size={24} style={{ color: VERDE }} />
+   629→                </div>
+   630→                <span style={{ fontSize: '1.125rem', fontWeight: 700, color: VERDE_OSCURO }}>{result.title}</span>
+   631→              </div>
+   632→              {result.asistencia && (
+   633→                <>
+   634→                  {/* Banner de TARDÍA si aplica */}
+   635→                  {(result.asistencia as any).puntualidad === 'tardia' && (
+   636→                    <div style={{
+   637→                      background: 'rgba(245, 166, 35, 0.12)',
+   638→                      border: '2px solid rgba(230, 126, 34, 0.4)',
+   639→                      borderRadius: 10,
+   640→                      padding: '0.875rem 1rem',
+   641→                      marginBottom: '1rem',
+   642→                      display: 'flex',
+   643→                      alignItems: 'center',
+   644→                      gap: '0.625rem',
+   645→                    }}>
+   646→                      <Clock size={20} style={{ color: '#E67E22', flexShrink: 0 }} />
+   647→                      <div>
+   648→                        <div style={{ fontSize: '0.875rem', fontWeight: 700, color: '#B5720F' }}>
+   649→                          ENTRADA TARDÍA
+   650→                        </div>
+   651→                        <div style={{ fontSize: '0.75rem', color: '#706F6F' }}>
+   652→                          El estudiante llegó después de la hora límite permitida
+   653→                        </div>
+   654→                      </div>
+   655→                      <span className="badge badge-tardia" style={{ marginLeft: 'auto', fontSize: '0.6875rem' }}>TARDÍA</span>
+   656→                    </div>
+   657→                  )}
+   658→                  <div style={{
+   659→                    background: `${AZUL}08`, borderRadius: 12, padding: '1.25rem',
+   660→                    display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.875rem',
+   661→                  }}>
+   662→                    <InfoRow label="Estudiante" value={result.asistencia.estudiante ? `${result.asistencia.estudiante.nombre} ${result.asistencia.estudiante.apellido}` : 'N/A'} />
+   663→                    <InfoRow label="Carnet" value={result.asistencia.carnet} mono />
+   664→                    <InfoRow label="Carrera" value={result.asistencia.estudiante?.carrera || 'N/A'} />
+   665→                    <InfoRow label="Tipo de Registro" value={result.asistencia.tipo} badge={result.asistencia.tipo === 'entrada' ? 'badge-entrada' : 'badge-salida'} />
+   666→                    <InfoRow label="Puntualidad" value={(result.asistencia as any).puntualidad === 'tardia' ? 'TARDÍA' : 'PUNTUAL'} badge={(result.asistencia as any).puntualidad === 'tardia' ? 'badge-tardia' : 'badge-puntual'} />
+   667→                    <InfoRow label="Hora" value={new Date(result.asistencia.fecha_hora).toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true })} />
+   668→                    <InfoRow label="Método" value={result.asistencia.metodo.toUpperCase()} badge={result.asistencia.metodo === 'qr' ? 'badge-qr' : 'badge-manual'} />
+   669→                  </div>
+   670→                </>
+   671→              )}
+   672→              {result.asistencia?.tipo === 'entrada' && (
+   673→                <button
+   674→                  className="btn-blue"
+   675→                  onClick={registrarSalidaManual}
+   676→                  style={{ width: '100%', marginTop: '1.25rem', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem' }}
+   677→                >
+   678→                  <LogOut size={16} /> Registrar Salida Manualmente
+   679→                </button>
+   680→              )}
+   681→            </div>
+   682→          ) : (
+   683→            <div className="slide-in" style={{ minHeight: 320 }}>
+   684→              <div style={{ display: 'flex', alignItems: 'center', gap: '0.625rem', marginBottom: '1.25rem' }}>
+   685→                <div style={{
+   686→                  width: 40, height: 40, borderRadius: 10,
+   687→                  background: `${ROJO}15`,
+   688→                  display: 'flex', alignItems: 'center', justifyContent: 'center',
+   689→                }}>
+   690→                  <XCircle size={24} style={{ color: ROJO }} />
+   691→                </div>
+   692→                <span style={{ fontSize: '1.125rem', fontWeight: 700, color: ROJO }}>{result.title}</span>
+   693→              </div>
+   694→              <div style={{
+   695→                background: `${ROJO}08`, border: `1px solid ${ROJO}33`,
+   696→                borderRadius: 8, padding: '0.875rem 1rem',
+   697→                color: '#B02A37', fontSize: '0.875rem', marginBottom: '1rem',
+   698→              }}>
+   699→                {result.message}
+   700→              </div>
+   701→              {result.estudiante && (
+   702→                <div style={{
+   703→                  background: `${AZUL}08`, borderRadius: 12, padding: '1.25rem',
+   704→                }}>
+   705→                  <div style={{
+   706→                    display: 'flex', alignItems: 'center', gap: '0.375rem',
+   707→                    color: '#000000', marginBottom: '0.75rem',
+   708→                    fontSize: '0.6875rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em',
+   709→                  }}>
+   710→                    <User size={12} /> Información del Estudiante
+   711→                  </div>
+   712→                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
+   713→                    <InfoRow label="Estudiante" value={`${result.estudiante.nombre} ${result.estudiante.apellido}`} />
+   714→                    <InfoRow label="Carnet" value={result.estudiante.carnet} mono />
+   715→                    <InfoRow label="Carrera" value={result.estudiante.carrera} />
+   716→                    <InfoRow label="Estado" value={result.estudiante.estado} badge={`badge-${result.estudiante.estado}`} />
+   717→                  </div>
+   718→                </div>
+   719→              )}
+   720→            </div>
+   721→          )}
+   722→        </div>
+   723→      </div>
+   724→
+   725→      {/* Historial del día */}
+   726→      <div className="glass-card" style={{ padding: '1.75rem' }}>
+   727→        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem', flexWrap: 'wrap', gap: '0.75rem' }}>
+   728→          <div style={{ display: 'flex', alignItems: 'center', gap: '0.625rem' }}>
+   729→            <Clock size={18} style={{ color: AZUL }} />
+   730→            <h3 style={{ margin: 0, fontSize: '1rem', fontWeight: 700, color: '#000000' }}>
+   731→              Historial de Hoy
+   732→            </h3>
+   733→            <span style={{
+   734→              fontSize: '0.75rem', color: '#000000', background: '#FFFFFF',
+   735→              padding: '0.25rem 0.625rem', borderRadius: 12, fontWeight: 600,
+   736→            }}>
+   737→              {historial.length} {historial.length === 1 ? 'registro' : 'registros'}
+   738→            </span>
+   739→          </div>
+   740→          <div style={{ display: 'flex', gap: '0.5rem', flex: 1, maxWidth: 540 }}>
+   741→            <div style={{ position: 'relative', flex: 1 }}>
+   742→              <Search size={16} style={{ position: 'absolute', left: '0.75rem', top: '50%', transform: 'translateY(-50%)', color: '#000000' }} />
+   743→              <input
+   744→                className="input-glass"
+   745→                placeholder="Buscar en el historial..."
+   746→                value={searchHist}
+   747→                onChange={(e) => setSearchHist(e.target.value)}
+   748→                style={{ paddingLeft: '2.25rem', fontSize: '0.8125rem', padding: '0.5rem 0.875rem 0.5rem 2.25rem' }}
+   749→              />
+   750→            </div>
+   751→            <button
+   752→              className="btn-blue"
+   753→              onClick={cargarHistorial}
+   754→              style={{ display: 'flex', alignItems: 'center', gap: '0.375rem', fontSize: '0.8125rem', padding: '0.5rem 0.75rem' }}
+   755→              title="Recargar historial"
+   756→            >
+   757→              <RefreshCw size={14} className={loadingHist ? 'spin' : ''} />
+   758→            </button>
+   759→            <button
+   760→              className="btn-blue"
+   761→              onClick={exportarXLSX}
+   762→              disabled={historial.length === 0 || exportingXLSX}
+   763→              style={{ display: 'flex', alignItems: 'center', gap: '0.375rem', fontSize: '0.8125rem', padding: '0.5rem 0.875rem' }}
+   764→              title="Exportar historial en formato Excel (.xlsx)"
+   765→            >
+   766→              {exportingXLSX ? (
+   767→                <>
+   768→                  <Loader2 size={14} className="spin" />
+   769→                  Generando...
+   770→                </>
+   771→              ) : (
+   772→                <>
+   773→                  <Download size={14} />
+   774→                  Excel
+   775→                </>
+   776→              )}
+   777→            </button>
+   778→            <button
+   779→              className="btn-primary"
+   780→              onClick={exportarWord}
+   781→              disabled={historial.length === 0 || exportingWord}
+   782→              style={{ display: 'flex', alignItems: 'center', gap: '0.375rem', fontSize: '0.8125rem', padding: '0.5rem 0.875rem' }}
+   783→              title="Exportar historial en formato Word (.docx)"
+   784→            >
+   785→              {exportingWord ? (
+   786→                <>
+   787→                  <Loader2 size={14} className="spin" />
+   788→                  Generando...
+   789→                </>
+   790→              ) : (
+   791→                <>
+   792→                  <FileText size={14} />
+   793→                  Exportar Word
+   794→                </>
+   795→              )}
+   796→            </button>
+   797→          </div>
+   798→        </div>
+   799→
+   800→        {loadingHist ? (
+   801→          <div style={{ padding: '2rem', textAlign: 'center', color: '#000000' }}>
+   802→            <RefreshCw size={24} className="spin" style={{ margin: '0 auto' }} />
+   803→          </div>
+   804→        ) : historialFiltrado.length === 0 ? (
+   805→          <div style={{ padding: '2.5rem', textAlign: 'center', color: '#000000', fontSize: '0.875rem' }}>
+   806→            {searchHist ? 'No se encontraron registros que coincidan con la búsqueda' : 'No hay registros de asistencia hoy todavía'}
+   807→          </div>
+   808→        ) : (
+   809→          <div style={{ overflowX: 'auto', maxHeight: 400, overflowY: 'auto' }} className="scroll-area">
+   810→            <table className="custom-table">
+   811→              <thead>
+   812→                <tr>
+   813→                  <th>Carnet</th>
+   814→                  <th>Estudiante</th>
+   815→                  <th>Tipo</th>
+   816→                  <th>Método</th>
+   817→                  <th style={{ textAlign: 'right' }}>Hora</th>
+   818→                </tr>
+   819→              </thead>
+   820→              <tbody>
+   821→                {historialFiltrado.map((r) => (
+   822→                  <tr key={r.id} style={{ animation: 'fadeIn 0.3s ease-out' }}>
+   823→                    <td><span className="badge badge-carnet">{r.carnet}</span></td>
+   824→                    <td style={{ fontWeight: 500, color: '#000000' }}>{r.apellido}, {r.nombre}</td>
+   825→                    <td>
+   826→                      <div style={{ display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
+   827→                        {r.tipo === 'entrada' ? (
+   828→                          <span className="badge badge-entrada" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}>
+   829→                            <LogIn size={11} /> Entrada
+   830→                          </span>
+   831→                        ) : (
+   832→                          <span className="badge badge-salida" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}>
+   833→                            <LogOut size={11} /> Salida
+   834→                          </span>
+   835→                        )}
+   836→                        {(r as any).puntualidad === 'tardia' && (
+   837→                          <span className="badge badge-tardia" style={{ fontSize: '0.625rem', padding: '0.125rem 0.375rem' }}>TARDÍA</span>
+   838→                        )}
+   839→                        {(r as any).puntualidad === 'puntual' && r.tipo === 'entrada' && (
+   840→                          <span className="badge badge-puntual" style={{ fontSize: '0.625rem', padding: '0.125rem 0.375rem' }}>PUNTUAL</span>
+   841→                        )}
+   842→                      </div>
+   843→                    </td>
+   844→                    <td>
+   845→                      <span className={`badge ${r.metodo === 'qr' ? 'badge-qr' : 'badge-manual'}`}>
+   846→                        {r.metodo.toUpperCase()}
+   847→                      </span>
+   848→                    </td>
+   849→                    <td style={{ fontSize: '0.8125rem', color: '#000000', textAlign: 'right', fontFamily: 'Courier New, monospace' }}>
+   850→                      {formatTime(r.fecha_hora)}
+   851→                    </td>
+   852→                  </tr>
+   853→                ))}
+   854→              </tbody>
+   855→            </table>
+   856→          </div>
+   857→        )}
+   858→      </div>
+   859→
+   860→      <style jsx>{`
+   861→        @media (max-width: 900px) {
+   862→          :global(.lector-grid) { grid-template-columns: 1fr !important; }
+   863→        }
+   864→      `}</style>
+   865→    </div>
+   866→  )
+   867→}
+   868→
+   869→// StatCard con estilo KPI (igual que el dashboard del admin)
+   870→function StatCard({ icon, label, value, color }: {
+   871→  icon: React.ReactNode
+   872→  label: string
+   873→  value: number
+   874→  color: string
+   875→}) {
+   876→  return (
+   877→    <div className="glass-card" style={{ padding: '1.75rem', position: 'relative', overflow: 'hidden' }}>
+   878→      {/* Línea de acento inferior */}
+   879→      <div style={{
+   880→        position: 'absolute', bottom: 0, left: 0, right: 0, height: 2,
+   881→        background: `linear-gradient(90deg, ${color}, transparent)`,
+   882→      }} />
+   883→      <div style={{ display: 'flex', alignItems: 'center', gap: '0.875rem', marginBottom: '1rem' }}>
+   884→        <div
+   885→          style={{
+   886→            width: 48, height: 48, borderRadius: 12,
+   887→            background: `${color}14`,
+   888→            border: `1px solid ${color}33`,
+   889→            display: 'flex', alignItems: 'center', justifyContent: 'center',
+   890→            color,
+   891→          }}
+   892→        >
+   893→          {icon}
+   894→        </div>
+   895→        <span style={{
+   896→          fontSize: '0.6875rem', color: '#000000', fontWeight: 600,
+   897→          textTransform: 'uppercase', letterSpacing: '0.08em',
+   898→        }}>
+   899→          {label}
+   900→        </span>
+   901→      </div>
+   902→      <div style={{ fontSize: '2.5rem', fontWeight: 700, color: '#000000', lineHeight: 1 }}>
+   903→        {value}
+   904→      </div>
+   905→    </div>
+   906→  )
+   907→}
+   908→
+   909→function InfoRow({ label, value, mono, badge }: { label: string; value: string; mono?: boolean; badge?: string }) {
+   910→  return (
+   911→    <div>
+   912→      <div style={{
+   913→        fontSize: '0.6875rem', textTransform: 'uppercase', letterSpacing: '0.05em',
+   914→        color: '#000000', marginBottom: '0.375rem', fontWeight: 600,
+   915→      }}>
+   916→        {label}
+   917→      </div>
+   918→      {badge ? (
+   919→        <span className={`badge ${badge}`}>{value}</span>
+   920→      ) : (
+   921→        <div style={{ fontWeight: 500, color: '#000000', fontFamily: mono ? 'Courier New, monospace' : undefined, fontSize: '0.875rem' }}>
+   922→          {value}
+   923→        </div>
+   924→      )}
+   925→    </div>
+   926→  )
+   927→}
+   928→

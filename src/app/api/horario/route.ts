@@ -71,11 +71,16 @@ export async function PUT(req: NextRequest) {
 
 /**
  * Helper: Determina si una entrada es puntual o tardía.
- * Lógica: Si la hora actual es DESPUÉS de (hora_entrada + tolerancia), es TARDÍA.
- * Ej: hora_entrada=07:00, tolerancia=15 → límite 07:15.
- *     Entrada a las 07:10 → PUNTUAL
- *     Entrada a las 07:20 → TARDÍA
- *     Entrada a las 02:00 AM → PUNTUAL (llegó antes de la hora de entrada)
+ * Lógica: Si la hora actual (en zona horaria America/Guatemala) es DESPUÉS
+ * de (hora_entrada + tolerancia), es TARDÍA.
+ *
+ * Ej: hora_entrada=07:00, tolerancia=15 → límite 07:15 (hora Guatemala).
+ *     Entrada a las 07:10 Guatemala → PUNTUAL
+ *     Entrada a las 07:20 Guatemala → TARDÍA
+ *
+ * IMPORTANTE: Esta función interpreta la hora configurada en zona horaria
+ * America/Guatemala (UTC-6), sin depender de la zona horaria del proceso
+ * (que puede ser UTC si el servidor corre en un contenedor cloud).
  */
 export async function evaluarPuntualidad(fechaHora: Date): Promise<string> {
   try {
@@ -90,16 +95,30 @@ export async function evaluarPuntualidad(fechaHora: Date): Promise<string> {
     const horaEntrada = parseInt(horaStr)
     const minEntrada = parseInt(minStr)
 
-    // Crear fecha con la hora de entrada configurada para HOY
-    const fechaEntradaOficial = new Date(fechaHora)
-    fechaEntradaOficial.setHours(horaEntrada, minEntrada, 0, 0)
+    // Obtener los componentes de fecha/hora en zona horaria America/Guatemala
+    // Esto es robusto a cualquier TZ del proceso (UTC, America/Guatemala, etc.)
+    const parts = new Intl.DateTimeFormat('en-US', {
+      timeZone: 'America/Guatemala',
+      year: 'numeric', month: '2-digit', day: '2-digit',
+      hour: '2-digit', minute: '2-digit', second: '2-digit',
+      hour12: false,
+    }).formatToParts(fechaHora)
 
-    // Calcular límite: hora entrada + tolerancia
-    const limiteTardia = new Date(fechaEntradaOficial)
-    limiteTardia.setMinutes(limiteTardia.getMinutes() + config.tolerancia_min)
+    const get = (t: string) => parts.find(p => p.type === t)?.value || '0'
+    const gYear = parseInt(get('year'))
+    const gMonth = parseInt(get('month')) - 1  // JS months: 0-11
+    const gDay = parseInt(get('day'))
+    const gHour = parseInt(get('hour')) % 24    // hour='24' puede aparecer, normalizar a 0
+    const gMinute = parseInt(get('minute'))
 
-    // Si el registro es DESPUÉS del límite, es tardía
-    if (fechaHora > limiteTardia) {
+    // Guatemala es UTC-6 (sin horario de verano desde 2006).
+    // Para construir una fecha UTC que represente "hoy a las horaEntrada:minEntrada"
+    // en hora Guatemala, sumamos 6 horas.
+    const entradaOficialUTC = Date.UTC(gYear, gMonth, gDay, horaEntrada + 6, minEntrada, 0, 0)
+    const limiteTardiaUTC = entradaOficialUTC + config.tolerancia_min * 60 * 1000
+    const registroUTC = fechaHora.getTime()
+
+    if (registroUTC > limiteTardiaUTC) {
       return 'tardia'
     }
 
