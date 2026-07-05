@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { db } from '@/lib/db'
 import { requireAuth } from '@/lib/auth'
+import { emitWebSocket } from '@/lib/ws-emit'
 
 // POST /api/asistencias/registrar
 // Body: { carnet, tipo?, metodo? }
@@ -66,17 +67,28 @@ export async function POST(req: NextRequest) {
       },
     })
 
-    return NextResponse.json(
-      {
-        ...created,
-        estudiante: {
-          nombre: created.estudiante?.nombre,
-          apellido: created.estudiante?.apellido,
-          carrera: created.estudiante?.carrera,
-        },
+    const responseData = {
+      ...created,
+      estudiante: {
+        nombre: created.estudiante?.nombre,
+        apellido: created.estudiante?.apellido,
+        carrera: created.estudiante?.carrera,
       },
-      { status: 201 }
-    )
+    }
+
+    // Emitir evento WebSocket para actualización en tiempo real del dashboard
+    emitWebSocket('asistencia:registrada', {
+      id: created.id,
+      carnet: created.carnet,
+      tipo: created.tipo,
+      metodo: created.metodo,
+      fecha_hora: created.fecha_hora.toISOString(),
+      nombre: created.estudiante?.nombre || '',
+      apellido: created.estudiante?.apellido || '',
+      carrera: created.estudiante?.carrera || 'N/A',
+    })
+
+    return NextResponse.json(responseData, { status: 201 })
   } catch (err: any) {
     console.error('[POST /api/asistencias/registrar]', err)
     return NextResponse.json({ error: 'Error interno' }, { status: 500 })

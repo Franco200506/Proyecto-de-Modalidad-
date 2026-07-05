@@ -1,10 +1,11 @@
 'use client'
-import { useEffect, useState, useCallback } from 'react'
+import { useEffect, useState, useCallback, useRef } from 'react'
 import { apiFetch } from '@/lib/api-client'
+import { useWebSocket } from '@/lib/useWebSocket'
 import type { DashboardStats } from '@/lib/types'
 import {
   Users, UserCheck, UserX, Percent, RefreshCw, LogIn, LogOut,
-  CalendarDays, GraduationCap, Clock, ChevronDown,
+  CalendarDays, GraduationCap, Clock, ChevronDown, Bell, BellRing,
 } from 'lucide-react'
 import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
@@ -17,6 +18,10 @@ export function DashboardView() {
   const [stats, setStats] = useState<DashboardStats | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
+  const [pulse, setPulse] = useState(false)
+  const [lastUpdate, setLastUpdate] = useState<string | null>(null)
+  const [alertasInasistencia, setAlertasInasistencia] = useState<any[]>([])
+  const loadRef = useRef<() => void>(() => {})
 
   const load = useCallback(async () => {
     setLoading(true)
@@ -31,7 +36,35 @@ export function DashboardView() {
     }
   }, [])
 
+  loadRef.current = load
+
   useEffect(() => { load() }, [load])
+
+  // Cargar alertas de inasistencia
+  const loadAlertas = useCallback(async () => {
+    try {
+      const data = await apiFetch<any[]>('/api/reportes/alertas-inasistencia')
+      setAlertasInasistencia(data)
+    } catch {
+      // silencioso
+    }
+  }, [])
+
+  useEffect(() => { loadAlertas() }, [loadAlertas])
+
+  // WebSocket: escuchar registro de asistencias en tiempo real
+  useWebSocket('asistencia:registrada', (data) => {
+    // Animación de pulso
+    setPulse(true)
+    setTimeout(() => setPulse(false), 1500)
+
+    // Recargar datos del dashboard
+    loadRef.current()
+
+    // Actualizar timestamp
+    const ahora = new Date().toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true })
+    setLastUpdate(`${data.nombre} ${data.apellido} - ${data.tipo} - ${ahora}`)
+  })
 
   function formatDateTime(iso: string) {
     const d = new Date(iso)
@@ -66,18 +99,93 @@ export function DashboardView() {
       {/* Header */}
       <div style={{ marginBottom: '2rem', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '1rem' }}>
         <div>
-          <h1 style={{ fontSize: '1.75rem', fontWeight: 600, color: '#000000', margin: 0, letterSpacing: '-0.025em' }}>
-            Panel de Control
-          </h1>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.625rem' }}>
+            <h1 style={{ fontSize: '1.75rem', fontWeight: 600, color: '#000000', margin: 0, letterSpacing: '-0.025em' }}>
+              Panel de Control
+            </h1>
+            {/* Indicador de tiempo real */}
+            <div style={{
+              display: 'inline-flex', alignItems: 'center', gap: '0.375rem',
+              padding: '0.25rem 0.625rem', borderRadius: 12,
+              background: pulse ? 'rgba(90, 178, 75, 0.15)' : 'rgba(0, 157, 213, 0.08)',
+              border: `1px solid ${pulse ? '#5AB24B' : 'rgba(0, 157, 213, 0.2)'}`,
+              fontSize: '0.6875rem', fontWeight: 700, color: pulse ? '#5AB24B' : '#009DD5',
+              transition: 'all 0.3s ease',
+              transform: pulse ? 'scale(1.05)' : 'scale(1)',
+            }}>
+              <span style={{
+                width: 6, height: 6, borderRadius: '50%',
+                background: pulse ? '#5AB24B' : '#009DD5',
+                animation: pulse ? 'pulse-glow 0.8s ease' : 'none',
+              }} />
+              {pulse ? 'Actualizando...' : 'En vivo'}
+            </div>
+          </div>
           <p style={{ fontSize: '0.875rem', color: '#706F6F', margin: '0.375rem 0 0', textTransform: 'capitalize' }}>
             Resumen de actividad — {periodo}
           </p>
+          {lastUpdate && (
+            <p style={{ fontSize: '0.75rem', color: '#5AB24B', margin: '0.25rem 0 0', fontWeight: 500 }}>
+              Última actualización: {lastUpdate}
+            </p>
+          )}
         </div>
-        <button className="btn-blue" onClick={load} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', padding: '0.625rem 1.125rem' }}>
-          <RefreshCw size={16} className={loading ? 'spin' : ''} />
-          <span style={{ fontSize: '0.875rem' }}>Actualizar</span>
-        </button>
+        <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
+          {/* Botón de alertas */}
+          {alertasInasistencia.length > 0 && (
+            <div style={{
+              display: 'inline-flex', alignItems: 'center', gap: '0.375rem',
+              padding: '0.5rem 0.875rem', borderRadius: 10,
+              background: 'rgba(220, 53, 69, 0.08)',
+              border: '1px solid rgba(220, 53, 69, 0.2)',
+              color: '#DC3545', fontSize: '0.8125rem', fontWeight: 700,
+              cursor: 'pointer',
+            }} title="Estudiantes con inasistencia prolongada">
+              <BellRing size={16} />
+              {alertasInasistencia.length} alerta{alertasInasistencia.length !== 1 ? 's' : ''}
+            </div>
+          )}
+          <button className="btn-blue" onClick={load} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', padding: '0.625rem 1.125rem' }}>
+            <RefreshCw size={16} className={loading ? 'spin' : ''} />
+            <span style={{ fontSize: '0.875rem' }}>Actualizar</span>
+          </button>
+        </div>
       </div>
+
+      {/* Panel de alertas de inasistencia */}
+      {alertasInasistencia.length > 0 && (
+        <div className="glass-card" style={{
+          padding: '1rem 1.25rem', marginBottom: '1.5rem',
+          borderLeft: '4px solid #DC3545',
+          background: 'rgba(220, 53, 69, 0.03)',
+        }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.5rem' }}>
+            <BellRing size={18} style={{ color: '#DC3545' }} />
+            <span style={{ fontSize: '0.875rem', fontWeight: 700, color: '#DC3545' }}>
+              Alertas de Inasistencia ({alertasInasistencia.length})
+            </span>
+          </div>
+          <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+            {alertasInasistencia.slice(0, 6).map((a, i) => (
+              <div key={i} style={{
+                display: 'inline-flex', alignItems: 'center', gap: '0.375rem',
+                padding: '0.25rem 0.625rem', borderRadius: 8,
+                background: 'rgba(220, 53, 69, 0.06)',
+                border: '1px solid rgba(220, 53, 69, 0.15)',
+                fontSize: '0.75rem', color: '#000000',
+              }}>
+                <span style={{ fontWeight: 600 }}>{a.nombre} {a.apellido}</span>
+                <span style={{ color: '#DC3545', fontWeight: 700 }}>({a.diasAusente}d)</span>
+              </div>
+            ))}
+            {alertasInasistencia.length > 6 && (
+              <span style={{ fontSize: '0.75rem', color: '#706F6F', padding: '0.25rem 0.5rem' }}>
+                +{alertasInasistencia.length - 6} más...
+              </span>
+            )}
+          </div>
+        </div>
+      )}
 
       {/* KPIs interactivos */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '1.5rem', marginBottom: '2rem' }}>
