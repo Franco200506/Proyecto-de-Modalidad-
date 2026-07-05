@@ -630,18 +630,44 @@ export function LectorQrView() {
                 <span style={{ fontSize: '1.125rem', fontWeight: 700, color: VERDE_OSCURO }}>{result.title}</span>
               </div>
               {result.asistencia && (
-                <div style={{
-                  background: `${AZUL}08`, borderRadius: 12, padding: '1.25rem',
-                  display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem',
-                }}>
-                  <InfoRow label="Estudiante" value={result.asistencia.estudiante ? `${result.asistencia.estudiante.nombre} ${result.asistencia.estudiante.apellido}` : 'N/A'} />
-                  <InfoRow label="Carnet" value={result.asistencia.carnet} mono />
-                  <InfoRow label="Carrera" value={result.asistencia.estudiante?.carrera || 'N/A'} />
-                  <InfoRow label="Tipo de Registro" value={result.asistencia.tipo} badge={result.asistencia.tipo === 'entrada' ? 'badge-entrada' : 'badge-salida'} />
-                  <InfoRow label="Puntualidad" value={(result.asistencia as any).puntualidad === 'tardia' ? 'TARDÍA' : 'PUNTUAL'} badge={(result.asistencia as any).puntualidad === 'tardia' ? 'badge-tardia' : 'badge-puntual'} />
-                  <InfoRow label="Hora" value={new Date(result.asistencia.fecha_hora).toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true })} />
-                  <InfoRow label="Método" value={result.asistencia.metodo.toUpperCase()} badge={result.asistencia.metodo === 'qr' ? 'badge-qr' : 'badge-manual'} />
-                </div>
+                <>
+                  {/* Banner de TARDÍA si aplica */}
+                  {(result.asistencia as any).puntualidad === 'tardia' && (
+                    <div style={{
+                      background: 'rgba(245, 166, 35, 0.12)',
+                      border: '2px solid rgba(230, 126, 34, 0.4)',
+                      borderRadius: 10,
+                      padding: '0.875rem 1rem',
+                      marginBottom: '1rem',
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '0.625rem',
+                    }}>
+                      <Clock size={20} style={{ color: '#E67E22', flexShrink: 0 }} />
+                      <div>
+                        <div style={{ fontSize: '0.875rem', fontWeight: 700, color: '#B5720F' }}>
+                          ENTRADA TARDÍA
+                        </div>
+                        <div style={{ fontSize: '0.75rem', color: '#706F6F' }}>
+                          El estudiante llegó después de la hora límite permitida
+                        </div>
+                      </div>
+                      <span className="badge badge-tardia" style={{ marginLeft: 'auto', fontSize: '0.6875rem' }}>TARDÍA</span>
+                    </div>
+                  )}
+                  <div style={{
+                    background: `${AZUL}08`, borderRadius: 12, padding: '1.25rem',
+                    display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.875rem',
+                  }}>
+                    <InfoRow label="Estudiante" value={result.asistencia.estudiante ? `${result.asistencia.estudiante.nombre} ${result.asistencia.estudiante.apellido}` : 'N/A'} />
+                    <InfoRow label="Carnet" value={result.asistencia.carnet} mono />
+                    <InfoRow label="Carrera" value={result.asistencia.estudiante?.carrera || 'N/A'} />
+                    <InfoRow label="Tipo de Registro" value={result.asistencia.tipo} badge={result.asistencia.tipo === 'entrada' ? 'badge-entrada' : 'badge-salida'} />
+                    <InfoRow label="Puntualidad" value={(result.asistencia as any).puntualidad === 'tardia' ? 'TARDÍA' : 'PUNTUAL'} badge={(result.asistencia as any).puntualidad === 'tardia' ? 'badge-tardia' : 'badge-puntual'} />
+                    <InfoRow label="Hora" value={new Date(result.asistencia.fecha_hora).toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true })} />
+                    <InfoRow label="Método" value={result.asistencia.metodo.toUpperCase()} badge={result.asistencia.metodo === 'qr' ? 'badge-qr' : 'badge-manual'} />
+                  </div>
+                </>
               )}
               {result.asistencia?.tipo === 'entrada' && (
                 <button
