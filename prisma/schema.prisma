@@ -52,7 +52,19 @@ model Asistencia {
   tipo          String     // 'entrada' | 'salida'
   metodo        String     @default("qr") // 'qr' | 'manual'
   estado        String     @default("exitoso") // 'exitoso' | 'fallido'
+  puntualidad   String     @default("puntual") // 'puntual' | 'tardia'
   estudiante    Estudiante @relation(fields: [id_estudiante], references: [id], onDelete: Cascade)
 
   @@map("asistencias")
+}
+
+model HorarioConfig {
+  id              Int      @id @default(autoincrement())
+  hora_entrada    String   @default("07:00") // formato HH:MM (24h)
+  tolerancia_min  Int      @default(15) // minutos de tolerancia antes de marcar tardía
+  activo          Boolean  @default(true)
+  creado_en       DateTime @default(now())
+  actualizado_en  DateTime @updatedAt
+
+  @@map("horario_config")
 }

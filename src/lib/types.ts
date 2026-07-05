@@ -78,6 +78,7 @@ export interface Asistencia {
   tipo: TipoAsistencia
   metodo: MetodoAsistencia
   estado: EstadoAsistencia
+  puntualidad?: 'puntual' | 'tardia'
   Estudiante?: {
     nombre: string
     apellido: string

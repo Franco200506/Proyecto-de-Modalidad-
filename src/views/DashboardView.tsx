@@ -350,11 +350,16 @@ export function DashboardView() {
                     <td style={{ color: '#000000', fontWeight: 500 }}>{r.nombre_completo}</td>
                     <td style={{ color: '#706F6F' }}>{r.carrera}</td>
                     <td>
-                      {r.tipo === 'entrada' ? (
-                        <span className="badge badge-entrada" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}><LogIn size={12} /> Entrada</span>
-                      ) : (
-                        <span className="badge badge-salida" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}><LogOut size={12} /> Salida</span>
-                      )}
+                      <div style={{ display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
+                        {r.tipo === 'entrada' ? (
+                          <span className="badge badge-entrada" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}><LogIn size={12} /> Entrada</span>
+                        ) : (
+                          <span className="badge badge-salida" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}><LogOut size={12} /> Salida</span>
+                        )}
+                        {(r as any).puntualidad === 'tardia' && (
+                          <span className="badge badge-tardia" style={{ fontSize: '0.625rem', padding: '0.125rem 0.375rem' }}>TARDÍA</span>
+                        )}
+                      </div>
                     </td>
                     <td style={{ fontSize: '0.8125rem', color: '#706F6F', textAlign: 'right', fontFamily: 'Courier New, monospace' }}>{formatDateTime(r.fecha_hora)}</td>
                   </tr>

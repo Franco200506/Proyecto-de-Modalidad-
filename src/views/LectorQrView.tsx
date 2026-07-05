@@ -638,6 +638,7 @@ export function LectorQrView() {
                   <InfoRow label="Carnet" value={result.asistencia.carnet} mono />
                   <InfoRow label="Carrera" value={result.asistencia.estudiante?.carrera || 'N/A'} />
                   <InfoRow label="Tipo de Registro" value={result.asistencia.tipo} badge={result.asistencia.tipo === 'entrada' ? 'badge-entrada' : 'badge-salida'} />
+                  <InfoRow label="Puntualidad" value={(result.asistencia as any).puntualidad === 'tardia' ? 'TARDÍA' : 'PUNTUAL'} badge={(result.asistencia as any).puntualidad === 'tardia' ? 'badge-tardia' : 'badge-puntual'} />
                   <InfoRow label="Hora" value={new Date(result.asistencia.fecha_hora).toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true })} />
                   <InfoRow label="Método" value={result.asistencia.metodo.toUpperCase()} badge={result.asistencia.metodo === 'qr' ? 'badge-qr' : 'badge-manual'} />
                 </div>
@@ -796,15 +797,20 @@ export function LectorQrView() {
                     <td><span className="badge badge-carnet">{r.carnet}</span></td>
                     <td style={{ fontWeight: 500, color: '#000000' }}>{r.apellido}, {r.nombre}</td>
                     <td>
-                      {r.tipo === 'entrada' ? (
-                        <span className="badge badge-entrada" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}>
-                          <LogIn size={11} /> Entrada
-                        </span>
-                      ) : (
-                        <span className="badge badge-salida" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}>
-                          <LogOut size={11} /> Salida
-                        </span>
-                      )}
+                      <div style={{ display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
+                        {r.tipo === 'entrada' ? (
+                          <span className="badge badge-entrada" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}>
+                            <LogIn size={11} /> Entrada
+                          </span>
+                        ) : (
+                          <span className="badge badge-salida" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}>
+                            <LogOut size={11} /> Salida
+                          </span>
+                        )}
+                        {(r as any).puntualidad === 'tardia' && (
+                          <span className="badge badge-tardia" style={{ fontSize: '0.625rem', padding: '0.125rem 0.375rem' }}>TARDÍA</span>
+                        )}
+                      </div>
                     </td>
                     <td>
                       <span className={`badge ${r.metodo === 'qr' ? 'badge-qr' : 'badge-manual'}`}>

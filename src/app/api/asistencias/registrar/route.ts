@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { db } from '@/lib/db'
 import { requireAuth } from '@/lib/auth'
 import { emitWebSocket } from '@/lib/ws-emit'
+import { evaluarPuntualidad } from '@/app/api/horario/route'
 
 // POST /api/asistencias/registrar
 // Body: { carnet, tipo?, metodo? }
@@ -54,6 +55,12 @@ export async function POST(req: NextRequest) {
       tipoFinal = registroHoy && registroHoy.tipo === 'entrada' ? 'salida' : 'entrada'
     }
 
+    // Evaluar puntualidad si es entrada
+    let puntualidad = 'puntual'
+    if (tipoFinal === 'entrada') {
+      puntualidad = await evaluarPuntualidad(new Date())
+    }
+
     const created = await db.asistencia.create({
       data: {
         id_estudiante: estudiante.id!,
@@ -61,6 +68,7 @@ export async function POST(req: NextRequest) {
         tipo: tipoFinal,
         metodo,
         estado: 'exitoso',
+        puntualidad,
       },
       include: {
         estudiante: { select: { nombre: true, apellido: true, carrera: true } },
@@ -82,6 +90,7 @@ export async function POST(req: NextRequest) {
       carnet: created.carnet,
       tipo: created.tipo,
       metodo: created.metodo,
+      puntualidad: created.puntualidad,
       fecha_hora: created.fecha_hora.toISOString(),
       nombre: created.estudiante?.nombre || '',
       apellido: created.estudiante?.apellido || '',

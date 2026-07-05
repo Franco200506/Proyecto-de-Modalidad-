@@ -301,6 +301,8 @@
 .badge-carnet     { background: rgba(0, 157, 213, 0.25); color: #000000; border: 1px solid #009DD5; font-family: 'Courier New', monospace; }
 .badge-qr         { background: rgba(0, 157, 213, 0.25); color: #000000; border: 1px solid #009DD5; text-transform: none; }
 .badge-manual     { background: rgba(112, 111, 111, 0.25); color: #000000; border: 1px solid #706F6F; }
+.badge-tardia     { background: rgba(245, 166, 35, 0.18); color: #B5720F; border: 1px solid rgba(230, 126, 34, 0.4); font-weight: 700; }
+.badge-puntual    { background: rgba(90, 178, 75, 0.18); color: #3F8A33; border: 1px solid rgba(90, 178, 75, 0.4); font-weight: 700; }
 
 /* ============================================================
    TABLAS

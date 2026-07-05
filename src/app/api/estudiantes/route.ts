@@ -119,6 +119,7 @@ async function getDashboard() {
       ? `${a.estudiante.nombre} ${a.estudiante.apellido}`
       : 'Estudiante Eliminado',
     carrera: a.estudiante?.carrera || 'N/A',
+    puntualidad: a.puntualidad || 'puntual',
   }))
 
   // === DATOS PARA KPIs INTERACTIVOS ===

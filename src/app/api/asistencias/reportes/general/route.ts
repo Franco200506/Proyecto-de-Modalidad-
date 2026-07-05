@@ -44,6 +44,7 @@ export async function GET(req: NextRequest) {
       tipo: a.tipo,
       metodo: a.metodo,
       estado: a.estado,
+      puntualidad: a.puntualidad || 'puntual',
       fecha_hora: a.fecha_hora.toISOString(),
       nombre: a.estudiante?.nombre || '',
       apellido: a.estudiante?.apellido || '',
