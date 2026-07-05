@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Arquitectura del Sistema</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<link rel="stylesheet" href="global.css">
+<style>
+  body { font-family: 'Inter', sans-serif; }
+  .slide {
+    width: 1280px; height: 720px; overflow: hidden;
+    background: #FFFFFF; color: #000000; position: relative; box-sizing: border-box;
+  }
+  .top-bar {
+    position: absolute; top: 0; left: 0; right: 0; height: 6px;
+    background: linear-gradient(90deg, #009DD5 65%, #5AB24B 35%);
+  }
+  .layer-box {
+    background: #FFFFFF;
+    border: 1px solid #E0E2E5;
+    border-radius: 16px;
+    padding: 18px 22px;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.06);
+    display: flex; align-items: center; gap: 16px;
+    position: relative;
+  }
+  .layer-box.l1 { border-left: 6px solid #009DD5; }
+  .layer-box.l2 { border-left: 6px solid #5AB24B; }
+  .layer-box.l3 { border-left: 6px solid #706F6F; }
+  .layer-icon {
+    width: 56px; height: 56px; border-radius: 14px;
+    display:flex; align-items:center; justify-content:center;
+    flex-shrink: 0;
+  }
+  .layer-icon.l1 { background: rgba(0,157,213,0.10); color: #009DD5; }
+  .layer-icon.l2 { background: rgba(90,178,75,0.12); color: #5AB24B; }
+  .layer-icon.l3 { background: rgba(112,111,111,0.12); color: #706F6F; }
+  .arrow-down {
+    display: flex; justify-content: center; align-items: center;
+    height: 32px;
+  }
+  .arrow-down .line {
+    width: 2px; height: 18px; background: #B0B0B0;
+  }
+  .arrow-down .material-icons {
+    color: #B0B0B0; font-size: 22px; margin-top: -6px;
+  }
+  .spec-row {
+    display: flex; align-items: center; gap: 12px;
+    padding: 11px 0;
+    border-bottom: 1px dashed #E0E2E5;
+  }
+  .spec-row:last-child { border-bottom: none; }
+  .spec-tag {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 78px; padding: 4px 0;
+    border-radius: 6px;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .tag-blue { background: rgba(0,157,213,0.10); color: #009DD5; }
+  .tag-green { background: rgba(90,178,75,0.12); color: #5AB24B; }
+  .tag-gray { background: rgba(112,111,111,0.12); color: #706F6F; }
+</style>
+</head>
+<body>
+<div class="slide">
+  <div class="top-bar" data-decor></div>
+
+  <div class="flex h-full" style="padding: 56px 64px 48px 64px;">
+
+    <!-- LEFT -->
+    <div style="width: 56%; padding-right: 32px;" class="flex flex-col">
+      <div class="flex items-center gap-2 mb-2">
+        <span class="material-icons" style="color:#009DD5; font-size:20px;">account_tree</span>
+        <span style="font-size:12px; font-weight:700; letter-spacing:0.14em; color:#009DD5; text-transform:uppercase;">Estructura</span>
+      </div>
+      <h1 style="font-size:32px; font-weight:800; color:#009DD5; line-height:1.1; letter-spacing:-0.01em;">
+        Arquitectura
+      </h1>
+      <p style="font-size:14px; color:#706F6F; line-height:1.55; margin-top:10px;">
+        Arquitectura monolítica full-stack en Next.js. Frontend con App Router + Zustand para navegación SPA. Backend con API Routes. Base de datos SQLite con Prisma ORM.
+      </p>
+
+      <div class="mt-4">
+        <div class="spec-row">
+          <span class="spec-tag tag-blue">Frontend</span>
+          <span style="font-size:15px; font-weight:600; color:#1a1a1a;">9 vistas React</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-tag tag-green">Backend</span>
+          <span style="font-size:15px; font-weight:600; color:#1a1a1a;">20+ endpoints REST</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-tag tag-gray">BD</span>
+          <span style="font-size:15px; font-weight:600; color:#1a1a1a;">3 entidades relacionales</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-tag tag-blue">Auth</span>
+          <span style="font-size:15px; font-weight:600; color:#1a1a1a;">JWT + bcrypt</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-tag tag-green">State</span>
+          <span style="font-size:15px; font-weight:600; color:#1a1a1a;">Context API + Zustand</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: Diagram -->
+    <div style="width: 44%;" class="flex flex-col justify-center">
+      <div style="font-size:11px; font-weight:700; letter-spacing:0.14em; color:#A0A0A0; text-transform:uppercase; margin-bottom:14px; text-align:center;">
+        Flujo de capas
+      </div>
+
+      <div class="layer-box l1">
+        <div class="layer-icon l1"><span class="material-icons" style="font-size:30px;">devices</span></div>
+        <div>
+          <div style="font-size:11px; color:#706F6F; font-weight:600; letter-spacing:0.06em; text-transform:uppercase;">Capa 1</div>
+          <div style="font-size:18px; font-weight:800; color:#1a1a1a;">Frontend (React)</div>
+          <div style="font-size:12px; color:#706F6F;">App Router · Zustand · 9 vistas</div>
+        </div>
+      </div>
+
+      <div class="arrow-down" data-decor>
+        <div style="display:flex; flex-direction:column; align-items:center;">
+          <div class="line"></div>
+          <span class="material-icons">arrow_drop_down</span>
+        </div>
+        <div style="position:absolute; right:34px; font-size:11px; color:#706F6F; background:#FFFFFF; padding:2px 8px; border:1px solid #E0E2E5; border-radius:6px;">
+          fetch / axios
+        </div>
+      </div>
+
+      <div class="layer-box l2">
+        <div class="layer-icon l2"><span class="material-icons" style="font-size:30px;">api</span></div>
+        <div>
+          <div style="font-size:11px; color:#706F6F; font-weight:600; letter-spacing:0.06em; text-transform:uppercase;">Capa 2</div>
+          <div style="font-size:18px; font-weight:800; color:#1a1a1a;">API Routes (Next.js)</div>
+          <div style="font-size:12px; color:#706F6F;">20+ endpoints · JWT middleware</div>
+        </div>
+      </div>
+
+      <div class="arrow-down" data-decor>
+        <div style="display:flex; flex-direction:column; align-items:center;">
+          <div class="line"></div>
+          <span class="material-icons">arrow_drop_down</span>
+        </div>
+        <div style="position:absolute; right:34px; font-size:11px; color:#706F6F; background:#FFFFFF; padding:2px 8px; border:1px solid #E0E2E5; border-radius:6px;">
+          Prisma Client
+        </div>
+      </div>
+
+      <div class="layer-box l3">
+        <div class="layer-icon l3"><span class="material-icons" style="font-size:30px;">storage</span></div>
+        <div>
+          <div style="font-size:11px; color:#706F6F; font-weight:600; letter-spacing:0.06em; text-transform:uppercase;">Capa 3</div>
+          <div style="font-size:18px; font-weight:800; color:#1a1a1a;">SQLite (Prisma)</div>
+          <div style="font-size:12px; color:#706F6F;">3 entidades · migraciones</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="absolute bottom-5 left-16 right-16 flex items-center justify-between">
+    <div style="font-size:11px; color:#A0A0A0;">Monolito full-stack · API interna · sin microservicios</div>
+    <div style="font-size:11px; color:#A0A0A0; letter-spacing:0.1em; text-transform:uppercase;">05 / 20</div>
+  </div>
+</div>
+
+<aside data-notes class="hidden">
+La arquitectura del sistema es monolítica y full-stack, todo contenido en un único proyecto Next.js. El frontend se construye con App Router y usa Zustand junto con Context API para la navegación tipo SPA entre las nueve vistas. El backend vive en las API Routes del mismo proyecto, exponiendo más de veinte endpoints REST protegidos con middleware JWT. La base de datos es SQLite embebida, accedida mediante Prisma ORM 6, que facilita las migraciones y el tipado de las tres entidades. La autenticación combina JWT para los tokens de sesión con bcrypt para el hasheado de contraseñas. Toda la comunicación entre el navegador y el servidor pasa por llamadas fetch internas, sin necesidad de microservicios ni despliegues separados, lo que simplifica notablemente el mantenimiento.
+</aside>
+</body>
+</html>

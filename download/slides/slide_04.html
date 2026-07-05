@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Stack Tecnológico</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<link rel="stylesheet" href="global.css">
+<style>
+  body { font-family: 'Inter', sans-serif; }
+  .slide {
+    width: 1280px; height: 720px; overflow: hidden;
+    background: #FFFFFF; color: #000000; position: relative; box-sizing: border-box;
+  }
+  .top-bar {
+    position: absolute; top: 0; left: 0; right: 0; height: 6px;
+    background: linear-gradient(90deg, #009DD5 65%, #5AB24B 35%);
+  }
+  .tech-card {
+    background: #FFFFFF;
+    border: 1px solid #E0E2E5;
+    border-radius: 14px;
+    padding: 16px 14px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+    transition: transform .2s ease;
+    display: flex; flex-direction: column;
+    height: 100%;
+  }
+  .tech-card.primary { border-left: 4px solid #009DD5; }
+  .tech-card.accent  { border-left: 4px solid #5AB24B; }
+  .tech-icon {
+    width: 38px; height: 38px; border-radius: 10px;
+    display:flex; align-items:center; justify-content:center;
+    margin-bottom: 8px;
+  }
+  .tech-icon.primary { background: rgba(0,157,213,0.10); color: #009DD5; }
+  .tech-icon.accent  { background: rgba(90,178,75,0.12); color: #5AB24B; }
+  .tech-name {
+    font-size: 14px; font-weight: 700; color: #1a1a1a; line-height: 1.2;
+  }
+  .tech-version {
+    font-size: 11px; font-weight: 600; color: #706F6F; letter-spacing: 0.04em;
+    margin-top: 2px;
+  }
+  .tech-cat {
+    font-size: 10px; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; margin-top: 6px;
+  }
+  .tech-cat.primary { color: #009DD5; }
+  .tech-cat.accent  { color: #5AB24B; }
+</style>
+</head>
+<body>
+<div class="slide">
+  <div class="top-bar" data-decor></div>
+
+  <!-- Header -->
+  <div class="px-16 pt-12">
+    <div class="flex items-end justify-between">
+      <div>
+        <div class="flex items-center gap-2 mb-2">
+          <span class="material-icons" style="color:#009DD5; font-size:20px;">layers</span>
+          <span style="font-size:12px; font-weight:700; letter-spacing:0.14em; color:#009DD5; text-transform:uppercase;">Fundamentos</span>
+        </div>
+        <h1 style="font-size:32px; font-weight:800; color:#009DD5; line-height:1.1; letter-spacing:-0.01em;">
+          Stack Tecnológico
+        </h1>
+      </div>
+      <div class="text-right">
+        <div style="font-size:11px; color:#A0A0A0; letter-spacing:0.1em; text-transform:uppercase;">12 tecnologías</div>
+        <div style="font-size:13px; color:#706F6F; margin-top:2px;">Frontend · Backend · Datos · Seguridad</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4 x 3 grid -->
+  <div class="px-16 mt-7">
+    <div class="grid grid-cols-4 gap-3" style="grid-auto-rows: 152px;">
+
+      <div class="tech-card primary">
+        <div class="tech-icon primary"><span class="material-icons" style="font-size:22px;">language</span></div>
+        <div class="tech-name">Next.js</div>
+        <div class="tech-version">v16 · Framework</div>
+        <div class="tech-cat primary">Full-stack</div>
+      </div>
+
+      <div class="tech-card accent">
+        <div class="tech-icon accent"><span class="material-icons" style="font-size:22px;">code</span></div>
+        <div class="tech-name">React</div>
+        <div class="tech-version">v19 · UI Library</div>
+        <div class="tech-cat accent">Frontend</div>
+      </div>
+
+      <div class="tech-card primary">
+        <div class="tech-icon primary"><span class="material-icons" style="font-size:22px;">data_object</span></div>
+        <div class="tech-name">TypeScript</div>
+        <div class="tech-version">v5 · Tipado estático</div>
+        <div class="tech-cat primary">Lenguaje</div>
+      </div>
+
+      <div class="tech-card accent">
+        <div class="tech-icon accent"><span class="material-icons" style="font-size:22px;">brush</span></div>
+        <div class="tech-name">Tailwind CSS</div>
+        <div class="tech-version">v4 · Estilos</div>
+        <div class="tech-cat accent">Diseño</div>
+      </div>
+
+      <div class="tech-card primary">
+        <div class="tech-icon primary"><span class="material-icons" style="font-size:22px;">storage</span></div>
+        <div class="tech-name">Prisma ORM</div>
+        <div class="tech-version">v6 · ORM</div>
+        <div class="tech-cat primary">Datos</div>
+      </div>
+
+      <div class="tech-card accent">
+        <div class="tech-icon accent"><span class="material-icons" style="font-size:22px;">database</span></div>
+        <div class="tech-name">SQLite</div>
+        <div class="tech-version">BD Embebida</div>
+        <div class="tech-cat accent">Datos</div>
+      </div>
+
+      <div class="tech-card primary">
+        <div class="tech-icon primary"><span class="material-icons" style="font-size:22px;">lock</span></div>
+        <div class="tech-name">JWT</div>
+        <div class="tech-version">Autenticación</div>
+        <div class="tech-cat primary">Seguridad</div>
+      </div>
+
+      <div class="tech-card accent">
+        <div class="tech-icon accent"><span class="material-icons" style="font-size:22px;">qr_code</span></div>
+        <div class="tech-name">QR Code</div>
+        <div class="tech-version">Generación</div>
+        <div class="tech-cat accent">Identificación</div>
+      </div>
+
+      <div class="tech-card primary">
+        <div class="tech-icon primary"><span class="material-icons" style="font-size:22px;">camera_alt</span></div>
+        <div class="tech-name">html5-qrcode</div>
+        <div class="tech-version">Escaneo QR</div>
+        <div class="tech-cat primary">Lectura</div>
+      </div>
+
+      <div class="tech-card accent">
+        <div class="tech-icon accent"><span class="material-icons" style="font-size:22px;">bar_chart</span></div>
+        <div class="tech-name">Recharts</div>
+        <div class="tech-version">Gráficos</div>
+        <div class="tech-cat accent">Visualización</div>
+      </div>
+
+      <div class="tech-card primary">
+        <div class="tech-icon primary"><span class="material-icons" style="font-size:22px;">table_chart</span></div>
+        <div class="tech-name">ExcelJS</div>
+        <div class="tech-version">Export .xlsx</div>
+        <div class="tech-cat primary">Reportes</div>
+      </div>
+
+      <div class="tech-card accent">
+        <div class="tech-icon accent"><span class="material-icons" style="font-size:22px;">description</span></div>
+        <div class="tech-name">docx</div>
+        <div class="tech-version">Export .docx</div>
+        <div class="tech-cat accent">Reportes</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="absolute bottom-6 left-16 right-16 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <span class="material-icons" style="color:#706F6F; font-size:18px;">info</span>
+      <p style="font-size:12px; color:#706F6F;">
+        Stack 100% TypeScript · monolito full-stack en Next.js 16 con App Router.
+      </p>
+    </div>
+    <div style="font-size:11px; color:#A0A0A0; letter-spacing:0.1em; text-transform:uppercase;">04 / 20</div>
+  </div>
+</div>
+
+<aside data-notes class="hidden">
+El stack tecnológico se eligió buscando productividad, tipado fuerte y un único lenguaje en toda la pila. Next.js 16 actúa como framework full-stack con App Router, permitiendo servir frontend y API desde el mismo proyecto. React 19 construye la interfaz de usuario con componentes modernos. TypeScript 5 aporta tipado estático y seguridad en tiempo de desarrollo. Tailwind CSS 4 acelera el diseño con clases utilitarias. Prisma ORM 6 y SQLite gestionan la base de datos embebida. JWT se encarga de la autenticación y las sesiones. La librería QR Code genera los códigos personalizados, html5-qrcode los escanea desde la cámara del guardia, Recharts renderiza los gráficos del dashboard, y ExcelJS y docx producen los reportes exportables a Excel y Word respectivamente.
+</aside>
+</body>
+</html>

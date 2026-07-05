@@ -1,0 +1,86 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+:root {
+  --bg: #FFFFFF;
+  --primary: #009DD5;
+  --accent: #5AB24B;
+  --gray: #706F6F;
+  --dark: #000000;
+  --light-bg: #F5F7FA;
+  --light-blue: #E1F2F9;
+  --light-green: #E8F5E8;
+
+  --font-heading: 'Inter', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-num: 'Inter', sans-serif;
+
+  --fs-display: 42px;
+  --fs-h1: 32px;
+  --fs-h2: 24px;
+  --fs-h3: 20px;
+  --fs-body: 16px;
+  --fs-small: 14px;
+  --fs-micro: 12px;
+}
+
+.slide {
+  width: 1280px;
+  min-height: 720px;
+  max-height: 720px;
+  overflow: hidden;
+  background: var(--bg);
+  font-family: var(--font-body);
+  color: var(--dark);
+  position: relative;
+  box-sizing: border-box;
+}
+
+.slide-dark {
+  background: linear-gradient(135deg, var(--primary), #007BA8);
+  color: white;
+}
+
+.accent-bar {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 6px;
+  background: linear-gradient(90deg, var(--primary) 65%, var(--accent) 35%);
+}
+
+.accent-bar-bottom {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 6px;
+  background: linear-gradient(90deg, var(--accent) 65%, var(--primary) 35%);
+}
+
+.card {
+  background: var(--light-bg);
+  border-radius: 14px;
+  border: 1px solid #E0E2E5;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.card-accent {
+  border-left: 4px solid var(--accent);
+}
+
+.card-primary {
+  border-left: 4px solid var(--primary);
+}
+
+.badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.badge-primary { background: rgba(0,157,213,0.12); color: var(--primary); }
+.badge-accent { background: rgba(90,178,75,0.12); color: var(--accent); }
+.badge-gray { background: rgba(112,111,111,0.12); color: var(--gray); }
+
+.hidden { display: none !important; }

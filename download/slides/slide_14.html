@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Registro Rápido Manual</title>
+<link rel="stylesheet" href="global.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<style>
+  body { margin: 0; font-family: 'Inter', sans-serif; }
+</style>
+</head>
+<body>
+<div class="slide flex flex-col" style="padding: 56px 64px 48px;">
+  <div class="accent-bar"></div>
+
+  <!-- Header -->
+  <div class="flex items-end justify-between mb-7">
+    <div>
+      <div class="flex items-center gap-3 mb-2">
+        <span class="badge badge-accent">Módulo Guardia</span>
+        <span style="font-size:12px;color:#706F6F;">Registro / Respaldo manual</span>
+      </div>
+      <h1 style="font-size:32px;font-weight:700;color:#009DD5;letter-spacing:-0.01em;">Registro Rápido (Manual)</h1>
+      <p style="font-size:18px;color:#706F6F;margin-top:4px;">Alternativa cuando no hay QR disponible</p>
+    </div>
+    <div class="flex items-center gap-2 px-4 py-2 rounded-full" style="background:rgba(112,111,111,0.12);">
+      <span class="material-icons" style="font-size:18px;color:#706F6F;">edit_note</span>
+      <span style="font-size:13px;font-weight:600;color:#706F6F;">Método: MANUAL</span>
+    </div>
+  </div>
+
+  <!-- 3 steps horizontal -->
+  <div class="grid grid-cols-3 gap-4 mb-5 relative">
+    <!-- Connector line -->
+    <div data-decor aria-hidden="true" style="position:absolute;top:42px;left:18%;right:18%;height:2px;background:linear-gradient(90deg,#009DD5,#5AB24B,#706F6F);z-index:0;"></div>
+
+    <!-- Step 1 -->
+    <div class="card p-5 text-center relative z-10" style="border-radius:14px;border-top:3px solid #009DD5;">
+      <div class="w-16 h-16 rounded-full mx-auto flex items-center justify-center mb-3" style="background:rgba(0,157,213,0.12);">
+        <span class="material-icons" style="color:#009DD5;font-size:36px;">search</span>
+      </div>
+      <div class="badge badge-primary mb-2">Paso 1</div>
+      <h3 style="font-size:15px;font-weight:700;color:#1f2937;margin-bottom:4px;">Buscar estudiante por carnet</h3>
+      <p style="font-size:11px;color:#706F6F;line-height:1.4;">El guardia ingresa el carnet manualmente en el campo de búsqueda</p>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="card p-5 text-center relative z-10" style="border-radius:14px;border-top:3px solid #5AB24B;">
+      <div class="w-16 h-16 rounded-full mx-auto flex items-center justify-center mb-3" style="background:rgba(90,178,75,0.12);">
+        <span class="material-icons" style="color:#5AB24B;font-size:36px;">person</span>
+      </div>
+      <div class="badge badge-accent mb-2">Paso 2</div>
+      <h3 style="font-size:15px;font-weight:700;color:#1f2937;margin-bottom:4px;">Verificar datos del estudiante</h3>
+      <p style="font-size:11px;color:#706F6F;line-height:1.4;">El sistema muestra foto, nombre, carrera y estado antes de confirmar</p>
+    </div>
+
+    <!-- Step 3 -->
+    <div class="card p-5 text-center relative z-10" style="border-radius:14px;border-top:3px solid #706F6F;">
+      <div class="w-16 h-16 rounded-full mx-auto flex items-center justify-center mb-3" style="background:rgba(112,111,111,0.12);">
+        <span class="material-icons" style="color:#706F6F;font-size:36px;">login</span>
+      </div>
+      <div class="badge badge-gray mb-2">Paso 3</div>
+      <h3 style="font-size:15px;font-weight:700;color:#1f2937;margin-bottom:4px;">Registrar entrada o salida</h3>
+      <p style="font-size:11px;color:#706F6F;line-height:1.4;">Se guarda el registro con auto-detección del tipo de movimiento</p>
+    </div>
+  </div>
+
+  <!-- Info card -->
+  <div class="card p-5 flex gap-4 items-start" style="border-radius:14px;border-left:4px solid #009DD5;">
+    <div class="flex-shrink-0 w-12 h-12 rounded-xl flex items-center justify-center" style="background:rgba(0,157,213,0.12);">
+      <span class="material-icons" style="color:#009DD5;font-size:26px;">info</span>
+    </div>
+    <div class="flex-1">
+      <div class="flex items-center gap-3 mb-2">
+        <h3 style="font-size:15px;font-weight:700;color:#1f2937;">Verificación previa obligatoria</h3>
+        <span class="badge badge-gray" style="font-size:10px;">Método: MANUAL</span>
+      </div>
+      <p style="font-size:13px;color:#374151;line-height:1.5;">
+        El sistema muestra los datos del estudiante antes de registrar. Si está suspendido o inactivo, muestra advertencia. El método se registra como <strong style="color:#706F6F;">MANUAL</strong> para diferenciarlo del QR.
+      </p>
+    </div>
+    <div class="flex flex-col gap-2 flex-shrink-0">
+      <div class="flex items-center gap-2 px-3 py-1.5 rounded-md" style="background:rgba(245,158,11,0.12);">
+        <span class="material-icons" style="color:#F59E0B;font-size:16px;">warning</span>
+        <span style="font-size:11px;font-weight:600;color:#F59E0B;">Suspendido → alerta</span>
+      </div>
+      <div class="flex items-center gap-2 px-3 py-1.5 rounded-md" style="background:rgba(220,53,69,0.12);">
+        <span class="material-icons" style="color:#DC3545;font-size:16px;">block</span>
+        <span style="font-size:11px;font-weight:600;color:#DC3545;">Inactivo → bloqueo</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<aside data-notes class="hidden">
+El registro rápido manual es la alternativa al escaneo QR para situaciones en las que el estudiante no dispone de su credencial, la cámara no funciona correctamente o el código QR está dañado. El flujo consiste en tres pasos: primero, el guardia busca al estudiante ingresando su carnet en un campo de búsqueda; segundo, el sistema muestra los datos completos del estudiante, incluyendo foto, nombre, carrera y estado; tercero, el guardia confirma el registro de entrada o salida. Una característica importante es que el sistema alerta si el estudiante está suspendido o inactivo, evitando accesos no autorizados. Cada registro manual queda marcado con el método MANUAL en la base de datos, lo que permite diferenciarlo de los registros por QR y mantener trazabilidad operativa.
+</aside>
+</body>
+</html>

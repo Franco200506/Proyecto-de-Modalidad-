@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Dashboard Interactivo</title>
+<link rel="stylesheet" href="global.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<style>
+  body { margin: 0; font-family: 'Inter', sans-serif; }
+  .kpi-num { font-size: 56px; font-weight: 800; line-height: 1; letter-spacing: -0.02em; }
+</style>
+</head>
+<body>
+<div class="slide flex flex-col" style="padding: 56px 64px 48px;">
+  <div class="accent-bar"></div>
+
+  <!-- Header -->
+  <div class="flex items-end justify-between mb-7">
+    <div>
+      <div class="flex items-center gap-3 mb-2">
+        <span class="badge badge-primary">Vista Administrador</span>
+        <span style="font-size:12px;color:#706F6F;">Dashboard / KPIs en tiempo real</span>
+      </div>
+      <h1 style="font-size:32px;font-weight:700;color:#009DD5;letter-spacing:-0.01em;">Dashboard con KPIs Interactivos</h1>
+    </div>
+    <div class="flex items-center gap-2 px-4 py-2 rounded-full" style="background:rgba(90,178,75,0.12);">
+      <span class="material-icons" style="font-size:18px;color:#5AB24B;">touch_app</span>
+      <span style="font-size:13px;font-weight:600;color:#5AB24B;">Hover para ver detalle</span>
+    </div>
+  </div>
+
+  <!-- KPI Cards -->
+  <div class="grid grid-cols-4 gap-5 mb-6">
+    <!-- Card 1: Total Estudiantes -->
+    <div class="card card-primary p-5 flex flex-col" style="border-radius:14px;">
+      <div class="flex items-center justify-between mb-3">
+        <span class="material-icons" style="color:#009DD5;font-size:30px;">group</span>
+        <span class="badge badge-primary">Total</span>
+      </div>
+      <div class="kpi-num" style="color:#009DD5;">8</div>
+      <div style="font-size:13px;color:#706F6F;margin-top:6px;font-weight:500;">Total Estudiantes</div>
+    </div>
+
+    <!-- Card 2: Presentes Hoy -->
+    <div class="card card-accent p-5 flex flex-col" style="border-radius:14px;">
+      <div class="flex items-center justify-between mb-3">
+        <span class="material-icons" style="color:#5AB24B;font-size:30px;">check_circle</span>
+        <span class="badge badge-accent">Hoy</span>
+      </div>
+      <div class="kpi-num" style="color:#5AB24B;">1</div>
+      <div style="font-size:13px;color:#706F6F;margin-top:6px;font-weight:500;">Presentes Hoy</div>
+    </div>
+
+    <!-- Card 3: Ausentes Hoy -->
+    <div class="card p-5 flex flex-col" style="border-radius:14px;border-left:4px solid #DC3545;">
+      <div class="flex items-center justify-between mb-3">
+        <span class="material-icons" style="color:#DC3545;font-size:30px;">cancel</span>
+        <span class="badge" style="background:rgba(220,53,69,0.12);color:#DC3545;">Hoy</span>
+      </div>
+      <div class="kpi-num" style="color:#DC3545;">7</div>
+      <div style="font-size:13px;color:#706F6F;margin-top:6px;font-weight:500;">Ausentes Hoy</div>
+    </div>
+
+    <!-- Card 4: Tasa Asistencia -->
+    <div class="card p-5 flex flex-col" style="border-radius:14px;border-left:4px solid #F59E0B;">
+      <div class="flex items-center justify-between mb-3">
+        <span class="material-icons" style="color:#F59E0B;font-size:30px;">trending_up</span>
+        <span class="badge" style="background:rgba(245,158,11,0.12);color:#F59E0B;">Tasa</span>
+      </div>
+      <div class="kpi-num" style="color:#F59E0B;">13%</div>
+      <div style="font-size:13px;color:#706F6F;margin-top:6px;font-weight:500;">Tasa Asistencia</div>
+    </div>
+  </div>
+
+  <!-- Description + interaction panel -->
+  <div class="grid grid-cols-3 gap-5">
+    <div class="card col-span-2 p-5 flex gap-5 items-start">
+      <div class="flex-shrink-0 w-12 h-12 rounded-xl flex items-center justify-center" style="background:rgba(0,157,213,0.1);">
+        <span class="material-icons" style="color:#009DD5;font-size:26px;">touch_app</span>
+      </div>
+      <div class="flex-1">
+        <h3 style="font-size:16px;font-weight:700;color:#1f2937;margin-bottom:6px;">Interacción dinámica al pasar el cursor</h3>
+        <p style="color:#374151;line-height:1.5;font-size:13px;">
+          Al pasar el mouse sobre cada KPI se despliega dinámicamente la lista de estudiantes correspondiente con carnet, nombre y carrera. El KPI de Tasa muestra desglose por carrera con barras de progreso.
+        </p>
+      </div>
+    </div>
+
+    <div class="card p-5">
+      <div style="font-size:11px;font-weight:600;color:#706F6F;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px;">Visualizaciones complementarias</div>
+      <div class="flex items-center gap-3 mb-2">
+        <span class="material-icons" style="color:#009DD5;font-size:22px;">bar_chart</span>
+        <span style="font-size:13px;color:#1f2937;font-weight:500;">Gráficos de barras por carrera</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="material-icons" style="color:#5AB24B;font-size:22px;">pie_chart</span>
+        <span style="font-size:13px;color:#1f2937;font-weight:500;">Gráficos circulares de asistencia</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<aside data-notes class="hidden">
+El dashboard del administrador es el corazón del sistema. Presenta cuatro KPIs principales que se actualizan en tiempo real: el total de estudiantes registrados (8), los presentes el día de hoy (1), los ausentes (7) y la tasa de asistencia general (13%). Lo más relevante es la interactividad: al pasar el cursor sobre cualquier KPI se despliega dinámicamente la lista de estudiantes correspondiente, mostrando carnet, nombre y carrera. En el caso de la Tasa de Asistencia, el hover revela un desglose por carrera con barras de progreso. Además, el dashboard incluye gráficos de barras y circulares que complementan la visualización de los datos. Todo esto permite al administrador tomar decisiones inmediatas basadas en información actualizada.
+</aside>
+</body>
+</html>

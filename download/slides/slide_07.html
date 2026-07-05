@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Sección: Vistas del Administrador</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<link rel="stylesheet" href="global.css">
+<style>
+  body { font-family: 'Inter', sans-serif; }
+  .slide-section {
+    width: 1280px; height: 720px; overflow: hidden;
+    background: linear-gradient(135deg, #009DD5 0%, #007BA8 100%);
+    color: #FFFFFF;
+    position: relative; box-sizing: border-box;
+  }
+  .green-band-bottom {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 6px; background: #5AB24B;
+  }
+  .ghost-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+    background-size: 64px 64px;
+    pointer-events: none;
+  }
+  .ghost-circle-1 {
+    position: absolute; top: -180px; left: -160px;
+    width: 480px; height: 480px; border-radius: 50%;
+    background: rgba(255,255,255,0.06);
+  }
+  .ghost-circle-2 {
+    position: absolute; bottom: -200px; right: -180px;
+    width: 540px; height: 540px; border-radius: 50%;
+    background: rgba(90,178,75,0.18);
+  }
+  .pill {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 8px 18px; border-radius: 999px;
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.30);
+    font-size: 14px; font-weight: 600; letter-spacing: 0.06em;
+  }
+  .section-num {
+    font-size: 16px; font-weight: 600;
+    color: rgba(255,255,255,0.75);
+    letter-spacing: 0.18em;
+  }
+  .module-chip {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 8px 14px; border-radius: 10px;
+    background: rgba(255,255,255,0.10);
+    border: 1px solid rgba(255,255,255,0.20);
+    font-size: 13px; font-weight: 500;
+  }
+</style>
+</head>
+<body>
+<div class="slide-section">
+  <div class="ghost-grid" data-decor></div>
+  <div class="ghost-circle-1" data-decor aria-hidden="true"></div>
+  <div class="ghost-circle-2" data-decor aria-hidden="true"></div>
+
+  <!-- Top right: section counter -->
+  <div class="absolute top-12 right-16 flex items-center gap-3">
+    <span class="material-icons" style="color:rgba(255,255,255,0.75); font-size:18px;">view_module</span>
+    <span class="section-num">01 / 03</span>
+  </div>
+
+  <!-- Top left: brand mark -->
+  <div class="absolute top-12 left-16 flex items-center gap-2">
+    <span class="material-icons" style="color:rgba(255,255,255,0.85); font-size:18px;">dashboard</span>
+    <span style="font-size:12px; font-weight:600; letter-spacing:0.14em; color:rgba(255,255,255,0.85); text-transform:uppercase;">Sección 01</span>
+  </div>
+
+  <!-- Center content -->
+  <div class="absolute inset-0 flex flex-col items-center justify-center px-20 text-center">
+    <div class="pill mb-7">
+      <span class="material-icons" style="font-size:18px;">admin_panel_settings</span>
+      <span>ROL · ADMINISTRADOR</span>
+    </div>
+
+    <h1 style="font-size:48px; font-weight:800; line-height:1.10; letter-spacing:-0.02em; max-width: 980px;">
+      Vistas del Administrador
+    </h1>
+
+    <p style="font-size:20px; font-weight:400; color:rgba(255,255,255,0.85); margin-top:18px; max-width: 880px; line-height:1.45;">
+      Dashboard interactivo, gestión de estudiantes, credenciales QR y reportes
+    </p>
+
+    <!-- Module chips -->
+    <div class="mt-9 flex items-center justify-center gap-3 flex-wrap" style="max-width: 980px;">
+      <div class="module-chip">
+        <span class="material-icons" style="font-size:16px; color:#FFFFFF;">analytics</span>
+        Dashboard
+      </div>
+      <div class="module-chip">
+        <span class="material-icons" style="font-size:16px; color:#FFFFFF;">group</span>
+        Estudiantes
+      </div>
+      <div class="module-chip">
+        <span class="material-icons" style="font-size:16px; color:#FFFFFF;">qr_code</span>
+        Credenciales QR
+      </div>
+      <div class="module-chip">
+        <span class="material-icons" style="font-size:16px; color:#FFFFFF;">table_chart</span>
+        Reportes
+      </div>
+      <div class="module-chip">
+        <span class="material-icons" style="font-size:16px; color:#FFFFFF;">security</span>
+        Guardias
+      </div>
+    </div>
+
+    <!-- Section progress -->
+    <div class="mt-10 flex items-center gap-3">
+      <div style="height:4px; width:80px; background:#FFFFFF; border-radius:2px;"></div>
+      <div style="height:4px; width:80px; background:rgba(255,255,255,0.30); border-radius:2px;"></div>
+      <div style="height:4px; width:80px; background:rgba(255,255,255,0.30); border-radius:2px;"></div>
+    </div>
+  </div>
+
+  <!-- Bottom right: project tag -->
+  <div class="absolute bottom-8 left-16 flex items-center gap-2">
+    <span class="material-icons" style="color:rgba(255,255,255,0.75); font-size:16px;">school</span>
+    <span style="font-size:11px; color:rgba(255,255,255,0.75); letter-spacing:0.1em; text-transform:uppercase;">UNMRMA · Enero – Junio 2026</span>
+  </div>
+  <div class="absolute bottom-8 right-16" style="font-size:11px; color:rgba(255,255,255,0.75); letter-spacing:0.1em; text-transform:uppercase;">
+    07 / 20
+  </div>
+
+  <div class="green-band-bottom" data-decor></div>
+</div>
+
+<aside data-notes class="hidden">
+Con esta diapositiva inauguramos la primera de tres grandes secciones de la demostración: las vistas del administrador. El administrador es el rol con mayor cobertura funcional del sistema. Desde su panel accede al dashboard interactivo con KPIs que reaccionan al hover, al módulo de gestión de estudiantes con su CRUD completo, a la generación y personalización de credenciales QR con seis plantillas disponibles, a la exportación de reportes en Word y Excel, y a la gestión de guardias y trabajadores del sistema. A lo largo de las próximas diapositivas profundizaremos en cada uno de estos módulos, comenzando por el dashboard con sus indicadores clave y la mecánica interactiva que los hace únicos.
+</aside>
+</body>
+</html>

@@ -579,3 +579,36 @@ Stage Summary:
 - Indicador visual del estado del escáner: "ESCÁNER ACTIVO" / "Confirmación Pendiente" / "Escáner Detenido"
 - Aviso verde claro cuando hay confirmación pendiente para que el guardia sepa que debe confirmar o cancelar
 - Evita registros duplicados accidentales por lecturas múltiples del mismo QR
+
+---
+Task ID: render-slides-08-14
+Agent: GLM5.2 AI Slides (sub-agent)
+Task: Renderizar slides[7:14] del brief slides_brief.json — 7 archivos HTML standalone 1280×720 con paleta corporativa azul/verde, tipografía Inter y notas de orador en español.
+
+Work Log (one sentence per slide):
+- slide_08.html (Dashboard Interactivo, layout stats): Renderizado dashboard con 4 KPIs horizontales (8 estudiantes, 1 presente, 7 ausentes, 13% tasa), tarjeta de interacción hover y visualizaciones complementarias.
+- slide_09.html (Gestión de Estudiantes, layout split): Renderizado CRUD con lista de 8 features en columnas y tarjeta simulando fila de tabla (EST-2026-0001 / Carlos Mendoza / Ing. Sistemas / Activo) con botones QR/Editar/Eliminar y paleta de 8 colores.
+- slide_10.html (6 Plantillas de Credencial, layout bento grid): Renderizado grid 3×2 con mini-previews de cada plantilla (Minimalista, Zona Verde, Clásico, Moderno, Corporativo, Diseño Propio) usando colores reales de fondo y banda.
+- slide_11.html (Reportes y Exportaciones, layout key message): Renderizado dos tarjetas grandes Excel/Word con badges de features y grid de 4 reportes disponibles (historial general, porcentaje por estudiante, historial del guardia, personal/guardias).
+- slide_12.html (Sección Módulo del Guardia, layout section header): Renderizado fondo gradiente verde (#5AB24B→#3F8A33) con índice 02/03, título 48px, subtítulo del Portón Principal, pills de features y banda azul inferior de 6px.
+- slide_13.html (Portón Principal Lector QR, layout split): Renderizado flujo de 5 pasos numerados (escanear → consultar → panel → confirmar → beep) y panel derecho con 3 KPIs verticales + historial en vivo + botones Excel/Word.
+- slide_14.html (Registro Rápido Manual, layout key message): Renderizado 3 pasos horizontales conectados (search → person → login), tarjeta de verificación previa obligatoria con alertas de suspendido/inactivo y badge Método: MANUAL.
+
+Stage Summary:
+- 7 archivos HTML creados en /home/z/my-project/download/slides/ (slide_08.html a slide_14.html), todos 1280×720, overflow hidden, palette corporativa respetada, speaker notes ~100 palabras en español embebidos como <aside data-notes class="hidden">.
+
+---
+Task ID: render-slides-15-20
+Agent: GLM5.2 AI Slides (sub-agent)
+Task: Renderizar slides[14:20] del brief slides_brief.json — 6 archivos HTML standalone 1280×720 con paleta corporativa azul/verde, tipografía Inter y notas de orador en español.
+
+Work Log (one sentence per slide):
+- slide_15.html (Sección: Seguridad y Gestión, layout section header): Renderizado fondo gradiente azul oscuro (#007BA8→#003D5C) con índice 03/03, título 64px, subtítulo JWT/roles/CRUD, tres tiles-pilar (JWT+bcrypt, Admin·Guardia, CRUD) y banda verde inferior.
+- slide_16.html (Autenticación y Roles, layout comparison): Renderizado dos role-cards (Administrador azul con 3 bullets + credencial admin/adminpassword, Guardia verde con 4 bullets + credencial jose.cordonero/12345) conectados por hub central circular con icono lock y texto "JWT + bcrypt".
+- slide_17.html (Gestión de Guardias, layout stats): Renderizado 4 KPIs (Total:2, Guardias:1, Admins:1, Activos:2), tarjeta de 6 features con export-cards Word/Excel, tabla real de usuarios con pills de rol/estado y aviso verde informativo.
+- slide_18.html (Paleta Corporativa y Diseño, layout bento grid): Renderizado bento de 12 columnas con logo-card gradiente, 3 swatches de color (Azul #009DD5 Pantone 299C, Verde #5AB24B Pantone 7738C, Gris #706F6F Pantone 424C) y 5 feature-tiles de patrones UI.
+- slide_19.html (Conclusiones y Aprendizajes, layout key message): Renderizado dos columnas (Lo que conseguimos verde / Aprendizajes técnicos azul) con 7 ítems numerados cada una, más future-band con pills de mejoras (app móvil, MySQL, notificaciones push).
+- slide_20.html (Gracias, layout closing): Renderizado fondo gradiente azul (#009DD5→#007BA8) con logo institucional en marco blanco, título "Gracias" 110px con gradiente tipográfico, "¿Preguntas?" 28px, pills de accesos (Dashboard, Lector QR, Reportes), firma Franco + ciclo Enero–Junio 2026 y banda verde inferior.
+
+Stage Summary:
+- 6 archivos HTML creados en /home/z/my-project/download/slides/ (slide_15.html a slide_20.html), todos 1280×720, overflow hidden, paleta corporativa respetada, logo copiado a la carpeta de slides como sibling, speaker notes ~100 palabras en español embebidos como <aside data-notes class="hidden">.

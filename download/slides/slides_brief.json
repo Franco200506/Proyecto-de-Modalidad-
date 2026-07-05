@@ -1,0 +1,135 @@
+{
+  "design": {
+    "title": "Sistema de Control de Asistencia Estudiantil QR",
+    "style_name": "Corporativo Académico",
+    "palette": {"background": "#FFFFFF", "primary": "#009DD5", "accent": "#5AB24B"},
+    "typography": {"heading": "Inter", "body": "Inter", "numeric": "Inter"},
+    "reference": "Apple Keynote / Google I/O — limpio, espacioso, con paleta corporativa"
+  },
+  "global_css_path": "/home/z/my-project/download/slides/global.css",
+  "slides_dir": "/home/z/my-project/download/slides",
+  "language": "es",
+  "speaker_notes": "full",
+  "slides": [
+    {
+      "title": "Portada",
+      "layout": "cover",
+      "output_path": "/home/z/my-project/download/slides/slide_01.html",
+      "task_brief": "Slide de portada con fondo gradiente azul (#009DD5 a #007BA8). Texto centrado: Título principal 'Sistema de Control de Asistencia Estudiantil mediante Códigos QR' (42px, bold, blanco). Subtítulo 'Proyecto de Modalidad de Graduación' (24px, blanco semi-transparente). Debajo: 'Universidad Nacional Multidisciplinaria Ricardo Morales Avilés' (18px). En la parte inferior: 'Franco' y 'Enero – Junio 2026' (16px). Banda verde lateral izquierda de 8px. Logo de la universidad centrado arriba (usar /logo-universidad.png como img con width 80px). Speaker notes: Bienvenida, presentación del estudiante, introducción al tema de control de asistencia con QR, mencionar que es un proyecto full-stack con Next.js."
+    },
+    {
+      "title": "El Problema",
+      "layout": "key message",
+      "output_path": "/home/z/my-project/download/slides/slide_02.html",
+      "task_brief": "Slide con fondo blanco. Título 'El Problema' (32px, bold, color #009DD5). Subtítulo 'Control de asistencia manual tradicional' (20px, gris). Tres tarjetas horizontales con iconos Material Icons: 1) 'access_time' — 'Pérdida de tiempo' — '5-10 minutos por sesión en firmas manuales'. 2) 'person_off' — 'Fraude de identidad' — 'Un estudiante puede firmar por otro sin detección'. 3) 'assessment' — 'Sin datos en tiempo real' — 'Imposible generar reportes estadísticos al instante'. Cada tarjeta con borde izquierdo rojo (#DC3545). Speaker notes: Explicar el problema del control manual, cómo consume tiempo de clase, permite fraude, y dificulta la toma de decisiones por falta de datos en tiempo real."
+    },
+    {
+      "title": "La Solución",
+      "layout": "split text+image",
+      "output_path": "/home/z/my-project/download/slides/slide_03.html",
+      "task_brief": "Slide dividido en dos columnas. Izquierda (60%): Título 'La Solución: Sistema QR' (32px, bold, #009DD5). Lista de viñetas con iconos check (Material Icons 'check_circle' en verde #5AB24B): 'Identificación inequívoca mediante QR personalizado', 'Registro automático de entrada/salida en tiempo real', 'Reportes exportables a Word y Excel', 'Gestión centralizada de estudiantes y guardias', '6 plantillas de credenciales personalizables'. Derecha (40%): Tarjeta con fondo gradiente azul mostrando estadísticas grandes: '20+ Endpoints API', '9 Vistas', '3 Entidades BD', '6 Plantillas Carnet', '2 Roles (Admin/Guardia)'. Speaker notes: Explicar cómo el sistema digitaliza todo el proceso, cada estudiante tiene un QR único, el guardia escanea y se registra automáticamente, el admin ve todo en el dashboard."
+    },
+    {
+      "title": "Stack Tecnológico",
+      "layout": "bento grid",
+      "output_path": "/home/z/my-project/download/slides/slide_04.html",
+      "task_brief": "Slide con grid de 4x3 tarjetas (bento grid). Título 'Stack Tecnológico' (32px, bold, #009DD5). Cada tarjeta tiene icono Material Icons, nombre y versión: 1) 'Next.js 16' (icon: language), 2) 'React 19' (icon: code), 3) 'TypeScript 5' (icon: data_object), 4) 'Tailwind CSS 4' (icon: brush), 5) 'Prisma ORM 6' (icon: storage), 6) 'SQLite' (icon: database), 7) 'JWT' (icon: lock), 8) 'QR Code' (icon: qr_code), 9) 'html5-qrcode' (icon: camera_alt), 10) 'Recharts' (icon: bar_chart), 11) 'ExcelJS' (icon: table_chart), 12) 'docx' (icon: description). Tarjetas con borde izquierdo alternando azul y verde. Speaker notes: Explicar cada tecnología brevemente, Next.js como framework full-stack, React para UI, TypeScript para tipado, Prisma para BD, JWT para seguridad, QR para identificación."
+    },
+    {
+      "title": "Arquitectura del Sistema",
+      "layout": "split text+image",
+      "output_path": "/home/z/my-project/download/slides/slide_05.html",
+      "task_brief": "Slide dividido. Izquierda: Título 'Arquitectura' (32px, bold, #009DD5). Texto explicativo: 'Arquitectura monolítica full-stack en Next.js. Frontend con App Router + Zustand para navegación SPA. Backend con API Routes. Base de datos SQLite con Prisma ORM.' Lista: 'Frontend: 9 vistas React', 'Backend: 20+ endpoints REST', 'BD: 3 entidades relacionales', 'Auth: JWT + bcrypt', 'State: Context API + Zustand'. Derecha: Diagrama textual con tres cajas apiladas conectadas por flechas: 'Frontend (React)' → 'API Routes (Next.js)' → 'SQLite (Prisma)'. Usar Material Icons para cada capa (devices, api, storage). Speaker notes: Explicar que todo está en un solo proyecto Next.js, el frontend se comunica con el backend via API routes internas, la BD es SQLite embebida."
+    },
+    {
+      "title": "Modelo de Datos",
+      "layout": "comparison",
+      "output_path": "/home/z/my-project/download/slides/slide_06.html",
+      "task_brief": "Slide con tres columnas representando las tres entidades. Título 'Modelo de Datos' (32px, bold, #009DD5). Columna 1 (Usuario): icono 'person', color azul. Campos: id, username, password (bcrypt), nombre_completo, rol (admin/guardia), estado, created_at. Columna 2 (Estudiante): icono 'school', color verde. Campos: id, carnet, nombre, apellido, carrera, universidad, correo, telefono, foto (base64), color_tarjeta, template (6 plantillas), estado. Columna 3 (Asistencia): icono 'event_available', color gris. Campos: id, id_estudiante (FK), carnet, fecha_hora, tipo (entrada/salida), metodo (qr/manual), estado. Flecha de relación: Estudiante 1→N Asistencia. Speaker notes: Explicar las tres entidades, cómo el estudiante tiene foto y plantilla personalizable, la asistencia se relaciona con el estudiante y tiene auto-detección de entrada/salida."
+    },
+    {
+      "title": "Sección: Vistas del Administrador",
+      "layout": "section header",
+      "output_path": "/home/z/my-project/download/slides/slide_07.html",
+      "task_brief": "Slide de sección con fondo gradiente azul (#009DD5 a #007BA8). Texto centrado: '01 / 03' (16px, blanco semi-transparente). Título grande 'Vistas del Administrador' (48px, bold, blanco). Subtítulo 'Dashboard interactivo, gestión de estudiantes, credenciales QR y reportes' (20px, blanco semi-transparente). Banda verde inferior de 6px. Speaker notes: Introducir la sección de administrador, mencionar que tiene acceso a dashboard, estudiantes, QR, reportes y gestión de guardias."
+    },
+    {
+      "title": "Dashboard Interactivo",
+      "layout": "stats",
+      "output_path": "/home/z/my-project/download/slides/slide_08.html",
+      "task_brief": "Slide con título 'Dashboard con KPIs Interactivos' (32px, bold, #009DD5). Cuatro tarjetas grandes horizontales simulando KPIs: 1) 'Total Estudiantes: 8' (azul, icono group), 2) 'Presentes Hoy: 1' (verde, icono check_circle), 3) 'Ausentes Hoy: 7' (rojo, icono cancel), 4) 'Tasa Asistencia: 13%' (naranja, icono trending_up). Texto debajo: 'Al pasar el mouse sobre cada KPI se despliega dinámicamente la lista de estudiantes correspondiente con carnet, nombre y carrera. El KPI de Tasa muestra desglose por carrera con barras de progreso.' Icono Material Icons 'touch_app' con texto 'Hover para ver detalle'. Speaker notes: Explicar que los KPIs son interactivos, al hover muestran listas de estudiantes, el dashboard también tiene gráficos de barras y circulares."
+    },
+    {
+      "title": "Gestión de Estudiantes",
+      "layout": "split text+image",
+      "output_path": "/home/z/my-project/download/slides/slide_09.html",
+      "task_brief": "Slide dividido. Izquierda: Título 'CRUD de Estudiantes' (32px, bold, #009DD5). Lista de features: 'Búsqueda y filtros por carrera/estado', 'Crear, editar, eliminar estudiantes', 'Subir foto del estudiante', 'Seleccionar color de tarjeta (8 opciones)', 'Elegir plantilla de credencial (6 opciones)', 'Subir diseño propio de carnet', 'Generar y descargar QR', 'Imprimir credencial'. Derecha: Tarjeta simulando una fila de tabla: Carnet 'EST-2026-0001', Nombre 'Carlos Mendoza', Carrera 'Ing. Sistemas', Estado 'Activo', botones QR/Editar/Eliminar. Speaker notes: Explicar el CRUD completo, los filtros, el sistema de foto, color y plantillas, incluyendo la opción de subir diseño propio."
+    },
+    {
+      "title": "6 Plantillas de Credencial",
+      "layout": "bento grid",
+      "output_path": "/home/z/my-project/download/slides/slide_10.html",
+      "task_brief": "Slide con grid 3x2 de tarjetas representando las 6 plantillas. Título 'Plantillas de Credencial' (32px, bold, #009DD5). Cada tarjeta: 1) 'Minimalista' — fondo blanco, banda verde (icon: crop_landscape). 2) 'Zona Verde' — zona verde con foto circular (icon: circle). 3) 'Clásico' — banda azul superior (icon: view_agenda). 4) 'Moderno' — fondo oscuro gradiente (icon: dark_mode). 5) 'Corporativo' — dividido verde/blanco (icon: vertical_split). 6) 'Diseño Propio' — subir imagen + QR (icon: upload). Cada tarjeta con mini-preview de colores. Speaker notes: Explicar las 6 plantillas, destacar que la última permite subir tu propio diseño y elegir dónde colocar el QR."
+    },
+    {
+      "title": "Reportes y Exportaciones",
+      "layout": "key message",
+      "output_path": "/home/z/my-project/download/slides/slide_11.html",
+      "task_brief": "Slide con título 'Reportes y Exportaciones' (32px, bold, #009DD5). Dos tarjetas grandes: 1) 'Excel (.xlsx)' — icono table_chart, color verde. Texto: 'Plantillas profesionales con banda decorativa, estadísticas, tabla coloreada y nota de generación automática'. 2) 'Word (.docx)' — icono description, color azul. Texto: 'Documentos con portada, tablas con cabeceras corporativas, estadísticas resumidas y numeración de páginas'. Lista debajo: 'Historial general filtrable', 'Porcentaje por estudiante', 'Historial del guardia del día', 'Reporte de personal/guardias'. Speaker notes: Explicar que todas las exportaciones tienen plantillas profesionales con la paleta corporativa, se pueden exportar reportes de asistencia, porcentajes y personal."
+    },
+    {
+      "title": "Sección: Módulo del Guardia",
+      "layout": "section header",
+      "output_path": "/home/z/my-project/download/slides/slide_12.html",
+      "task_brief": "Slide de sección con fondo gradiente verde (#5AB24B a #3F8A33). Texto centrado: '02 / 03' (16px, blanco semi-transparente). Título grande 'Módulo del Guardia de Seguridad' (48px, bold, blanco). Subtítulo 'Portón Principal: escaneo QR con confirmación previa e historial en tiempo real' (20px, blanco semi-transparente). Banda azul inferior de 6px. Speaker notes: Introducir la sección del guardia, el portón principal con escáner QR, historial y exportaciones."
+    },
+    {
+      "title": "Portón Principal — Lector QR",
+      "layout": "split text+image",
+      "output_path": "/home/z/my-project/download/slides/slide_13.html",
+      "task_brief": "Slide dividido. Izquierda: Título 'Portón Principal — Lector QR' (28px, bold, #009DD5). Subtítulo 'Escaneo con confirmación de 2 pasos' (18px, gris). Pasos numerados: '1. Escanear QR del estudiante', '2. Consulta automática de datos', '3. Panel de confirmación con info del estudiante', '4. Confirmar registro (entrada/salida)', '5. Beep de confirmación + historial actualizado'. Icono 'qr_code_scanner' grande. Derecha: Tres KPIs verticales: 'Entradas Hoy', 'Salidas Hoy', 'Total Registros'. Tarjeta con texto 'Historial en tiempo real' y botones 'Excel' y 'Word'. Speaker notes: Explicar el flujo de 2 pasos que evita registros duplicados, el beep de confirmación, el historial que se actualiza automáticamente y las exportaciones."
+    },
+    {
+      "title": "Registro Rápido Manual",
+      "layout": "key message",
+      "output_path": "/home/z/my-project/download/slides/slide_14.html",
+      "task_brief": "Slide con título 'Registro Rápido (Manual)' (32px, bold, #009DD5). Subtítulo 'Alternativa cuando no hay QR disponible' (18px, gris). Tres pasos en horizontal con iconos: 1) 'search' — 'Buscar estudiante por carnet'. 2) 'person' — 'Verificar datos del estudiante'. 3) 'login' — 'Registrar entrada o salida'. Tarjeta informativa: 'El sistema muestra los datos del estudiante antes de registrar. Si está suspendido o inactivo, muestra advertencia. El método se registra como MANUAL para diferenciarlo del QR.' Badge 'Método: MANUAL' en color gris. Speaker notes: Explicar el registro manual como respaldo, cómo busca por carnet, verifica el estado del estudiante, y marca el registro como manual."
+    },
+    {
+      "title": "Sección: Seguridad y Gestión",
+      "layout": "section header",
+      "output_path": "/home/z/my-project/download/slides/slide_15.html",
+      "task_brief": "Slide de sección con fondo gradiente azul oscuro (#007BA8 a #003D5C). Texto centrado: '03 / 03' (16px, blanco semi-transparente). Título grande 'Seguridad y Gestión de Personal' (48px, bold, blanco). Subtítulo 'Autenticación JWT, roles diferenciados y CRUD de guardias' (20px, blanco semi-transparente). Banda verde inferior de 6px. Speaker notes: Introducir la sección de seguridad, autenticación y gestión de usuarios."
+    },
+    {
+      "title": "Autenticación y Roles",
+      "layout": "comparison",
+      "output_path": "/home/z/my-project/download/slides/slide_16.html",
+      "task_brief": "Slide con título 'Sistema de Autenticación JWT' (32px, bold, #009DD5). Dos columnas: Izquierda 'Administrador' (icon: admin_panel_settings, azul): 'Acceso a Dashboard, Estudiantes, QR, Reportes, Guardias', 'Puede crear/editar/eliminar estudiantes', 'Gestiona usuarios del sistema', 'Credencial: admin / adminpassword'. Derecha 'Guardia' (icon: security, verde): 'Acceso al Portón Principal (Lector QR)', 'Registro Rápido manual', 'Escanea QR y confirma registro', 'Exporta historial del día', 'Credencial: jose.cordonero / 12345'. Centro: icono grande 'lock' con texto 'JWT + bcrypt'. Speaker notes: Explicar los dos roles, cómo el admin tiene acceso total y el guardia solo al portón, las credenciales de prueba."
+    },
+    {
+      "title": "Gestión de Guardias",
+      "layout": "stats",
+      "output_path": "/home/z/my-project/download/slides/slide_17.html",
+      "task_brief": "Slide con título 'Gestión de Guardias y Trabajadores' (32px, bold, #009DD5). Cuatro KPIs pequeños: 'Total: 2', 'Guardias: 1', 'Admins: 1', 'Activos: 2'. Lista de features: 'CRUD completo de usuarios', 'Crear, editar, eliminar guardias y admins', 'Asignar rol y estado', 'Cambiar contraseñas', 'Exportar reporte de personal en Word', 'Exportar reporte de personal en Excel'. Tabla simulada: Usuario | Nombre | Rol | Estado. Fila: jose.cordonero | José Manolo Cordonero Flores | guardia | activo. Fila: admin | Administrador General | admin | activo. Speaker notes: Explicar el CRUD de usuarios, cómo se pueden crear nuevos guardias, exportar reportes de personal."
+    },
+    {
+      "title": "Paleta Corporativa y Diseño",
+      "layout": "bento grid",
+      "output_path": "/home/z/my-project/download/slides/slide_18.html",
+      "task_brief": "Slide con título 'Diseño Visual y Paleta Corporativa' (32px, bold, #009DD5). Tres tarjetas grandes de colores: 1) Azul — '#009DD5' — 'Pantone 299C' — 'Botones azules, cabeceras, links activos'. 2) Verde — '#5AB24B' — 'Pantone 7738C' — 'Botones primarios, éxito, entradas'. 3) Gris — '#706F6F' — 'Pantone 424C' — 'Texto secundario, bordes'. Tarjeta del logo: 'Logo de la Universidad Nacional Multidisciplinaria Ricardo Morales Avilés' con imagen /logo-universidad.png (width 60px). Tarjetas de features: 'Botones con gradientes', 'KPIs interactivos con hover', 'Tarjetas con sombras de doble capa', 'Tablas con cabeceras azul corporativo', 'Sidebar blanco con links interactivos'. Speaker notes: Explicar la paleta corporativa de la universidad, cómo se aplicó en todo el sistema, el logo institucional."
+    },
+    {
+      "title": "Conclusiones y Aprendizajes",
+      "layout": "key message",
+      "output_path": "/home/z/my-project/download/slides/slide_19.html",
+      "task_brief": "Slide con título 'Conclusiones y Aprendizajes' (32px, bold, #009DD5). Dos columnas: Izquierda 'Lo que conseguimos' (verde): 'Sistema web full-stack funcional', '9 vistas + 20+ endpoints API', '6 plantillas de credenciales', 'Escáner QR con confirmación', 'Exportaciones Word y Excel', 'KPIs interactivos', 'Gestión de guardias con CRUD'. Derecha 'Aprendizajes técnicos' (azul): 'Desarrollo full-stack con Next.js', 'Autenticación JWT + bcrypt', 'Prisma ORM + SQLite', 'Generación y escaneo de QR', 'Exportación de documentos', 'Diseño con paleta corporativa', 'Gestión de estado React'. Speaker notes: Resumir todo lo conseguido, los aprendizajes técnicos, mencionar mejoras futuras como app móvil, MySQL, notificaciones push."
+    },
+    {
+      "title": "Gracias",
+      "layout": "closing",
+      "output_path": "/home/z/my-project/download/slides/slide_20.html",
+      "task_brief": "Slide de cierre con fondo gradiente azul (#009DD5 a #007BA8). Texto centrado: 'Gracias' (64px, bold, blanco). Subtítulo '¿Preguntas?' (28px, blanco semi-transparente). Logo de la universidad centrado (width 80px, /logo-universidad.png). Texto inferior: 'Franco' y 'Sistema de Control de Asistencia Estudiantil QR' (16px, blanco semi-transparente). Banda verde inferior de 6px. Speaker notes: Agradecer la atención, invitar a preguntas, mencionar que el sistema está disponible para demostración en el preview."
+    }
+  ]
+}

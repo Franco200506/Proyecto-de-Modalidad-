@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Modelo de Datos</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<link rel="stylesheet" href="global.css">
+<style>
+  body { font-family: 'Inter', sans-serif; }
+  .slide {
+    width: 1280px; height: 720px; overflow: hidden;
+    background: #FFFFFF; color: #000000; position: relative; box-sizing: border-box;
+  }
+  .top-bar {
+    position: absolute; top: 0; left: 0; right: 0; height: 6px;
+    background: linear-gradient(90deg, #009DD5 65%, #5AB24B 35%);
+  }
+  .entity-card {
+    background: #FFFFFF;
+    border: 1px solid #E0E2E5;
+    border-radius: 16px;
+    box-shadow: 0 8px 22px rgba(0,0,0,0.05);
+    overflow: hidden;
+    display: flex; flex-direction: column;
+    height: 100%;
+  }
+  .entity-head {
+    padding: 14px 18px;
+    display: flex; align-items: center; gap: 12px;
+    color: #FFFFFF;
+  }
+  .entity-head.blue { background: linear-gradient(135deg, #009DD5 0%, #007BA8 100%); }
+  .entity-head.green { background: linear-gradient(135deg, #5AB24B 0%, #3F8A33 100%); }
+  .entity-head.gray { background: linear-gradient(135deg, #706F6F 0%, #4A4949 100%); }
+  .entity-icon-box {
+    width: 38px; height: 38px; border-radius: 10px;
+    background: rgba(255,255,255,0.18);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .field-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 6px 14px;
+    border-bottom: 1px solid #F0F1F3;
+    font-size: 12px;
+  }
+  .field-row:last-child { border-bottom: none; }
+  .field-name { color: #1a1a1a; font-weight: 500; font-family: 'JetBrains Mono', 'Inter', monospace; }
+  .field-type { color: #909090; font-size: 10px; font-weight: 600; letter-spacing: 0.04em; }
+  .pk {
+    background: rgba(0,157,213,0.10); color: #009DD5;
+    padding: 1px 6px; border-radius: 4px; font-size: 9px; font-weight: 800; letter-spacing: 0.06em;
+  }
+  .pk.green { background: rgba(90,178,75,0.12); color: #5AB24B; }
+  .pk.gray { background: rgba(112,111,111,0.12); color: #706F6F; }
+  .fk {
+    background: rgba(112,111,111,0.10); color: #706F6F;
+    padding: 1px 6px; border-radius: 4px; font-size: 9px; font-weight: 800; letter-spacing: 0.06em;
+  }
+  .rel-arrow {
+    position: absolute;
+    bottom: -10px; right: -16px;
+    width: 50px; height: 30px;
+    z-index: 5;
+  }
+</style>
+</head>
+<body>
+<div class="slide">
+  <div class="top-bar" data-decor></div>
+
+  <!-- Header -->
+  <div class="px-16 pt-12">
+    <div class="flex items-end justify-between">
+      <div>
+        <div class="flex items-center gap-2 mb-2">
+          <span class="material-icons" style="color:#009DD5; font-size:20px;">schema</span>
+          <span style="font-size:12px; font-weight:700; letter-spacing:0.14em; color:#009DD5; text-transform:uppercase;">Estructura</span>
+        </div>
+        <h1 style="font-size:32px; font-weight:800; color:#009DD5; line-height:1.1; letter-spacing:-0.01em;">
+          Modelo de Datos
+        </h1>
+      </div>
+      <div class="text-right">
+        <div style="font-size:11px; color:#A0A0A0; letter-spacing:0.1em; text-transform:uppercase;">3 Entidades Relacionales</div>
+        <div style="font-size:13px; color:#706F6F; margin-top:2px;">SQLite · Prisma ORM</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Three columns -->
+  <div class="px-16 mt-7">
+    <div class="grid grid-cols-3 gap-5" style="grid-auto-rows: 410px;">
+
+      <!-- USUARIO -->
+      <div class="entity-card relative">
+        <div class="entity-head blue">
+          <div class="entity-icon-box"><span class="material-icons" style="font-size:22px; color:#fff;">person</span></div>
+          <div>
+            <div style="font-size:10px; color:rgba(255,255,255,0.8); font-weight:600; letter-spacing:0.1em; text-transform:uppercase;">Entidad 1</div>
+            <div style="font-size:18px; font-weight:800;">Usuario</div>
+          </div>
+        </div>
+        <div class="py-2">
+          <div class="field-row">
+            <span class="field-name">id</span>
+            <span class="pk">PK · int</span>
+          </div>
+          <div class="field-row">
+            <span class="field-name">username</span>
+            <span class="field-type">string</span>
+          </div>
+          <div class="field-row">
+            <span class="field-name">password</span>
+            <span class="field-type">bcrypt</span>
+          </div>
+          <div class="field-row">
+            <span class="field-name">nombre_completo</span>
+            <span class="field-type">string</span>
+          </div>
+          <div class="field-row">
+            <span class="field-name">rol</span>
+            <span class="field-type">admin | guardia</span>
+          </div>
+          <div class="field-row">
+            <span class="field-name">estado</span>
+            <span class="field-type">boolean</span>
+          </div>
+          <div class="field-row">
+            <span class="field-name">created_at</span>
+            <span class="field-type">datetime</span>
+          </div>
+        </div>
+        <div style="padding: 10px 14px; background:#F5F7FA; margin-top:auto; font-size:11px; color:#706F6F;">
+          Autenticación del sistema y gestión de guardias.
+        </div>
+      </div>
+
+      <!-- ESTUDIANTE -->
+      <div class="entity-card relative">
+        <div class="entity-head green">
+          <div class="entity-icon-box"><span class="material-icons" style="font-size:22px; color:#fff;">school</span></div>
+          <div>
+            <div style="font-size:10px; color:rgba(255,255,255,0.8); font-weight:600; letter-spacing:0.1em; text-transform:uppercase;">Entidad 2</div>
+            <div style="font-size:18px; font-weight:800;">Estudiante</div>
+          </div>
+        </div>
+        <div class="py-2">
+          <div class="field-row">
+            <span class="field-name">id</span>
+            <span class="pk green">PK · int</span>
+          </div>
+          <div class="field-row">
+            <span class="field-name">carnet</span>
+            <span class="field-type">string · unique</span>
+          </div>
+          <div class="field-row">
+            <span class="field-name">nombre</span>
+            <span class="field-type">string</span>
+          </div>
+          <div class="field-row">
+            <span class="field-name">apellido</span>
+            <span class="field-type">string</span>
+          </div>
+          <div class="field-row">
+            <span class="field-name">carrera</span>
+            <span class="field-type">string</span>
+          </div>
+          <div class="field-row">
+            <span class="field-name">universidad</span>
+            <span class="field-type">string</span>
+          </div>
+          <div class="field-row">
+            <span class="field-name">correo</span>
+            <span class="field-type">string</span>
+          </div>
+          <div class="field-row">
+            <span class="field-name">telefono</span>
+            <span class="field-type">string</span>
+          </div>
+          <div class="field-row">
+            <span class="field-name">foto</span>
+            <span class="field-type">base64</span>
+          </div>
+          <div class="field-row">
+            <span class="field-name">color_tarjeta</span>
+            <span class="field-type">8 opciones</span>
+          </div>
+          <div class="field-row">
+            <span class="field-name">template</span>
+            <span class="field-type">6 plantillas</span>
+          </div>
+          <div class="field-row">
+            <span class="field-name">estado</span>
+            <span class="field-type">boolean</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ASISTENCIA -->
+      <div class="entity-card relative">
+        <div class="entity-head gray">
+          <div class="entity-icon-box"><span class="material-icons" style="font-size:22px; color:#fff;">event_available</span></div>
+          <div>
+            <div style="font-size:10px; color:rgba(255,255,255,0.8); font-weight:600; letter-spacing:0.1em; text-transform:uppercase;">Entidad 3</div>
+            <div style="font-size:18px; font-weight:800;">Asistencia</div>
+          </div>
+        </div>
+        <div class="py-2">
+          <div class="field-row">
+            <span class="field-name">id</span>
+            <span class="pk gray">PK · int</span>
+          </div>
+          <div class="field-row">
+            <span class="field-name">id_estudiante</span>
+            <span class="fk">FK · Estudiante</span>
+          </div>
+          <div class="field-row">
+            <span class="field-name">carnet</span>
+            <span class="field-type">string</span>
+          </div>
+          <div class="field-row">
+            <span class="field-name">fecha_hora</span>
+            <span class="field-type">datetime</span>
+          </div>
+          <div class="field-row">
+            <span class="field-name">tipo</span>
+            <span class="field-type">entrada | salida</span>
+          </div>
+          <div class="field-row">
+            <span class="field-name">metodo</span>
+            <span class="field-type">qr | manual</span>
+          </div>
+          <div class="field-row">
+            <span class="field-name">estado</span>
+            <span class="field-type">boolean</span>
+          </div>
+        </div>
+        <div style="padding: 10px 14px; background:#F5F7FA; margin-top:auto; font-size:11px; color:#706F6F;">
+          Auto-detección de entrada/salida por historial.
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Relationship note -->
+    <div class="mt-5 flex items-center justify-center gap-4">
+      <div class="flex items-center gap-2" style="padding: 8px 16px; background: rgba(90,178,75,0.08); border-radius: 10px;">
+        <span class="material-icons" style="color:#5AB24B; font-size:18px;">school</span>
+        <span style="font-size:13px; font-weight:700; color:#5AB24B;">Estudiante</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span style="font-size:12px; color:#706F6F; font-weight:600;">1</span>
+        <span class="material-icons" style="color:#706F6F; font-size:22px;">arrow_right_alt</span>
+        <span style="font-size:12px; color:#706F6F; font-weight:600;">N</span>
+      </div>
+      <div class="flex items-center gap-2" style="padding: 8px 16px; background: rgba(112,111,111,0.08); border-radius: 10px;">
+        <span class="material-icons" style="color:#706F6F; font-size:18px;">event_available</span>
+        <span style="font-size:13px; font-weight:700; color:#706F6F;">Asistencia</span>
+      </div>
+      <span style="font-size:12px; color:#A0A0A0; margin-left:12px;">Relación 1 → N mediante id_estudiante</span>
+    </div>
+  </div>
+</div>
+
+<aside data-notes class="hidden">
+El modelo de datos se compone de tres entidades relacionales gestionadas por Prisma ORM sobre SQLite. La primera, Usuario, almacena credenciales y rol; su contraseña se guarda con bcrypt y su rol puede ser admin o guardia. La segunda, Estudiante, es la entidad más rica: incluye carnet único, datos personales, académicos, contacto, foto en base64, color de tarjeta entre ocho opciones y plantilla entre seis disponibles. La tercera, Asistencia, registra cada movimiento del estudiante con fecha y hora, tipo de entrada o salida, método de registro mediante QR o manual, y un estado. La relación principal es de uno a muchos: un estudiante puede tener muchos registros de asistencia, vinculados por la clave foránea id_estudiante. El sistema detecta automáticamente si el registro corresponde a entrada o salida según el historial previo.
+</aside>
+</body>
+</html>

@@ -1,0 +1,599 @@
+     1→---
+     2→Task ID: plan-mejora-completo
+     3→Agent: Super Z (main agent)
+     4→Task: Implementar el plan de mejora del Sistema de Asistencia QR con 4 fases: limpieza de emojis, rediseño de dashboard, rediseño de carnet estilo tarjeta bancaria, y nueva vista BuscadorQrView (generador QR por carnet).
+     5→
+     6→Work Log:
+     7→- Fase 1 (Limpieza de emojis): Reemplazados los 20 emojis en las 7 vistas y 2 componentes de layout por iconos Lucide SVG. Inventario completo: 📊→LayoutDashboard, 📅→CalendarDays, 🎓→GraduationCap, 🕒→Clock, 📈→Percent, 👥→Users, ➕→Plus, 🔍→Search, 🖼→Image, 💾→Download, 🖨→Printer, 📁→FolderClock, 📊→BarChart3, 📷→ScanLine, 🎴→QrCode, ⚡→Zap, 🛡→ShieldCheck, 🚪→LogOut, ✓→CheckCircle, ✕→XCircle.
+     8→- Fase 2 (Rediseño Dashboard): Aumentado padding de tarjetas KPI de 1.25rem a 1.75rem, número principal a 2.5rem, iconos en contenedor 48x48 con border-radius 12px, añadida línea de acento inferior. Rejilla de gráficos cambiada de 2:1 a 1:1, altura de canvas aumentada a 320px. Encabezados con etiquetas uppercase tracking-wider. Tabla de últimos registros con padding aumentado y fecha-hora en monoespaciada alineada a la derecha.
+     9→- Fase 3 (Carnet estilo tarjeta bancaria): Creado componente reutilizable CredentialCardV2 en src/components/feature/CredentialCardV2.tsx. Dimensiones 540x340px (proporción ISO 1.586:1). Zona izquierda 324px con logo universidad + chip dorado decorativo + datos del estudiante + banda magnética visual. Zona derecha 216px con QR centrado (144x144px) + etiqueta "ESCANEAR PARA REGISTRAR ASISTENCIA" + badge de estado. Gradiente de fondo codificado por estado: azul para activo, ámbar para suspendido, gris para inactivo. Función imprimirCredencialV2() exportada para impresión con el mismo diseño.
+    10→- Fase 3b (EstudiantesView): Eliminado el componente CredentialCard embebido. Actualizado el modal QR para usar CredentialCardV2 con ancho de modal aumentado a 600px. Eliminados todos los emojis de encabezados, botones y modales. Añadidos iconos Lucide en títulos de modal (Pencil para editar, Plus para crear).
+    11→- Fase 3c (GeneradorQrView): Reescrito para usar CredentialCardV2. Añadido panel lateral con datos del estudiante y payload JSON del QR. Diseño responsivo con media query para móvil.
+    12→- Fase 4 (BuscadorQrView): Creada nueva vista en src/views/BuscadorQrView.tsx. Input con autocompletado a mayúsculas, validación de formato EST-YYYY-NNNN antes de la petición, consulta paralela de datos del estudiante + QR (Promise.all). Manejo de errores completo: carnet vacío, formato inválido, no encontrado (404), sin permisos (401/403), sin conexión, error del servidor. Botones de acción: Descargar QR (PNG), Imprimir Carnet, Buscar Otro.
+    13→- Fase 4b (Integración): Añadido 'admin-buscador-qr' al tipo ViewKey en nav.ts. Añadida entrada "Generar QR" con icono QrCode en el Sidebar, ubicada entre "Estudiantes" y "Reportes". Añadido caso al switch en page.tsx. Actualizada la lista adminViews del guard de roles.
+    14→- Verificación: Pasado bun run lint con cero errores. Servidor dev corriendo sin errores de runtime. Verificación con Agent Browser confirma: login como admin funciona, dashboard rediseñado carga con KPIs y gráficos, nueva vista "Generar QR" aparece en el sidebar, generador de QR por carnet funciona con carnet válido (muestra credencial + 3 botones), maneja errores correctamente con carnet inexistente (botón "Intentar de nuevo"), modal QR en Estudiantes muestra el nuevo CredentialCardV2, login como guardia oculta la opción "Generar QR", Lector QR y Registro Rápido cargan sin emojis.
+    15→
+    16→Stage Summary:
+    17→- Archivos modificados: 7 (DashboardView, EstudiantesView, GeneradorQrView, ReportesView, LectorQrView, AsistenciaRapidaView, Sidebar, Header, nav.ts, page.tsx)
+    18→- Archivos creados: 2 (CredentialCardV2.tsx, BuscadorQrView.tsx)
+    19→- Emojis eliminados: 20 (cero emojis restantes en src/)
+    20→- Nuevas funciones: 1 vista completa (BuscadorQrView) con manejo robusto de errores
+    21→- Componente reutilizable: CredentialCardV2 usado en 3 vistas (Estudiantes modal, GeneradorQrView, BuscadorQrView)
+    22→- Lint: pasa sin errores
+    23→- Dev server: sin errores de runtime
+    24→- Verificación Agent Browser: todas las vistas funcionan correctamente
+    25→- Capturas guardadas en /home/z/my-project/download/: dashboard-redisenado.png, buscador-qr-generado.png, credential-card-v2.png
+    26→
+    27→---
+    28→Task ID: carnet-flexible-creacion-modal
+    29→Agent: Super Z (main agent)
+    30→Task: Modificar el generador QR para aceptar cualquier formato de carnet (con/sin barra, con/sin letra, como sea) y abrir un modal de creación de estudiante cuando el carnet no exista.
+    31→
+    32→Work Log:
+    33→- Backend: Eliminada la validación regex `^EST-\d{4}-\d{4}$` en POST /api/estudiantes. Ahora solo se valida que el carnet no esté vacío y que sea único en la BD.
+    34→- Backend: Añadido soporte para búsqueda por query param en GET /api/estudiantes?carnet=XXX. Esto evita problemas con carnets que contienen caracteres especiales como `/` que rompen las rutas dinámicas.
+    35→- Frontend - BuscadorQrView: Reescrita completamente la lógica de búsqueda:
+    36→  * Eliminada la validación regex del carnet (acepta cualquier formato: números, letras, barras, guiones, etc.)
+    37→  * Al recibir 404 (carnet no encontrado), abre automáticamente un modal de creación de estudiante
+    38→  * El modal tiene el carnet pre-rellenado (deshabilitado) y campos para nombre, apellido, carrera, correo, teléfono, estado
+    39→  * Al guardar, crea el estudiante (POST /api/estudiantes) y genera el QR en un solo flujo
+    40→  * Manejo de errores: carnet duplicado, permisos insuficientes, error de red
+    41→  * Aviso informativo en el modal: "El carnet XXX no está registrado. Completa los datos para crear el estudiante."
+    42→- Frontend - EstudiantesView: Eliminada la validación regex del formulario de creación/edición. Actualizado el hint a "Cualquier formato es válido". Cambiada la búsqueda de unicidad para usar query param.
+    43→- Frontend - AsistenciaRapidaView, LectorQrView, GeneradorQrView: Actualizadas las búsquedas por carnet para usar query param en lugar de ruta dinámica, asegurando compatibilidad con carnets que contienen `/`.
+    44→
+    45→Stage Summary:
+    46→- Archivos modificados: 7 (estudiantes/route.ts, BuscadorQrView, EstudiantesView, AsistenciaRapidaView, LectorQrView, GeneradorQrView)
+    47→- Validación de formato de carnet: eliminada completamente (antes regex EST-YYYY-NNNN, ahora cualquier string no vacío)
+    48→- Nuevo flujo: carnet no existe → modal de creación → estudiante creado → QR generado (todo en una vista)
+    49→- Búsqueda por query param: más robusta para carnets con caracteres especiales
+    50→- Verificación Agent Browser: 
+    51→  * carnet "EST-2026-0001" (existente) → muestra credencial directamente
+    52→  * carnet "ABC/99-2026" (nuevo, con barra) → abre modal, crea estudiante, genera QR
+    53→  * carnet "12345" (nuevo, solo números) → abre modal correctamente
+    54→  * Estudiante "Pedro Ramirez" con carnet "ABC/99-2026" aparece en la lista de Estudiantes
+    55→- Lint: pasa sin errores
+    56→- Dev server: sin errores de runtime
+    57→
+    58→---
+    59→Task ID: foto-universidad-color-tarjeta
+    60→Agent: Super Z (main agent)
+    61→Task: Añadir opción de foto del alumno, campo universidad, y personalización de colores del carnet.
+    62→
+    63→Work Log:
+    64→- Prisma schema: Añadidos 3 campos al modelo Estudiante:
+    65→  * universidad: String @default("Universidad de Control")
+    66→  * foto: String? (base64 data URL de la foto)
+    67→  * color_tarjeta: String @default("azul") (8 colores disponibles)
+    68→- Ejecutado bun run db:push para sincronizar schema con SQLite.
+    69→- Backend API (POST /api/estudiantes): Actualizado para aceptar los nuevos campos universidad, foto, color_tarjeta. El PUT ya los pasa automáticamente vía spread.
+    70→- Types (src/lib/types.ts): Añadidos los campos al interface Estudiante. Definido el tipo ColorTarjeta con 8 valores. Exportado el array COLORES_TARJETA con las paletas de cada color (from, to, chip).
+    71→- CredentialCardV2 rediseñado: Ahora muestra foto del estudiante (72x72px) o iniciales si no hay foto. Añadido campo universidad configurable en el header. El color de fondo se obtiene dinámicamente del campo color_tarjeta del estudiante. Función imprimirCredencialV2 actualizada para incluir foto, universidad y color en la versión imprimible.
+    72→- Nuevos componentes en StudentFormFields.tsx:
+    73→  * PhotoUploader: carga de imagen con preview, validación de tipo y tamaño (máx 2MB), redimensionado automático a 200x200 cuadrado vía canvas, conversión a JPEG base64.
+    74→  * ColorPicker: selector visual de 8 colores con swatches circulares, muestra el color seleccionado con borde azul y check blanco.
+    75→- BuscadorQrView: Modal de creación actualizado con campos Universidad, PhotoUploader y ColorPicker. El blankCreateForm inicializa los nuevos campos con valores por defecto.
+    76→- EstudiantesView: Formulario de crear/editar actualizado con los mismos campos nuevos.
+    77→- GeneradorQrView: Actualizado el import para usar CredentialCardV2WithQR.
+    78→- Reiniciado el dev server tras regenerar Prisma Client (el cliente anterior no reconocía los nuevos campos).
+    79→
+    80→Stage Summary:
+    81→- Schema: 3 nuevos campos en modelo Estudiante (universidad, foto, color_tarjeta)
+    82→- 8 colores disponibles: azul, verde, morado, rojo, naranja, gris, rosa, turquesa
+    83→- Foto: opcional, se almacena como base64 JPEG 200x200 redimensionado automáticamente
+    84→- Universidad: campo de texto libre, default "Universidad de Control"
+    85→- Componentes reutilizables: PhotoUploader y ColorPicker compartidos entre BuscadorQrView y EstudiantesView
+    86→- Verificación Agent Browser: 
+    87→  * Modal de creación muestra todos los campos nuevos (universidad, subir foto, 8 colores)
+    88→  * Creación exitosa de estudiante "Maria Lopez" con carnet "FOTO-002", universidad "Universidad Tecnológica", color morado
+    89→  * Carnet generado muestra "UNIVERSIDAD TECNOLÓGICA", iniciales "ML" (sin foto), nombre, carrera
+    90→  * Estudiante aparece en la lista de Estudiantes
+    91→  * Botón Ver QR muestra el carnet con el color seleccionado
+    92→- Lint: pasa sin errores
+    93→- Capturas: carnet-con-color-morado.png, carnet-maria-morado.png en /home/z/my-project/download/
+    94→
+    95→---
+    96→Task ID: paleta-corporativa-vista-guardia
+    97→Agent: Super Z (main agent)
+    98→Task: Cambiar la paleta de colores de todo el proyecto a los colores corporativos de la universidad (Azul #009DD5, Verde #5AB24B, Gris #706F6F) y crear la vista mejorada del guardia del portón principal con lector QR + historial en tiempo real + exportación.
+    99→
+   100→Work Log:
+   101→- Paleta corporativa aplicada en globals.css:
+   102→  * Variables CSS: --uni-azul (#009DD5), --uni-verde (#5AB24B), --uni-gris (#706F6F) con variantes oscuro/claro
+   103→  * Cambio de tema oscuro glassmórfico a tema claro profesional (fondo #F5F7FA, tarjetas blancas)
+   104→  * Badges actualizados: entrada=verde corporativo, salida=azul corporativo, suspendido=rojo
+   105→  * Botones: btn-primary usa azul corporativo, btn-success usa verde corporativo
+   106→  * Inputs: borde gris claro, focus azul corporativo
+   107→  * Tablas: cabeceras con fondo gris claro, hover en filas
+   108→  * Sidebar links: activo con fondo azul claro translúcido y borde izquierdo azul
+   109→- Layout actualizado:
+   110→  * RootLayout: fondo #F5F7FA, texto #2C2C2C (antes oscuro)
+   111→  * page.tsx: main con fondo #F5F7FA (antes radial-gradient oscuro)
+   112→  * Sidebar: blanco con logo en gradiente azul, sección "Control de Asistencia" + "Universidad"
+   113→  * Header: blanco con icono GraduationCap en azul corporativo
+   114→  * Footer: blanco con texto gris corporativo
+   115→- LoginView rediseñado:
+   116→  * Fondo con gradiente azul corporativo (#009DD5 → #007BA8)
+   117→  * Banda decorativa lateral verde corporativo
+   118→  * Card blanca con sombra profunda
+   119→  * Logo circular azul con icono ShieldCheck
+   120→- DashboardView: PIE_COLORS actualizado a paleta corporativa, KPIs con colores corporativos
+   121→- Types.ts: COLORES_TARJETA actualizado — los 3 primeros colores ahora son los corporativos puros (Azul Corporativo, Verde Corporativo, Gris Corporativo), el resto son variantes derivadas
+   122→- Reemplazo masivo con sed en todas las vistas y componentes:
+   123→  * #3b82f6 → #009DD5 (azul corporativo)
+   124→  * #10b981 → #5AB24B (verde corporativo)
+   125→  * #ef4444 → #DC3545 (rojo más sobrio)
+   126→  * #f59e0b → #E67E22 (naranja)
+   127→  * Fondos oscuros (#0b0f19, #0f172a, #1e293b) → fondos claros (#F5F7FA, #FFFFFF, #F0F2F4)
+   128→  * Textos claros (#f8fafc, #cbd5e1, #94a3b8, #64748b) → textos oscuros (#2C2C2C, #4A4949, #706F6F)
+   129→- LectorQrView rediseñado completamente como "Portón Principal — Lector QR":
+   130→  * Estadísticas rápidas del día: Entradas Hoy (verde), Salidas Hoy (azul), Total Registros (gris)
+   131→  * Lector QR con cámara funcional (html5-qrcode)
+   132→  * Panel de resultado con info del estudiante
+   133→  * Historial en tiempo real de los registros del día
+   134→  * Búsqueda/filtrado del historial por carnet, nombre o carrera
+   135→  * Botón Exportar CSV del historial del día (descarga como historial_asistencia_YYYY-MM-DD.csv)
+   136→  * Auto-recarga del historial tras cada escaneo exitoso
+   137→  * Contador de registros en tiempo real
+   138→
+   139→Stage Summary:
+   140→- Paleta corporativa aplicada en TODO el proyecto: Azul #009DD5, Verde #5AB24B, Gris #706F6F
+   141→- Tema cambiado de oscuro glassmórfico a claro profesional
+   142→- Vista del guardia mejorada con 4 secciones: estadísticas, escáner, resultado, historial
+   143→- Historial en tiempo real: se actualiza automáticamente tras cada registro de asistencia
+   144→- Exportación CSV funcional con nombre descriptivo y fecha
+   145→- 13 archivos actualizados con la nueva paleta
+   146→- Capturas guardadas: login-paleta-corporativa.png, dashboard-paleta-corporativa.png, guardia-lector-paleta-corporativa.png
+   147→- Lint: pasa sin errores
+   148→- Dev server: sin errores de runtime
+   149→
+   150→---
+   151→Task ID: pantalla-guardia-word-usuario
+   152→Agent: Super Z (main agent)
+   153→Task: Crear pantalla dedicada del guardia con lector QR + exportación Word, y crear usuario guardia con credenciales específicas.
+   154→
+   155→Work Log:
+   156→- Endpoint /api/reportes/historial-word (GET):
+   157→  * Acepta query param ?fecha=YYYY-MM-DD (default: hoy)
+   158→  * Requiere autenticación JWT
+   159→  * Genera un archivo .docx usando la librería docx de npm
+   160→  * Contenido: título "Historial de Asistencia", fecha formateada, nombre del guardia, tabla de estadísticas (entradas, salidas, total, estudiantes únicos), tabla detallada de registros (carnet, estudiante, carrera, tipo, método, hora), nota de generación automática
+   161→  * Cabecera con banda azul+verde corporativa, pie de página con número de página
+   162→  * Paleta corporativa: azul #009DD5, verde #5AB24B, gris #706F6F
+   163→  * Devuelve el .docx como blob con Content-Type: application/vnd.openxmlformats-officedocument.wordprocessingml.document
+   164→- Librería docx instalada en el proyecto (bun add docx@9.7.1)
+   165→- LectorQrView actualizado:
+   166→  * Importado getToken de api-client y iconos FileText + Loader2
+   167→  * Añadido estado exportingWord
+   168→  * Añadida función exportarWord() que llama al endpoint, recibe el blob y lo descarga como Historial_Asistencia_YYYY-MM-DD.docx
+   169→  * Botones de exportación rediseñados: "CSV" (secundario) + "Exportar Word" (primario, con icono FileText)
+   170→  * El botón Word muestra spinner "Generando..." durante la generación
+   171→  * Manejo de errores con alert
+   172→- Usuario guardia creado (scripts/crear-usuario-guardia.ts):
+   173→  * Username: guardia
+   174→  * Password: guardia2026
+   175→  * Nombre: "Guardia de Seguridad del Portón"
+   176→  * Rol: guardia, Estado: activo
+   177→  * Script idempotente: actualiza si existe, crea si no
+   178→  * Verificación de login incluida en el script
+   179→- Verificación con Agent Browser:
+   180→  * Login con guardia/guardia2026: exitoso, redirige al Portón Principal
+   181→  * Botones "CSV" y "Exportar Word" visibles en la sección de historial
+   182→  * Click en "Exportar Word": endpoint respondió 200, archivo de 12KB descargado
+   183→  * Verificación del .docx con pandoc: contenido completo y bien formateado
+   184→  * El Word incluye: título, fecha, guardia responsable, tabla de estadísticas, tabla detallada, nota de generación
+   185→
+   186→Stage Summary:
+   187→- Endpoint Word creado: /api/reportes/historial-word (GET, requiere auth)
+   188→- Botón "Exportar Word" añadido a la vista del guardia
+   189→- Usuario guardia creado: guardia / guardia2026
+   190→- Archivo Word válido de 12KB con todo el historial del día
+   191→- Captura: el Word se abre correctamente en Word/LibreOffice con paleta corporativa
+   192→- Lint: pasa sin errores
+   193→- Dev server: sin errores de runtime
+   194→
+   195→---
+   196→Task ID: credencial-guardia-jose-cordonero
+   197→Agent: Super Z (main agent)
+   198→Task: Crear credencial del guardia José Manolo Cordonero Flores con contraseña 12345.
+   199→
+   200→Work Log:
+   201→- Usuario guardia actualizado (scripts/crear-usuario-guardia.ts):
+   202→  * Username: jose.cordonero
+   203→  * Password: 12345
+   204→  * Nombre completo: José Manolo Cordonero Flores
+   205→  * Rol: guardia, Estado: activo
+   206→  * Script idempotente ejecutado correctamente, login verificado
+   207→- Script crear-credencial-guardia.js:
+   208→  * Genera QR del guardia con payload JSON {tipo, username, identificacion}
+   209→  * QR con color azul oscuro corporativo (#007BA8), 400x400px, ECC nivel H
+   210→  * Genera HTML imprimible con DOS caras:
+   211→    - FRENTE: credencial estilo tarjeta bancaria con paleta corporativa
+   212→      * Banda verde lateral identificando personal de seguridad
+   213→      * Badge "SEGURIDAD" en verde
+   214→      * Avatar con iniciales "JC" y borde verde
+   215→      * Datos: nombre, cargo (Guardia de Seguridad), asignación (Portón Principal)
+   216→      * Identificación: GRD-2026-001
+   217→      * Chip dorado decorativo + banda magnética + QR
+   218→    - REVERSO: información de acceso al sistema
+   219→      * Grid con nombre, identificación, cargo, asignación
+   220→      * Caja destacada con credenciales (usuario y contraseña)
+   221→      * Nota legal de uso personal e intransferible
+   222→- Verificación con Agent Browser:
+   223→  * Login con jose.cordonero / 12345: exitoso
+   224→  * Header muestra "José Manolo Cordonero Flores" + badge "GUARDIA"
+   225→  * Redirige al "Portón Principal — Lector QR"
+   226→  * Botón "Exportar Word" funcional: genera .docx con 200 OK
+   227→  * Word generado contiene "Guardia responsable: José Manolo Cordonero Flores"
+   228→- Capturas guardadas: credencial-guardia-generada.png, guardia-jose-cordonero-logueado.png
+   229→
+   230→Stage Summary:
+   231→- Usuario guardia: jose.cordonero / 12345 (José Manolo Cordonero Flores)
+   232→- Identificación del guardia: GRD-2026-001
+   233→- Credencial HTML con frente y reverso, lista para imprimir y plastificar
+   234→- QR del guardia generado como PNG independiente
+   235→- Reportes Word muestran el nombre del guardia correctamente
+   236→
+   237→---
+   238→Task ID: paleta-guardia-pulido-final
+   239→Agent: Super Z (main agent)
+   240→Task: Aplicar la misma paleta corporativa y nivel de pulido visual de la vista del administrador a la vista del guardia.
+   241→
+   242→Work Log:
+   243→- Limpieza masiva de colores residuales en TODA la app:
+   244→  * Reemplazados todos los rgba(59, 130, 246, X) → rgba(0, 157, 213, X) [azul corporativo]
+   245→  * Reemplazados todos los rgba(16, 185, 129, X) → rgba(90, 178, 75, X) [verde corporativo]
+   246→  * Reemplazados todos los rgba(239, 68, 68, X) → rgba(220, 53, 69, X) [rojo]
+   247→  * Reemplazados todos los rgba(245, 158, 11, X) → rgba(230, 126, 34, X) [naranja]
+   248→  * Reemplazados todos los rgba(100, 116, 139, X) → rgba(112, 111, 111, X) [gris corporativo]
+   249→  * Verificado con grep: 0 residuales de la paleta anterior
+   250→- DashboardView: corregidos los accentLine residuales (rgba(59, 130, 246, 0.4) → rgba(0, 157, 213, 0.4), etc.)
+   251→- LectorQrView rediseñado completamente con el mismo nivel de pulido que el dashboard del admin:
+   252→  * Constantes de paleta ampliadas: AZUL, AZUL_OSCURO, AZUL_CLARO, VERDE, VERDE_OSCURO, GRIS, GRIS_OSCURO, GRIS_CLARO, ROJO
+   253→  * Encabezado con badge "Zona de Seguridad" en verde (icono ShieldCheck)
+   254→  * Título con icono ScanLine en azul + subtítulo con fecha formateada en español
+   255→  * Botón "Actualizar" secundario en la esquina derecha (igual que el dashboard)
+   256→  * 3 StatCards rediseñadas con el MISMO estilo que los KPIs del admin:
+   257→    - Padding 1.75rem, número 2.5rem, icono en contenedor 48x48 con border-radius 12px
+   258→    - Línea de acento inferior con gradiente del color temático
+   259→    - Etiquetas en mayúsculas con tracking amplio (uppercase, letterSpacing 0.08em)
+   260→  * Panel del escáner con:
+   261→    - Línea de acento superior en gradiente azul (igual que las tarjetas del admin)
+   262→    - Header con indicador pulsante + etiqueta "ESCÁNER ACTIVO" en mayúsculas
+   263→    - Icono ScanLine en azul en la esquina derecha
+   264→  * Panel de resultado rediseñado:
+   265→    - Línea de acento superior que cambia de color según el resultado (verde/rojo/gris)
+   266→    - Placeholder con icono en contenedor 64x64 (igual que el dashboard)
+   267→    - Resultado de éxito: icono CheckCircle en contenedor verde 40x40
+   268→    - Resultado de error: icono XCircle en contenedor rojo 40x40
+   269→    - Info del estudiante en grid 2x2 con fondo azul translúcido
+   270→  * Historial con:
+   271→    - Contador de registros con badge gris
+   272→    - Botones: Recargar (secundario), CSV (secundario), Exportar Word (primario con icono FileText)
+   273→    - Tabla con la misma estructura que las del admin
+   274→  * Padding general aumentado de 1.5rem a 2rem (consistencia con dashboard)
+   275→  * Gap entre secciones aumentado a 1.5rem y 2rem (consistencia con dashboard)
+   276→- Verificación con Agent Browser:
+   277→  * Login con jose.cordonero / 12345: exitoso
+   278→  * Badge "ZONA DE SEGURIDAD" visible en verde
+   279→  * Título "Portón Principal — Lector QR" con icono azul
+   280→  * Subtítulo "Control De Acceso — 02 De Julio De 2026"
+   281→  * 3 KPIs con etiquetas en mayúsculas: ENTRADAS HOY (1), SALIDAS HOY (0), TOTAL REGISTROS (1)
+   282→  * Panel del escáner con "ESCÁNER ACTIVO" e indicador pulsante verde
+   283→  * Panel de resultado con placeholder "Esperando Escaneo"
+   284→  * Historial con 1 registro (TEST-2026-0001, Mendoza Carlos, ENTRADA)
+   285→  * Botones CSV y Exportar Word visibles y funcionales
+   286→- Captura: guardia-paleta-mejorada.png
+   287→
+   288→Stage Summary:
+   289→- Paleta corporativa 100% aplicada en TODA la app (cero residuales)
+   290→- Vista del guardia ahora tiene el mismo nivel de pulido visual que el dashboard del admin:
+   291→  * Mismos paddings (2rem), gaps (1.5-2rem), y estructura de tarjetas
+   292→  * Mismo estilo de KPIs con líneas de acento y etiquetas en mayúsculas
+   293→  * Mismos colores corporativos (azul #009DD5, verde #5AB24B, gris #706F6F)
+   294→  * Misma jerarquía tipográfica y espaciado
+   295→- Badge "Zona de Seguridad" añadido para identificar el área del guardia
+   296→- Lint: pasa sin errores
+   297→
+   298→---
+   299→Task ID: paleta-azul-verde-negro
+   300→Agent: Super Z (main agent)
+   301→Task: Cambiar toda la parte blanca a azul, los botones a verde y las letras a negro en todo el proyecto.
+   302→
+   303→Work Log:
+   304→- globals.css reescrito completamente con la nueva paleta:
+   305→  * --background: #009DD5 (azul corporativo, antes #F5F7FA gris claro)
+   306→  * --card: #4DBBE5 (azul claro, antes #FFFFFF blanco)
+   307→  * --popover: #4DBBE5 (azul claro)
+   308→  * --foreground: #000000 (negro, antes #2C2C2C gris oscuro)
+   309→  * --primary: #5AB24B (verde corporativo, antes #009DD5 azul)
+   310→  * --sidebar: #009DD5 (azul, antes #FFFFFF blanco)
+   311→  * --sidebar-foreground: #000000 (negro)
+   312→  * --sidebar-accent: #4DBBE5 (azul claro)
+   313→  * --border: #007BA8 (azul oscuro)
+   314→  * --input: #B0E5F5 (azul muy claro)
+   315→  * --ring: #5AB24B (verde)
+   316→- Botones actualizados:
+   317→  * .btn-primary: background #5AB24B (verde), color #000000 (negro), hover #3F8A33 (verde oscuro)
+   318→  * .btn-secondary: background #B0E5F5 (azul muy claro), color #000000, border #007BA8
+   319→  * .btn-success: background #5AB24B (verde), color #000000
+   320→  * .btn-danger: background #DC3545 (rojo), color #FFFFFF (blanco para contraste)
+   321→- Inputs: background #B0E5F5 (azul muy claro), color #000000, focus border verde
+   322→- Badges: todos con texto negro, bordes del color temático
+   323→- Tablas: cabeceras con background verde (#5AB24B) y texto negro, filas con hover azul claro
+   324→- Sidebar links: activo con background verde (#5AB24B), hover azul claro
+   325→- Scrollbar: thumb verde, track azul oscuro
+   326→- Reemplazo masivo en todas las vistas y componentes:
+   327→  * #FFFFFF (blanco) → #4DBBE5 (azul claro)
+   328→  * #F5F7FA (gris claro) → #009DD5 (azul)
+   329→  * #F0F2F4 (gris) → #B0E5F5 (azul muy claro)
+   330→  * #E0E2E5, #D0D3D6, #E8EAEC, #E8EAEA (grises claros) → #007BA8 (azul oscuro)
+   331→  * #2C2C2C, #4A4949, #706F6F, #A8A7A7 (grises oscuros) → #000000 (negro)
+   332→- LoginView reescrito:
+   333→  * Fondo: gradiente azul (#009DD5 → #007BA8)
+   334→  * Banda lateral verde
+   335→  * Card: background azul claro (#4DBBE5), borde verde
+   336→  * Logo circular: background verde, icono negro, borde verde oscuro
+   337→  * Botón "Ingresar": verde con texto negro
+   338→  * Credenciales actualizadas: jose.cordonero / 12345
+   339→- Sidebar reescrito:
+   340→  * Fondo: azul (#009DD5), borde derecho verde
+   341→  * Logo: cuadrado verde con icono negro
+   342→  * Links activos: background verde, texto negro
+   343→  * Links hover: azul claro
+   344→- Header reescrito:
+   345→  * Fondo: azul, borde inferior verde
+   346→  * Texto negro, icono GraduationCap negro
+   347→  * Badge de rol con texto negro
+   348→- Footer: fondo azul, texto negro
+   349→- Verificación con Agent Browser:
+   350→  * Login: fondo azul gradiente, card azul claro, botón verde, texto negro
+   351→  * Dashboard admin: fondo azul, tarjetas azul claro, KPIs con números negros, botones verdes
+   352→  * Sidebar: azul con secciones, links con texto negro, activo verde
+   353→  * Header: azul con texto negro
+   354→  * Vista guardia: misma paleta, historial con tabla (cabeceras verdes, texto negro)
+   355→  * Botones CSV y Exportar Word visibles (verde y azul claro respectivamente)
+   356→
+   357→Stage Summary:
+   358→- Paleta aplicada en TODO el proyecto:
+   359→  * Fondos: azul (#009DD5) y azul claro (#4DBBE5) — reemplazan el blanco
+   360→  * Botones: verde (#5AB24B) — reemplazan el azul
+   361→  * Texto: negro (#000000) — reemplaza todos los grises
+   362→  * Bordes: azul oscuro (#007BA8)
+   363→  * Inputs: azul muy claro (#B0E5F5)
+   364→- Contraste verificada: negro sobre azul y azul claro es legible
+   365→- Lint: pasa sin errores
+   366→- Dev server: sin errores de runtime
+   367→- Capturas: login-azul-verde-negro.png, dashboard-azul-verde-negro.png, guardia-azul-verde-negro.png
+   368→
+   369→---
+   370→Task ID: sidebar-azulverde-contenido-blanco
+   371→Agent: Super Z (main agent)
+   372→Task: Dejar solo el sidebar (menú) en azul y verde, y poner todo el contenido de la derecha (header + área principal + footer) en blanco.
+   373→
+   374→Work Log:
+   375→- globals.css actualizado:
+   376→  * --background: #FFFFFF (blanco, antes #009DD5)
+   377→  * --card: #FFFFFF (blanco, antes #4DBBE5)
+   378→  * --popover: #FFFFFF (blanco)
+   379→  * --secondary: #F0F2F4 (gris muy claro)
+   380→  * --muted: #F0F2F4
+   381→  * --border: #D0D3D6 (gris claro)
+   382→  * --input: #FFFFFF (blanco)
+   383→  * Sidebar se mantiene: --sidebar: #009DD5 (azul), --sidebar-accent: #4DBBE5, --sidebar-primary: #5AB24B (verde)
+   384→  * Botones se mantienen verdes: --primary: #5AB24B
+   385→  * Texto se mantiene negro: --foreground: #000000
+   386→- Clases actualizadas para contenido blanco:
+   387→  * .glass-card: background #FFFFFF, border #D0D3D6 (antes azul claro con borde azul oscuro)
+   388→  * .glass-card-strong: background #FFFFFF, border #D0D3D6
+   389→  * .btn-secondary: background #FFFFFF, border verde (antes azul claro)
+   390→  * .input-glass: background #FFFFFF, border #D0D3D6 (antes azul claro)
+   391→  * .custom-table thead: background #F0F2F4 (gris claro), border-bottom verde (antes verde sólido)
+   392→  * .custom-table tbody tr:hover: background #F0F2F4 (antes azul claro)
+   393→  * Scrollbar track: #F0F2F4 (antes azul oscuro)
+   394→- page.tsx: fondo del main cambiado de #009DD5 a #FFFFFF
+   395→- layout.tsx: body background cambiado a #FFFFFF
+   396→- Header reescrito: background blanco, border-bottom verde 3px, icono verde
+   397→- Footer reescrito: background blanco, border-top gris claro
+   398→- Reemplazo masivo en vistas y componentes:
+   399→  * background: '#4DBBE5' → '#FFFFFF' (tarjetas azul claro → blanco)
+   400→  * background: '#B0E5F5' → '#FFFFFF' (fondos azul muy claro → blanco)
+   401→  * background: '#009DD5' → '#FFFFFF' (fondos azul → blanco)
+   402→  * border '1px solid #007BA8' → '1px solid #D0D3D6' (bordes azul oscuro → gris claro)
+   403→  * border '2px solid #007BA8' → '2px solid #D0D3D6'
+   404→- Sidebar se mantiene SIN cambios: azul #009DD5 con links verdes cuando activos, logo verde
+   405→- Verificación con Agent Browser:
+   406→  * Login: card blanca con borde verde sobre gradiente azul, botón verde, texto negro
+   407→  * Dashboard admin: sidebar azul+verde, contenido blanco (header blanco, KPIs blancos con bordes, tablas con cabeceras gris claro)
+   408→  * Vista guardia: sidebar azul+verde con "SEGURIDAD", contenido blanco con KPIs blancos, historial con tabla gris claro
+   409→
+   410→Stage Summary:
+   411→- Sidebar (menú izquierdo): mantiene AZUL (#009DD5) + VERDE (#5AB24B) — donde el usuario elige qué vista tocar
+   412→- Contenido (parte derecha): todo en BLANCO (#FFFFFF) — header, área principal, footer, tarjetas, inputs, tablas
+   413→- Botones: siguen VERDES (#5AB24B)
+   414→- Texto: sigue NEGRO (#000000)
+   415→- Bordes: gris claro (#D0D3D6)
+   416→- Lint: pasa sin errores
+   417→- Capturas: login-blanco-final.png, dashboard-blanco-final.png, guardia-blanco-final.png
+   418→
+   419→---
+   420→Task ID: sidebar-blanco-botones-intercalados
+   421→Agent: Super Z (main agent)
+   422→Task: Poner el sidebar en blanco (donde estaba azul) y crear botones intercalados verde y azul en toda la app.
+   423→
+   424→Work Log:
+   425→- globals.css actualizado:
+   426→  * --sidebar: #FFFFFF (blanco, antes #009DD5 azul)
+   427→  * --sidebar-accent: #009DD5 (azul para hover)
+   428→  * --sidebar-border: #D0D3D6 (gris claro)
+   429→  * --sidebar-primary: #5AB24B (verde mantenido)
+   430→  * Botón azul añadido: .btn-blue con background #009DD5, hover #007BA8
+   431→  * .sidebar-link:hover: background verde #5AB24B
+   432→  * .sidebar-link.active: background azul #009DD5 (intercalado: hover verde, activo azul)
+   433→- Sidebar reescrito:
+   434→  * Fondo blanco con border-right gris claro
+   435→  * Logo: gradiente azul→verde con icono negro y borde negro
+   436→  * Links: texto negro, hover verde, activo azul (intercalado)
+   437→  * Footer: blanco con border-top gris claro
+   438→- Header reescrito:
+   439→  * Fondo blanco con border-bottom azul de 3px
+   440→  * Banda decorativa inferior verde (30% del ancho, intercalada con azul)
+   441→  * Icono GraduationCap en azul
+   442→  * Botón "Salir": ahora usa btn-blue (azul corporativo)
+   443→- LoginView reescrito:
+   444→  * Fondo: gradiente azul→verde (intercalado)
+   445→  * Bandas laterales: azul oscuro (izquierda) y verde oscuro (derecha)
+   446→  * Card blanca con borde negro
+   447→  * Logo circular: gradiente azul→verde con icono negro
+   448→  * Botón "Ingresar": verde (btn-primary)
+   449→- Botones intercalados en TODA la app:
+   450→  * Reemplazo masivo: className="btn-secondary" → className="btn-blue"
+   451→  * Botones primarios (acciones principales): verde (btn-primary)
+   452→    - Ingresar, Guardar Cambios, Crear y Generar QR, Exportar Word, Imprimir Carnet, Registrar Entrada
+   453→  * Botones secundarios (acciones alternativas): azul (btn-blue)
+   454→    - Actualizar, Cancelar, Salir, CSV, Recargar, Buscar, Editar, Ver QR, Descargar
+   455→  * Botones de peligro (eliminar): rojo (btn-danger) — se mantiene
+   456→- Verificación con Agent Browser:
+   457→  * Login: card blanca con borde negro sobre gradiente azul→verde, botón "Ingresar" verde
+   458→  * Dashboard admin: sidebar blanco con links (hover verde, activo azul), botón "Actualizar" azul, botón "Salir" azul
+   459→  * Vista guardia: sidebar blanco con "SEGURIDAD", botones "Actualizar" azul, "Recargar historial" azul, "CSV" azul, "Exportar Word" verde
+   460→  * Intercalación visible: botones verdes para acción principal, azules para acción secundaria
+   461→
+   462→Stage Summary:
+   463→- Sidebar: cambiado de azul a BLANCO con logo gradiente azul→verde
+   464→- Botones intercalados en toda la app:
+   465→  * VERDE (btn-primary): acciones principales (Ingresar, Guardar, Crear, Exportar Word, Imprimir, Registrar Entrada)
+   466→  * AZUL (btn-blue): acciones secundarias (Actualizar, Cancelar, Salir, CSV, Recargar, Buscar, Editar, Ver QR, Descargar)
+   467→  * ROJO (btn-danger): acciones destructivas (Eliminar)
+   468→- Sidebar links: hover verde, activo azul (intercalado)
+   469→- Header: blanco con bandas intercaladas azul (70%) y verde (30%) en el borde inferior
+   470→- Login: gradiente azul→verde con card blanca
+   471→- Lint: pasa sin errores
+   472→- Capturas: login-intercalado.png, dashboard-intercalado.png, guardia-intercalado.png
+   473→
+   474→---
+   475→Task ID: csv-a-xlsx-plantillas
+   476→Agent: Super Z (main agent)
+   477→Task: Cambiar todas las exportaciones CSV a XLSX con plantillas profesionales.
+   478→
+   479→Work Log:
+   480→- Librería exceljs instalada (bun add exceljs@4.4.0) — soporta estilos completos de celdas
+   481→- Módulo reutilizable creado: src/lib/export-xlsx.ts
+   482→  * Función exportToXLSX(options) que genera archivos .xlsx con plantilla profesional
+   483→  * Plantilla incluye:
+   484→    - Banda decorativa superior azul con borde verde
+   485→    - Título principal (18pt, negro, bold)
+   486→    - Subtítulo con fecha (12pt, azul oscuro, bold)
+   487→    - Guardia responsable (10pt, gris, italic)
+   488→    - Sección de estadísticas resumidas (entradas, salidas, total) con cabeceras gris claro y valores grandes coloreados
+   489→    - Cabeceras de tabla: fondo azul, texto negro, borde inferior verde
+   490→    - Filas de datos: alternadas blanco/gris claro
+   491→    - Celdas de tipo (entrada/salida): coloreadas verde/azul respectivamente
+   492→    - Celdas de estado: coloreadas según activo/suspendido/inactivo
+   493→    - Celdas de porcentaje: coloreadas según valor (≥80 verde, 60-79 amarillo, <60 rojo)
+   494→    - Banda decorativa inferior verde con borde azul
+   495→    - Nota de generación automática con fecha y hora
+   496→  * Paleta corporativa aplicada: azul #009DD5, verde #5AB24B, gris #706F6F, negro #000000
+   497→  * Formato de fecha/hora en español
+   498→  * Descarga automática como blob con MIME type correcto de Excel
+   499→- LectorQrView (vista del guardia):
+   500→  * exportarCSV() reemplazada por exportarXLSX() async
+   501→  * Estado exportingXLSX añadido con spinner "Generando..."
+   502→  * Botón "CSV" → "Excel" con icono Download
+   503→  * Import dinámico de export-xlsx para code splitting
+   504→  * Columnas: Carnet, Nombre, Apellido, Carrera, Tipo, Método, Fecha y Hora
+   505→  * Estadísticas: Entradas, Salidas, Total
+   506→  * useAuth añadido para obtener nombre del guardia
+   507→- ReportesView - Reporte General:
+   508→  * exportCSV() reemplazada por exportXLSX() async
+   509→  * Botón "Exportar CSV" → "Exportar Excel"
+   510→  * Columnas: Carnet, Nombre, Apellido, Carrera, Tipo, Método, Estado, Fecha y Hora
+   511→  * Estadísticas: Entradas, Salidas, Total
+   512→  * Subtítulo dinámico: muestra periodo si hay filtros de fecha
+   513→- ReportesView - Reporte de Porcentaje:
+   514→  * exportCSV() reemplazada por exportXLSX() async
+   515→  * Botón "Exportar CSV" → "Exportar Excel"
+   516→  * Columnas: Carnet, Nombre Completo, Carrera, Estado, Asistencias, Días Totales, Porcentaje
+   517→  * Estadísticas: Estudiantes, Días de Clase, Promedio
+   518→  * Porcentajes coloreados según valor en la plantilla
+   519→- Verificación con Agent Browser:
+   520→  * Vista guardia: botón "Excel" visible (antes "CSV"), click funciona sin errores
+   521→  * Reportes admin - tab Historial General: botón "Exportar Excel" visible (antes "Exportar CSV")
+   522→  * Reportes admin - tab Porcentaje: botón "Exportar Excel" visible (antes "Exportar CSV")
+   523→  * Lint: pasa sin errores
+   524→  * Cero referencias CSV restantes en el código (verificado con grep)
+   525→
+   526→Stage Summary:
+   527→- 3 exportaciones CSV reemplazadas por XLSX con plantillas profesionales:
+   528→  1. LectorQrView (guardia): Historial_Asistencia_YYYY-MM-DD.xlsx
+   529→  2. ReportesView General: Reporte_Asistencia_General.xlsx
+   530→  3. ReportesView Porcentaje: Reporte_Porcentaje_Asistencia.xlsx
+   531→- Plantillas incluyen: banda decorativa, título, subtítulo, guardia, estadísticas resumidas, tabla con cabeceras coloreadas, filas alternadas, celdas coloreadas según tipo/estado/porcentaje, nota de generación
+   532→- Paleta corporativa aplicada en todas las plantillas
+   533→- Librería exceljs añadida al proyecto
+   534→- Módulo reutilizable export-xlsx.ts para futuras exportaciones
+   535→
+   536→---
+   537→Task ID: confirmacion-escaneo-qr
+   538→Agent: Super Z (main agent)
+   539→Task: Añadir advertencia de confirmación antes de registrar asistencia en el lector QR del guardia, para evitar registros múltiples accidentales.
+   540→
+   541→Work Log:
+   542→- Problema identificado: al escanear un QR, el registro se hacía inmediatamente sin confirmación visual. Como la cámara sigue apuntando al QR, el escáner lo lee múltiples veces rápido y se crean varios registros duplicados.
+   543→- Solución implementada: flujo de confirmación de 2 pasos:
+   544→  1. ESCANEO → consulta datos del estudiante + historial del día
+   545→  2. PANEL DE CONFIRMACIÓN → muestra datos del estudiante + tipo predicho (entrada/salida) + botones Confirmar/Cancelar
+   546→  3. Solo al hacer clic en "Confirmar Registro" se registra la asistencia
+   547→- Cambios en LectorQrView.tsx:
+   548→  * Nuevo estado pendingConfirm (boolean) que bloquea nuevos escaneos mientras hay confirmación pendiente
+   549→  * Interface ScanResult extendida con type 'pending', carnetPendiente, tipoPendiente
+   550→  * Función onScanSuccess reescrita:
+   551→    - Bloquea si cooldown O pendingConfirm está activo
+   552→    - Consulta estudiante vía GET /api/estudiantes?carnet=XXX
+   553→    - Consulta historial del estudiante vía GET /api/asistencias/historial/XXX
+   554→    - Predice el tipo: si último registro hoy fue entrada → salida, sino entrada
+   555→    - Muestra panel de confirmación con datos del estudiante
+   556→    - Si el estudiante no existe, muestra error con mensaje claro
+   557→  * Función confirmarRegistro(): procesa la asistencia solo cuando se confirma
+   558→  * Función cancelarRegistro(): limpia el estado y permite nuevo escaneo
+   559→  * Panel de confirmación (tipo 'pending') añadido al render:
+   560→    - Icono Clock en azul con título "CONFIRMAR REGISTRO"
+   561→    - Aviso destacado con borde azul: "¿Confirmar registro de entrada/salida?"
+   562→    - Datos del estudiante en grid 2x2 (nombre, carnet, carrera, estado, tipo, método)
+   563→    - Botones: "Cancelar" (azul) y "Confirmar Registro" (verde)
+   564→  * Indicador del escáner actualizado:
+   565→    - Muestra "Confirmación Pendiente" cuando hay confirmación en espera
+   566→    - Indicador pulsante rojo cuando está pendiente
+   567→    - Aviso verde: "Hay un registro pendiente de confirmación. Confirma o cancela antes de escanear otro QR."
+   568→- Import añadido: AlertTriangle, X de lucide-react
+   569→- Verificación:
+   570→  * API de búsqueda de estudiante funciona (GET /api/estudiantes?carnet=TEST-2026-0001 devuelve datos)
+   571→  * API de historial funciona (GET /api/asistencias/historial/TEST-2026-0001 devuelve registros)
+   572→  * Lint pasa sin errores
+   573→  * Vista del guardia carga con "ESCÁNER ACTIVO" y "Esperando Escaneo"
+   574→
+   575→Stage Summary:
+   576→- Flujo de confirmación de 2 pasos implementado: escaneo → panel de confirmación → registro
+   577→- Bloqueo de escaneos múltiples: mientras hay confirmación pendiente, no se procesan nuevos escaneos
+   578→- Panel de confirmación muestra: datos del estudiante, tipo predicho (entrada/salida), botones Confirmar/Cancelar
+   579→- Indicador visual del estado del escáner: "ESCÁNER ACTIVO" / "Confirmación Pendiente" / "Escáner Detenido"
+   580→- Aviso verde claro cuando hay confirmación pendiente para que el guardia sepa que debe confirmar o cancelar
+   581→- Evita registros duplicados accidentales por lecturas múltiples del mismo QR
+   582→
+   583→---
+   584→Task ID: render-slides-08-14
+   585→Agent: GLM5.2 AI Slides (sub-agent)
+   586→Task: Renderizar slides[7:14] del brief slides_brief.json — 7 archivos HTML standalone 1280×720 con paleta corporativa azul/verde, tipografía Inter y notas de orador en español.
+   587→
+   588→Work Log (one sentence per slide):
+   589→- slide_08.html (Dashboard Interactivo, layout stats): Renderizado dashboard con 4 KPIs horizontales (8 estudiantes, 1 presente, 7 ausentes, 13% tasa), tarjeta de interacción hover y visualizaciones complementarias.
+   590→- slide_09.html (Gestión de Estudiantes, layout split): Renderizado CRUD con lista de 8 features en columnas y tarjeta simulando fila de tabla (EST-2026-0001 / Carlos Mendoza / Ing. Sistemas / Activo) con botones QR/Editar/Eliminar y paleta de 8 colores.
+   591→- slide_10.html (6 Plantillas de Credencial, layout bento grid): Renderizado grid 3×2 con mini-previews de cada plantilla (Minimalista, Zona Verde, Clásico, Moderno, Corporativo, Diseño Propio) usando colores reales de fondo y banda.
+   592→- slide_11.html (Reportes y Exportaciones, layout key message): Renderizado dos tarjetas grandes Excel/Word con badges de features y grid de 4 reportes disponibles (historial general, porcentaje por estudiante, historial del guardia, personal/guardias).
+   593→- slide_12.html (Sección Módulo del Guardia, layout section header): Renderizado fondo gradiente verde (#5AB24B→#3F8A33) con índice 02/03, título 48px, subtítulo del Portón Principal, pills de features y banda azul inferior de 6px.
+   594→- slide_13.html (Portón Principal Lector QR, layout split): Renderizado flujo de 5 pasos numerados (escanear → consultar → panel → confirmar → beep) y panel derecho con 3 KPIs verticales + historial en vivo + botones Excel/Word.
+   595→- slide_14.html (Registro Rápido Manual, layout key message): Renderizado 3 pasos horizontales conectados (search → person → login), tarjeta de verificación previa obligatoria con alertas de suspendido/inactivo y badge Método: MANUAL.
+   596→
+   597→Stage Summary:
+   598→- 7 archivos HTML creados en /home/z/my-project/download/slides/ (slide_08.html a slide_14.html), todos 1280×720, overflow hidden, palette corporativa respetada, speaker notes ~100 palabras en español embebidos como <aside data-notes class="hidden">.
+   599→
