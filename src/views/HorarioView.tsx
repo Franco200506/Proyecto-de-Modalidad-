@@ -1,8 +1,7 @@
 'use client'
 /**
- * HorarioView — Panel de configuración de horario de entrada (formato 12h AM/PM).
- * Permite al admin definir la hora oficial de entrada y la tolerancia en minutos.
- * Las entradas después de hora + tolerancia se marcan como "TARDÍA".
+ * HorarioView — Panel de configuración de horario de entrada.
+ * Permite al admin definir la hora oficial de entrada (con AM/PM) y la tolerancia.
  */
 import { useEffect, useState, useCallback } from 'react'
 import { apiFetch } from '@/lib/api-client'
@@ -14,42 +13,22 @@ const GRIS = '#706F6F'
 
 interface HorarioConfig {
   id?: number
-  hora_entrada: string // formato HH:MM 24h en BD
+  hora_entrada: string // formato 24h: "07:00"
   tolerancia_min: number
   activo: boolean
 }
 
-function to12h(hora24: string): { hora: number; minuto: number; ampm: 'AM' | 'PM' } {
-  const [h, m] = hora24.split(':').map(Number)
-  let ampm: 'AM' | 'PM' = 'AM'
-  let hora12 = h
-  if (h === 0) { hora12 = 12; ampm = 'AM' }
-  else if (h === 12) { hora12 = 12; ampm = 'PM' }
-  else if (h > 12) { hora12 = h - 12; ampm = 'PM' }
-  return { hora: hora12, minuto: m, ampm }
-}
-
-function to24h(hora12: number, minuto: number, ampm: 'AM' | 'PM'): string {
-  let h = hora12
-  if (ampm === 'AM' && h === 12) h = 0
-  if (ampm === 'PM' && h !== 12) h += 12
-  return `${String(h).padStart(2, '0')}:${String(minuto).padStart(2, '0')}`
-}
-
-function format12h(hora24: string): string {
-  const { hora, minuto, ampm } = to12h(hora24)
-  return `${String(hora).padStart(2, '0')}:${String(minuto).padStart(2, '0')} ${ampm}`
-}
-
 export function HorarioView() {
   const [config, setConfig] = useState<HorarioConfig | null>(null)
-  const [hora12, setHora12] = useState(7)
-  const [minuto, setMinuto] = useState(0)
-  const [ampm, setAmpm] = useState<'AM' | 'PM'>('AM')
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
   const [success, setSuccess] = useState('')
+
+  // Campos AM/PM separados
+  const [hora12, setHora12] = useState('7')
+  const [minuto, setMinuto] = useState('00')
+  const [periodo, setPeriodo] = useState<'AM' | 'PM'>('AM')
 
   const load = useCallback(async () => {
     setLoading(true)
@@ -57,10 +36,18 @@ export function HorarioView() {
     try {
       const data = await apiFetch<HorarioConfig>('/api/horario')
       setConfig(data)
-      const t = to12h(data.hora_entrada)
-      setHora12(t.hora)
-      setMinuto(t.minuto)
-      setAmpm(t.ampm)
+      // Convertir 24h a AM/PM
+      const [h, m] = data.hora_entrada.split(':').map(Number)
+      if (h === 0) {
+        setHora12('12'); setPeriodo('AM')
+      } else if (h < 12) {
+        setHora12(String(h)); setPeriodo('AM')
+      } else if (h === 12) {
+        setHora12('12'); setPeriodo('PM')
+      } else {
+        setHora12(String(h - 12)); setPeriodo('PM')
+      }
+      setMinuto(String(m).padStart(2, '0'))
     } catch (err: any) {
       setError(err?.error || 'Error cargando configuración')
     } finally {
@@ -70,19 +57,34 @@ export function HorarioView() {
 
   useEffect(() => { load() }, [load])
 
+  // Convertir AM/PM a formato 24h
+  function to24h(h: string, m: string, p: 'AM' | 'PM'): string {
+    let hora = parseInt(h)
+    if (p === 'AM') {
+      if (hora === 12) hora = 0
+    } else {
+      if (hora !== 12) hora += 12
+    }
+    return `${String(hora).padStart(2, '0')}:${m}`
+  }
+
   async function save() {
+    if (!config) return
     setSaving(true)
     setError('')
     setSuccess('')
-    const hora24 = to24h(hora12, minuto, ampm)
     try {
+      const hora24 = to24h(hora12, minuto, periodo)
       await apiFetch('/api/horario', {
         method: 'PUT',
-        body: JSON.stringify({ hora_entrada: hora24, tolerancia_min: config?.tolerancia_min || 15 }),
+        body: JSON.stringify({
+          hora_entrada: hora24,
+          tolerancia_min: config.tolerancia_min,
+        }),
       })
+      setConfig({ ...config, hora_entrada: hora24 })
       setSuccess('Configuración guardada correctamente')
       setTimeout(() => setSuccess(''), 3000)
-      await load()
     } catch (err: any) {
       setError(err?.error || 'Error guardando configuración')
     } finally {
@@ -98,16 +100,22 @@ export function HorarioView() {
     )
   }
 
+  if (!config) return null
+
   // Calcular hora límite para mostrar
-  const hora24Actual = config ? config.hora_entrada : '07:00'
-  const tolerancia = config?.tolerancia_min || 15
+  const hora24Actual = to24h(hora12, minuto, periodo)
   const [h, m] = hora24Actual.split(':').map(Number)
   const limite = new Date()
-  limite.setHours(h, m + tolerancia, 0, 0)
-  const horaLimite12 = format12h(`${String(limite.getHours()).padStart(2, '0')}:${String(limite.getMinutes()).padStart(2, '0')}`)
+  limite.setHours(h, m + config.tolerancia_min, 0, 0)
+  const horaLimite12 = limite.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit', hour12: true })
 
-  const horas12 = [12, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
-  const minutos = [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55]
+  // Mostrar hora configurada en formato 12h
+  const horaConfigurada12 = new Date()
+  horaConfigurada12.setHours(h, m, 0, 0)
+  const horaConfigStr = horaConfigurada12.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit', hour12: true })
+
+  const horas = Array.from({ length: 12 }, (_, i) => String(i + 1))
+  const minutos = ['00', '05', '10', '15', '20', '25', '30', '35', '40', '45', '50', '55']
 
   return (
     <div style={{ padding: '2rem', maxWidth: 640, margin: '0 auto' }} className="fade-in">
@@ -145,7 +153,7 @@ export function HorarioView() {
           </div>
         )}
 
-        {/* Hora de entrada — formato 12h AM/PM */}
+        {/* Hora de entrada con AM/PM */}
         <div style={{ marginBottom: '1.5rem' }}>
           <label style={{
             display: 'block', fontSize: '0.75rem', color: '#000000',
@@ -154,40 +162,40 @@ export function HorarioView() {
           }}>
             Hora Oficial de Entrada
           </label>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.625rem' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
             {/* Hora */}
             <select
               className="input-glass"
               value={hora12}
-              onChange={(e) => setHora12(parseInt(e.target.value))}
+              onChange={(e) => setHora12(e.target.value)}
               disabled={saving}
-              style={{ fontSize: '1.25rem', padding: '0.625rem 0.875rem', width: 'auto', minWidth: 80, textAlign: 'center' }}
+              style={{ fontSize: '1.25rem', padding: '0.625rem 0.75rem', width: 80, textAlign: 'center' }}
             >
-              {horas12.map(h => <option key={h} value={h}>{String(h).padStart(2, '0')}</option>)}
+              {horas.map(h => <option key={h} value={h}>{h}</option>)}
             </select>
             <span style={{ fontSize: '1.5rem', fontWeight: 700, color: GRIS }}>:</span>
             {/* Minuto */}
             <select
               className="input-glass"
               value={minuto}
-              onChange={(e) => setMinuto(parseInt(e.target.value))}
+              onChange={(e) => setMinuto(e.target.value)}
               disabled={saving}
-              style={{ fontSize: '1.25rem', padding: '0.625rem 0.875rem', width: 'auto', minWidth: 80, textAlign: 'center' }}
+              style={{ fontSize: '1.25rem', padding: '0.625rem 0.75rem', width: 80, textAlign: 'center' }}
             >
-              {minutos.map(m => <option key={m} value={m}>{String(m).padStart(2, '0')}</option>)}
+              {minutos.map(m => <option key={m} value={m}>{m}</option>)}
             </select>
             {/* AM/PM */}
-            <div style={{ display: 'flex', gap: '0.375rem' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
               <button
                 type="button"
-                onClick={() => setAmpm('AM')}
+                onClick={() => setPeriodo('AM')}
                 disabled={saving}
                 style={{
-                  padding: '0.625rem 1rem', borderRadius: 10,
-                  background: ampm === 'AM' ? AZUL : '#F0F2F4',
-                  color: ampm === 'AM' ? '#FFFFFF' : '#000000',
-                  border: ampm === 'AM' ? 'none' : '1px solid #D0D3D6',
-                  fontWeight: 700, fontSize: '0.875rem', cursor: 'pointer',
+                  padding: '0.375rem 0.875rem', borderRadius: 8,
+                  background: periodo === 'AM' ? `${AZUL}` : '#F0F2F4',
+                  color: periodo === 'AM' ? '#FFFFFF' : '#000000',
+                  border: `1.5px solid ${periodo === 'AM' ? AZUL : '#D0D3D6'}`,
+                  fontWeight: 700, fontSize: '0.8125rem', cursor: 'pointer',
                   transition: 'all 0.2s',
                 }}
               >
@@ -195,14 +203,14 @@ export function HorarioView() {
               </button>
               <button
                 type="button"
-                onClick={() => setAmpm('PM')}
+                onClick={() => setPeriodo('PM')}
                 disabled={saving}
                 style={{
-                  padding: '0.625rem 1rem', borderRadius: 10,
-                  background: ampm === 'PM' ? AZUL : '#F0F2F4',
-                  color: ampm === 'PM' ? '#FFFFFF' : '#000000',
-                  border: ampm === 'PM' ? 'none' : '1px solid #D0D3D6',
-                  fontWeight: 700, fontSize: '0.875rem', cursor: 'pointer',
+                  padding: '0.375rem 0.875rem', borderRadius: 8,
+                  background: periodo === 'PM' ? `${AZUL}` : '#F0F2F4',
+                  color: periodo === 'PM' ? '#FFFFFF' : '#000000',
+                  border: `1.5px solid ${periodo === 'PM' ? AZUL : '#D0D3D6'}`,
+                  fontWeight: 700, fontSize: '0.8125rem', cursor: 'pointer',
                   transition: 'all 0.2s',
                 }}
               >
@@ -210,14 +218,8 @@ export function HorarioView() {
               </button>
             </div>
           </div>
-          {/* Vista previa de la hora seleccionada */}
-          <div style={{ fontSize: '0.8125rem', color: AZUL, marginTop: '0.5rem', fontWeight: 600 }}>
-            Hora seleccionada: {String(hora12).padStart(2, '0')}:{String(minuto).padStart(2, '0')} {ampm}
-            {' '}
-            ({to24h(hora12, minuto, ampm)} en formato 24h)
-          </div>
-          <div style={{ fontSize: '0.75rem', color: GRIS, marginTop: '0.25rem' }}>
-            Hora a la que se considera el inicio oficial de clases
+          <div style={{ fontSize: '0.75rem', color: GRIS, marginTop: '0.5rem' }}>
+            Hora configurada: <strong style={{ color: '#000000' }}>{horaConfigStr}</strong> (formato 24h: {hora24Actual})
           </div>
         </div>
 
@@ -234,12 +236,12 @@ export function HorarioView() {
             <input
               type="number"
               className="input-glass"
-              value={config?.tolerancia_min ?? 15}
-              onChange={(e) => setConfig(config ? { ...config, tolerancia_min: parseInt(e.target.value) || 0 } : null)}
+              value={config.tolerancia_min}
+              onChange={(e) => setConfig({ ...config, tolerancia_min: parseInt(e.target.value) || 0 })}
               disabled={saving}
               min={0}
               max={120}
-              style={{ fontSize: '1.25rem', padding: '0.625rem 0.875rem', width: 100 }}
+              style={{ fontSize: '1.25rem', padding: '0.625rem 1rem', width: 100 }}
             />
             <span style={{ fontSize: '0.875rem', color: GRIS, fontWeight: 500 }}>minutos</span>
           </div>
@@ -257,17 +259,17 @@ export function HorarioView() {
             <Info size={16} style={{ color: AZUL }} />
             <span style={{ fontSize: '0.8125rem', fontWeight: 700, color: '#000000' }}>Cómo funciona</span>
           </div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.625rem' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.8125rem' }}>
-              <span className="badge badge-puntual" style={{ minWidth: 70, textAlign: 'center' }}>PUNTUAL</span>
+              <span className="badge badge-puntual" style={{ minWidth: 80, textAlign: 'center' }}>PUNTUAL</span>
               <span style={{ color: '#000000' }}>
-                Entrada antes de las <strong>{horaLimite12}</strong> (hora + {tolerancia} min de tolerancia)
+                Entrada antes de las <strong>{horaLimite12}</strong> ({horaConfigStr} + {config.tolerancia_min} min)
               </span>
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.8125rem' }}>
-              <span className="badge badge-tardia" style={{ minWidth: 70, textAlign: 'center' }}>TARDÍA</span>
+              <span className="badge badge-tardia" style={{ minWidth: 80, textAlign: 'center' }}>TARDÍA</span>
               <span style={{ color: '#000000' }}>
-                Entrada después de las <strong>{horaLimite12}</strong> → se marca en amarillo
+                Entrada después de las <strong>{horaLimite12}</strong> → badge amarillo
               </span>
             </div>
           </div>

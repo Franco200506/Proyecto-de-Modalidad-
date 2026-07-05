@@ -1,10 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { db } from '@/lib/db'
-import { requireRole } from '@/lib/auth'
+import { requireAuth, requireRole } from '@/lib/auth'
 
 // GET /api/horario — obtiene la configuración de horario activa
 export async function GET(req: NextRequest) {
-  const auth = requireRole(req)
+  const auth = requireAuth(req)
   if ('error' in auth) return auth.error
 
   try {
@@ -13,14 +13,9 @@ export async function GET(req: NextRequest) {
       orderBy: { actualizado_en: 'desc' },
     })
 
-    // Si no existe, crear una con valores por defecto
     if (!config) {
       config = await db.horarioConfig.create({
-        data: {
-          hora_entrada: '07:00',
-          tolerancia_min: 15,
-          activo: true,
-        },
+        data: { hora_entrada: '07:00', tolerancia_min: 15, activo: true },
       })
     }
 
@@ -54,7 +49,6 @@ export async function PUT(req: NextRequest) {
       )
     }
 
-    // Buscar config existente
     let config = await db.horarioConfig.findFirst({ where: { activo: true } })
 
     if (config) {
@@ -76,8 +70,12 @@ export async function PUT(req: NextRequest) {
 }
 
 /**
- * Helper: Determina si una entrada es puntual o tardía basándose en la config de horario.
- * Retorna 'puntual' o 'tardia'.
+ * Helper: Determina si una entrada es puntual o tardía.
+ * Lógica: Si la hora actual es DESPUÉS de (hora_entrada + tolerancia), es TARDÍA.
+ * Ej: hora_entrada=07:00, tolerancia=15 → límite 07:15.
+ *     Entrada a las 07:10 → PUNTUAL
+ *     Entrada a las 07:20 → TARDÍA
+ *     Entrada a las 02:00 AM → PUNTUAL (llegó antes de la hora de entrada)
  */
 export async function evaluarPuntualidad(fechaHora: Date): Promise<string> {
   try {
@@ -92,7 +90,7 @@ export async function evaluarPuntualidad(fechaHora: Date): Promise<string> {
     const horaEntrada = parseInt(horaStr)
     const minEntrada = parseInt(minStr)
 
-    // Crear fecha de hoy con la hora de entrada configurada
+    // Crear fecha con la hora de entrada configurada para HOY
     const fechaEntradaOficial = new Date(fechaHora)
     fechaEntradaOficial.setHours(horaEntrada, minEntrada, 0, 0)
 
@@ -100,7 +98,7 @@ export async function evaluarPuntualidad(fechaHora: Date): Promise<string> {
     const limiteTardia = new Date(fechaEntradaOficial)
     limiteTardia.setMinutes(limiteTardia.getMinutes() + config.tolerancia_min)
 
-    // Si el registro es después del límite, es tardía
+    // Si el registro es DESPUÉS del límite, es tardía
     if (fechaHora > limiteTardia) {
       return 'tardia'
     }
@@ -108,6 +106,6 @@ export async function evaluarPuntualidad(fechaHora: Date): Promise<string> {
     return 'puntual'
   } catch (err) {
     console.error('[evaluarPuntualidad]', err)
-    return 'puntual' // en caso de error, asumir puntual
+    return 'puntual'
   }
 }
