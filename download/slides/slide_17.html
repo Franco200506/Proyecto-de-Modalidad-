@@ -2,260 +2,236 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<title>Gestión de Guardias y Trabajadores</title>
-<link rel="stylesheet" href="global.css">
+<title>Solución Aplicada</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<link rel="stylesheet" href="global.css">
 <style>
   .slide {
-    width: 1280px; height: 720px;
+    width: 1280px;
+    height: 720px;
     overflow: hidden;
+    padding: 44px 64px 56px 80px;
     background: #FFFFFF;
-    font-family: 'Inter', sans-serif;
-    color: #000000;
     position: relative;
   }
-  .top-bar {
-    position: absolute; top:0; left:0; right:0; height:6px;
-    background: linear-gradient(90deg, #009DD5 65%, #5AB24B 35%);
+  .ribbon-green {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 8px;
+    height: 100%;
+    background: #5AB24B;
   }
-  .kpi {
-    background: #FFFFFF;
-    border-radius: 14px;
-    border: 1px solid #E0E2E5;
-    box-shadow: 0 4px 14px rgba(0,0,0,0.05);
-    padding: 14px 18px;
-    position: relative;
-    overflow: hidden;
-  }
-  .kpi::before {
-    content:''; position:absolute; left:0; top:0; bottom:0; width:4px;
-  }
-  .kpi.k-blue::before { background:#009DD5; }
-  .kpi.k-green::before { background:#5AB24B; }
-  .kpi.k-gray::before { background:#706F6F; }
-  .kpi.k-orange::before { background:#F39C12; }
-  .kpi-num { font-size: 36px; font-weight: 800; line-height: 1; letter-spacing: -0.02em; }
-  .kpi-num.k-blue { color:#009DD5; }
-  .kpi-num.k-green { color:#5AB24B; }
-  .kpi-num.k-gray { color:#706F6F; }
-  .kpi-num.k-orange { color:#F39C12; }
-  .kpi-label { font-size: 12px; color:#706F6F; letter-spacing:0.06em; text-transform:uppercase; margin-top:6px; }
-  .feature-card {
-    background: #F5F7FA;
-    border-radius: 14px;
-    padding: 18px 20px;
-    border: 1px solid #E0E2E5;
-  }
-  .feat-item {
-    display:flex; align-items:center; gap:10px;
-    padding: 6px 0;
-    font-size: 14px; color:#1F2937; line-height:1.4;
-  }
-  .feat-item .ico {
-    width:24px; height:24px; border-radius:6px;
-    display:flex; align-items:center; justify-content:center;
-    background: rgba(0,157,213,0.12); color:#009DD5; flex-shrink:0;
-  }
-  .feat-item.acc .ico { background: rgba(90,178,75,0.14); color:#5AB24B; }
-  .data-table {
-    width: 100%;
-    border-collapse: separate;
-    border-spacing: 0;
-    font-size: 13px;
-  }
-  .data-table thead th {
-    background: #009DD5;
-    color: #ffffff;
-    font-weight: 600;
-    text-align: left;
-    padding: 11px 14px;
-    letter-spacing: 0.04em;
+  .eyebrow-green {
     font-size: 12px;
+    font-weight: 700;
+    color: #5AB24B;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    margin-bottom: 6px;
+  }
+  .slide-title {
+    font-size: 28px;
+    font-weight: 800;
+    color: #1A1F26;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    margin-bottom: 24px;
+    max-width: 1000px;
+  }
+  .three-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 24px;
+  }
+  .fix-card {
+    background: #FAFBFC;
+    border: 1px solid #D0D5DA;
+    border-left: 4px solid #009DD5;
+    border-radius: 12px;
+    padding: 22px 22px 20px 22px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .fix-card .num {
+    font-family: 'Inter', sans-serif;
+    font-size: 88px;
+    font-weight: 900;
+    color: #009DD5;
+    line-height: 0.85;
+    letter-spacing: -0.04em;
+    margin-bottom: 6px;
+  }
+  .fix-card .num-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+  .layer-tag {
+    font-size: 10px;
+    font-weight: 700;
+    color: #009DD5;
+    background: #E6F4FA;
+    padding: 4px 10px;
+    border-radius: 999px;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
   }
-  .data-table thead th:first-child { border-top-left-radius: 10px; }
-  .data-table thead th:last-child { border-top-right-radius: 10px; }
-  .data-table tbody td {
-    padding: 13px 14px;
-    border-bottom: 1px solid #E0E2E5;
-    color:#1F2937;
-    vertical-align: middle;
+  .fix-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1A1F26;
+    line-height: 1.3;
+    margin-bottom: 10px;
+    letter-spacing: -0.005em;
   }
-  .data-table tbody tr:nth-child(even) td { background:#F9FAFB; }
-  .data-table tbody tr:last-child td { border-bottom: none; }
-  .pill {
-    display:inline-flex; align-items:center; gap:6px;
-    padding: 3px 10px; border-radius: 9999px;
-    font-size: 11px; font-weight:600;
-  }
-  .pill-guardia { background: rgba(90,178,75,0.14); color:#3F8A33; }
-  .pill-admin { background: rgba(0,157,213,0.14); color:#007BA8; }
-  .pill-active { background: rgba(90,178,75,0.14); color:#3F8A33; }
-  .pill-active::before {
-    content:''; width:6px; height:6px; border-radius:50%; background:#5AB24B;
-  }
-  .export-card {
-    display:flex; align-items:center; gap:10px;
-    padding: 10px 14px;
-    border-radius: 12px;
-    border: 1px solid #E0E2E5;
-    background:#FFFFFF;
+  .fix-desc {
     font-size: 13px;
-    flex:1;
+    line-height: 1.55;
+    color: #4A5560;
   }
-  .export-card .ic {
-    width: 30px; height: 30px; border-radius: 8px;
-    display:flex; align-items:center; justify-content:center;
+  .fix-card .icon-deco {
+    position: absolute;
+    bottom: -10px;
+    right: -8px;
+    font-size: 70px;
+    color: rgba(0,157,213,0.07);
+    pointer-events: none;
   }
+  .result-banner {
+    background: linear-gradient(90deg, #5AB24B 0%, #3F8A33 100%);
+    color: #FFFFFF;
+    border-radius: 12px;
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    box-shadow: 0 4px 14px rgba(90,178,75,0.18);
+  }
+  .result-banner .material-icons {
+    font-size: 32px;
+    color: #FFFFFF;
+    flex-shrink: 0;
+  }
+  .result-banner .label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #D8EFD0;
+    margin-bottom: 2px;
+  }
+  .result-banner .body {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.45;
+  }
+  .result-banner .body strong { font-weight: 700; }
+  .result-banner .stats {
+    display: flex;
+    gap: 22px;
+    margin-left: auto;
+    padding-left: 20px;
+    border-left: 1px solid rgba(255,255,255,0.25);
+  }
+  .result-banner .stats .s-num {
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1;
+  }
+  .result-banner .stats .s-lbl {
+    font-size: 10px;
+    color: #D8EFD0;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-top: 3px;
+  }
+  .step-arrow {
+    position: absolute;
+    top: 50%;
+    right: -16px;
+    transform: translateY(-50%);
+    z-index: 2;
+    width: 24px;
+    height: 24px;
+    background: #FFFFFF;
+    border: 1px solid #D0D5DA;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #009DD5;
+  }
+  .step-arrow .material-icons { font-size: 14px; }
 </style>
 </head>
 <body>
 <div class="slide">
-  <div class="top-bar" data-decor></div>
+  <div class="ribbon-green" data-decor aria-hidden="true"></div>
 
-  <!-- Header -->
-  <div class="absolute top-0 left-0 right-0 px-16 pt-9">
-    <div class="flex items-center justify-between">
-      <div class="flex items-center gap-3">
-        <span class="material-icons" style="color:#009DD5;font-size:26px;">manage_accounts</span>
-        <span style="font-size:13px;letter-spacing:0.18em;text-transform:uppercase;color:#706F6F;">Seguridad · Sección 03</span>
-      </div>
-      <span style="font-size:13px;color:#706F6F;">17 / 20</span>
-    </div>
-    <div class="mt-3">
-      <h1 style="font-size:32px;font-weight:800;color:#009DD5;line-height:1.1;letter-spacing:-0.01em;">Gestión de Guardias y Trabajadores</h1>
-      <p style="font-size:15px;color:#706F6F;margin-top:4px;">CRUD completo de usuarios con roles diferenciados y exportación de reportes de personal</p>
-    </div>
-  </div>
+  <div class="eyebrow-green">Solución aplicada</div>
+  <h1 class="slide-title">3 niveles de fix para robustez total</h1>
 
-  <!-- KPI row -->
-  <div class="absolute" style="left:64px; right:64px; top:165px;">
-    <div class="grid grid-cols-4 gap-4">
-      <div class="kpi k-blue">
-        <div class="flex items-center justify-between">
-          <div>
-            <div class="kpi-num k-blue">2</div>
-            <div class="kpi-label">Total usuarios</div>
-          </div>
-          <span class="material-icons" style="color:#009DD5;opacity:0.85;font-size:30px;">groups</span>
-        </div>
+  <div class="three-grid">
+    <!-- Card 1 -->
+    <div class="fix-card">
+      <i class="material-icons icon-deco" data-decor aria-hidden="true">code</i>
+      <div class="num-row">
+        <div class="num">1</div>
+        <span class="layer-tag">Código</span>
       </div>
-      <div class="kpi k-green">
-        <div class="flex items-center justify-between">
-          <div>
-            <div class="kpi-num k-green">1</div>
-            <div class="kpi-label">Guardias</div>
-          </div>
-          <span class="material-icons" style="color:#5AB24B;opacity:0.85;font-size:30px;">security</span>
-        </div>
+      <div class="fix-title">evaluarPuntualidad() reescrita</div>
+      <p class="fix-desc">Usa <strong>Intl.DateTimeFormat</strong> con timeZone <em>America/Guatemala</em>. Construye timestamp UTC explícito sumando +6h. Robusto a cualquier TZ del proceso.</p>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="fix-card">
+      <i class="material-icons icon-deco" data-decor aria-hidden="true">settings</i>
+      <div class="num-row">
+        <div class="num">2</div>
+        <span class="layer-tag">Config</span>
       </div>
-      <div class="kpi k-blue">
-        <div class="flex items-center justify-between">
-          <div>
-            <div class="kpi-num k-blue">1</div>
-            <div class="kpi-label">Admins</div>
-          </div>
-          <span class="material-icons" style="color:#009DD5;opacity:0.85;font-size:30px;">admin_panel_settings</span>
-        </div>
+      <div class="fix-title">process.env.TZ en next.config.ts</div>
+      <p class="fix-desc">Fuerza que todo el proceso Node use hora de Guatemala. Aplica a logs, fechas y cualquier cálculo futuro.</p>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="fix-card">
+      <i class="material-icons icon-deco" data-decor aria-hidden="true">env_variable</i>
+      <div class="num-row">
+        <div class="num">3</div>
+        <span class="layer-tag">Entorno</span>
       </div>
-      <div class="kpi k-orange">
-        <div class="flex items-center justify-between">
-          <div>
-            <div class="kpi-num k-orange">2</div>
-            <div class="kpi-label">Activos</div>
-          </div>
-          <span class="material-icons" style="color:#F39C12;opacity:0.85;font-size:30px;">verified</span>
-        </div>
-      </div>
+      <div class="fix-title">TZ=America/Guatemala en .env</div>
+      <p class="fix-desc">Disponible desde el arranque del proceso. Cubre scripts fuera de Next.js (diagnóstico, reparación).</p>
     </div>
   </div>
 
-  <!-- Two columns: features + table -->
-  <div class="absolute" style="left:64px; right:64px; top:295px; bottom:54px;">
-    <div class="grid grid-cols-12 gap-5 h-full">
-      <!-- Features -->
-      <div class="col-span-6 feature-card">
-        <div class="flex items-center gap-2 mb-2">
-          <span class="material-icons" style="color:#5AB24B;font-size:20px;">checklist</span>
-          <h2 style="font-size:16px;font-weight:700;color:#1F2937;">Funcionalidades del módulo</h2>
-        </div>
-        <div class="feat-item"><span class="ico"><span class="material-icons" style="font-size:16px;">build</span></span><span>CRUD completo de usuarios</span></div>
-        <div class="feat-item acc"><span class="ico"><span class="material-icons" style="font-size:16px;">person_add</span></span><span>Crear, editar, eliminar guardias y admins</span></div>
-        <div class="feat-item"><span class="ico"><span class="material-icons" style="font-size:16px;">badge</span></span><span>Asignar rol y estado a cada usuario</span></div>
-        <div class="feat-item acc"><span class="ico"><span class="material-icons" style="font-size:16px;">password</span></span><span>Cambiar contraseñas de usuarios existentes</span></div>
-
-        <div class="mt-3 pt-3 border-t border-gray-200">
-          <div style="font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#706F6F;margin-bottom:8px;">Reportes de personal</div>
-          <div class="flex gap-3">
-            <div class="export-card">
-              <div class="ic" style="background:rgba(90,178,75,0.14);"><span class="material-icons" style="font-size:18px;color:#5AB24B;">table_chart</span></div>
-              <div>
-                <div style="font-weight:600;">Excel</div>
-                <div style="font-size:11px;color:#706F6F;">.xlsx</div>
-              </div>
-            </div>
-            <div class="export-card">
-              <div class="ic" style="background:rgba(0,157,213,0.14);"><span class="material-icons" style="font-size:18px;color:#009DD5;">description</span></div>
-              <div>
-                <div style="font-weight:600;">Word</div>
-                <div style="font-size:11px;color:#706F6F;">.docx</div>
-              </div>
-            </div>
-          </div>
-        </div>
+  <div class="result-banner">
+    <i class="material-icons">check_circle</i>
+    <div>
+      <div class="label">Resultado</div>
+      <div class="body"><strong>120 registros históricos reparados</strong> · End-to-end verificado · Casos borde OK (límite, ±1 min)</div>
+    </div>
+    <div class="stats">
+      <div>
+        <div class="s-num">120</div>
+        <div class="s-lbl">Reparados</div>
       </div>
-
-      <!-- Table -->
-      <div class="col-span-6 flex flex-col">
-        <div class="flex items-center gap-2 mb-2">
-          <span class="material-icons" style="color:#009DD5;font-size:20px;">table_rows</span>
-          <h2 style="font-size:16px;font-weight:700;color:#1F2937;">Usuarios del sistema</h2>
-          <span class="badge badge-primary ml-auto">2 registros</span>
-        </div>
-        <div style="border:1px solid #E0E2E5; border-radius:12px; overflow:hidden;">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>Usuario</th>
-                <th>Nombre</th>
-                <th>Rol</th>
-                <th>Estado</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td style="font-family:'Inter',monospace;font-weight:600;color:#009DD5;">jose.cordonero</td>
-                <td>José Manolo Cordonero Flores</td>
-                <td><span class="pill pill-guardia"><span class="material-icons" style="font-size:11px;">security</span>guardia</span></td>
-                <td><span class="pill pill-active">activo</span></td>
-              </tr>
-              <tr>
-                <td style="font-family:'Inter',monospace;font-weight:600;color:#009DD5;">admin</td>
-                <td>Administrador General</td>
-                <td><span class="pill pill-admin"><span class="material-icons" style="font-size:11px;">admin_panel_settings</span>admin</span></td>
-                <td><span class="pill pill-active">activo</span></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="mt-3 flex items-center gap-2 px-3 py-2 rounded-lg" style="background:#E8F5E8;border:1px solid rgba(90,178,75,0.3);">
-          <span class="material-icons" style="font-size:18px;color:#5AB24B;">info</span>
-          <p style="font-size:12px;color:#3F8A33;line-height:1.4;">Cualquier usuario creado desde este módulo puede iniciar sesión inmediatamente con el rol asignado.</p>
-        </div>
+      <div>
+        <div class="s-num">OK</div>
+        <div class="s-lbl">Bordes</div>
       </div>
     </div>
   </div>
 
-  <!-- Footer -->
-  <div class="absolute bottom-3 left-16 right-16 flex items-center justify-between" style="font-size:12px;color:#706F6F;">
-    <span>Sistema de Control de Asistencia Estudiantil QR</span>
-    <span>Franco · Enero – Junio 2026</span>
-  </div>
+  <div class="page-num">17</div>
+  <div class="brand-mark">Sistema de Asistencia QR</div>
 </div>
-
-<aside data-notes class="hidden">
-Desde el módulo de Gestión de Guardias el administrador mantiene el control total de quienes operan el sistema. Las cuatro KPIs resumen de un vistazo el estado del personal: dos usuarios totales, un guardia operativo, un administrador y ambos activos. El CRUD permite crear nuevas cuentas, editar datos, asignar rol y estado, e incluso cambiar contraseñas cuando sea necesario. Como complemento, se exportan reportes de personal en Word y Excel con la misma identidad corporativa del resto del sistema. La tabla inferior muestra las cuentas de prueba disponibles para la demostración: jose.cordonero como guardia y admin como administrador general, ambos con estado activo.
-</aside>
 </body>
 </html>

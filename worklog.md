@@ -55,3 +55,81 @@ Stage Summary:
 - 12 capítulos, ~35-45 páginas estimadas, 593 elementos en el cuerpo
 - Cubre: stack tecnológico, modelo de datos, endpoints, flujos, bug de TZ y fix, snippets de código, pruebas, lecciones aprendidas
 - Estilo académico: Times New Roman, B/N puro, three-line tables, portada con tabla de metadatos
+
+---
+Task ID: ppt-render-group-1
+Agent: ppt-expert
+Task: Render slides 0-6 of Sistema Asistencia QR deck
+
+Work Log:
+- Read slides_brief.json and global.css
+- Wrote 7 HTML slides (slide_01 to slide_07)
+- slide_01: Portada full-bleed azul con eyebrow UNA-RMA, título display 64px, metadatos (Proyecto/Stack/Fecha) e ícono QR decorativo
+- slide_02: Resumen ejecutivo con párrafo justificado + 4 stat-blocks 2x2 (47/959/14/4) y footer verde de bug resuelto
+- slide_03: Section divider 01 con número 200px, eyebrow 'SECCIÓN 01 DE 05', título 'Contexto y Objetivos' y línea verde decorativa
+- slide_04: Comparación Antes vs Ahora en dos cards (warning/success) con 4 bullets cada una e íconos close/check
+- slide_05: Bento grid 3x3 con 7 objetivos numerados, íconos circulares y slot 8 decorativo con número '7'
+- slide_06: Section divider 02 con título 'Stack Tecnológico y Arquitectura' y subtítulo en #B8E0F0
+- slide_07: Tabla compacta de 12 tecnologías (4 columnas: Tecnología/Versión/Propósito/Justificación) con header azul y filas alternadas
+
+Stage Summary:
+- 7 slides rendered to /home/z/my-project/download/slides/
+
+---
+Task ID: ppt-render-group-3
+Agent: ppt-expert
+Task: Render slides 14-19 of Sistema Asistencia QR deck
+
+Work Log:
+- Read slides_brief.json and global.css
+- Wrote 6 HTML slides (slide_15 to slide_20)
+- slide_15: Section divider 04 "Bug Crítico de Zona Horaria" con línea decorativa y eyebrow en naranja #F5A623 sobre gradiente azul oscuro
+- slide_16: Diagnóstico del bug con dos columnas — síntomas (rojo) y causa raíz (card oscuro con bloque de código que documenta el desplazamiento UTC−6)
+- slide_17: Tres cards azules con números 1/2/3 para los fixes (evaluarPuntualidad, next.config.ts, .env) y banner verde de resultado con 120 registros reparados
+- slide_18: Tabla de 7 casos de prueba (todos PASS) en 5 columnas + stats 529/120/409 + card end-to-end HTTP 201
+- slide_19: Dos columnas (azul Lecciones Técnicas / verde Recomendaciones Producción) con bullets iconográficos y metadatos
+- slide_20: Cierre full-bleed verde con ícono verified, título centrado y tres bloques de footer (institución, stack, hallazgo TZ)
+
+Stage Summary:
+- 6 slides rendered to /home/z/my-project/download/slides/
+
+---
+Task ID: ppt-render-group-2
+Agent: ppt-expert
+Task: Render slides 7-13 of Sistema Asistencia QR deck
+
+Work Log:
+- Read slides_brief.json and global.css
+- Wrote 7 HTML slides (slide_08 to slide_14)
+- slide_08: Arquitectura en grid 70/30 con imagen diagrama_arquitectura.png y 4 layer-cards (Cliente azul / API verde / Datos gris / WebSocket naranja) con borde izquierdo de color
+- slide_09: Modelo de Datos con ribbon verde, imagen diagrama_er.png (60%) y 4 mini-cards por tabla (Usuario/Estudiante/Asistencia/HorarioConfig) con íconos circulares verdes
+- slide_10: Section divider 03 "Funcionalidades Principales" con número 200px fantasma, eyebrow #4DBBE5 y línea decorativa verde #5AB24B
+- slide_11: Tabla compacta de 12 endpoints en grid 10/38/18/34 con badges de método coloreados (GET verde, POST azul, PUT naranja, DELETE rojo) y filas alternadas #FAFBFC
+- slide_12: Flujo QR en grid 65/35 con imagen diagrama_flujo_qr.png (560px) y 4 phase-cards con número de rango grande (1–3 / 4–6 / 7–10 / 11–14) en color por fase
+- slide_13: Roles y Permisos en grid 55/45 con imagen diagrama_roles.png y 2 cards grandes (ADMIN azul con admin_panel_settings / GUARDIA verde con security) con bullets check_circle
+- slide_14: Sistema de Puntualidad vertical con párrafo resaltado, 3 stat-blocks (07:00 AM / +15 min / 07:15 AM) y 2 outcome-cards PUNTUAL/TARDÍA con badges
+
+Stage Summary:
+- 7 slides rendered to /home/z/my-project/download/slides/
+
+---
+Task ID: pptx-presentation
+Agent: Super Z (main)
+Task: Convertir el contenido del Word en una presentación PowerPoint con los mismos diagramas y datos.
+
+Work Log:
+- Cargado el skill pptx y leída la guía de creación HTML→PPTX
+- Creado /home/z/my-project/download/slides/ con global.css (paleta corporativa Azul/Verde) y slides_brief.json (20 slides)
+- Despachados 3 subagentes ppt-expert en paralelo (grupos: 0-6, 7-13, 14-19) para renderizar las 20 slides HTML
+- Los 3 subagentes completaron exitosamente: 20 archivos slide_NN.html generados
+- Ejecutado batch_html2pptx.js para convertir HTML → PPTX (resolvió 20 slides con playwright)
+- Warnings cosméticos de BOUNDS en algunas slides (sin afectar al contenido principal)
+
+Stage Summary:
+- Presentación generada: /home/z/my-project/download/Presentacion_Sistema_Asistencia_QR.pptx (9.5 MB)
+- 20 slides cubriendo: portada, resumen, 5 secciones (Contexto, Tecnología, Funcionalidades, Bug+Fix, Conclusiones), cierre
+- 4 diagramas embebidos (arquitectura, ER, flujo QR, roles)
+- Estilo corporativo: paleta Azul #009DD5 + Verde #5AB24B, tipografía Inter
+- Ambos entregables ahora disponibles:
+  • Word: Documentacion_Sistema_Asistencia_QR.docx (510 KB, 12 capítulos, ~40 páginas)
+  • PPT:  Presentacion_Sistema_Asistencia_QR.pptx (9.5 MB, 20 slides)

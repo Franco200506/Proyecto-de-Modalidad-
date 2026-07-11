@@ -2,152 +2,96 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<title>6 Plantillas de Credencial</title>
-<link rel="stylesheet" href="global.css">
+<title>Sección 3 — Funcionalidades Principales</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<link rel="stylesheet" href="global.css">
 <style>
-  body { margin: 0; font-family: 'Inter', sans-serif; }
-  .tpl-card { border-radius: 14px; overflow: hidden; border: 1px solid #E0E2E5; background: white; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
-  .preview { height: 110px; position: relative; overflow: hidden; }
-  .preview-label { position: absolute; top: 8px; left: 10px; font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; }
+  body { font-family: 'Inter', sans-serif; }
+  .slide-section {
+    width: 1280px; height: 720px; overflow: hidden;
+    background: linear-gradient(135deg, #007BA8 0%, #005C7F 100%);
+    color: #FFFFFF; position: relative; box-sizing: border-box;
+  }
+  .ghost-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+    background-size: 64px 64px;
+    pointer-events: none;
+  }
+  .ghost-circle-1 {
+    position: absolute; top: -180px; left: -160px;
+    width: 480px; height: 480px; border-radius: 50%;
+    background: rgba(255,255,255,0.06);
+  }
+  .ghost-circle-2 {
+    position: absolute; bottom: -200px; right: -180px;
+    width: 540px; height: 540px; border-radius: 50%;
+    background: rgba(90,178,75,0.18);
+  }
+  .section-num-bg {
+    position: absolute;
+    left: 60px; top: 50%; transform: translateY(-50%);
+    font-size: 200px; font-weight: 900; line-height: 1;
+    color: #4DBBE5; opacity: 0.6;
+    letter-spacing: -0.04em;
+    user-select: none;
+  }
+  .section-counter {
+    position: absolute; top: 48px; right: 64px;
+    display: flex; align-items: center; gap: 10px;
+    color: rgba(255,255,255,0.75); font-size: 12px;
+    letter-spacing: 0.18em; font-weight: 600;
+  }
+  .brand-tag {
+    position: absolute; top: 48px; left: 64px;
+    display: flex; align-items: center; gap: 8px;
+    color: rgba(255,255,255,0.85); font-size: 12px;
+    letter-spacing: 0.14em; font-weight: 600; text-transform: uppercase;
+  }
 </style>
 </head>
 <body>
-<div class="slide flex flex-col" style="padding: 56px 64px 48px;">
-  <div class="accent-bar"></div>
+<div class="slide-section">
+  <div class="ghost-grid" data-decor></div>
+  <div class="ghost-circle-1" data-decor aria-hidden="true"></div>
+  <div class="ghost-circle-2" data-decor aria-hidden="true"></div>
 
-  <!-- Header -->
-  <div class="flex items-end justify-between mb-6">
-    <div>
-      <div class="flex items-center gap-3 mb-2">
-        <span class="badge badge-primary">Vista Administrador</span>
-        <span style="font-size:12px;color:#706F6F;">Credenciales / Plantillas</span>
-      </div>
-      <h1 style="font-size:32px;font-weight:700;color:#009DD5;letter-spacing:-0.01em;">Plantillas de Credencial</h1>
-    </div>
-    <div class="flex items-center gap-2 px-4 py-2 rounded-full" style="background:rgba(90,178,75,0.12);">
-      <span class="material-icons" style="font-size:18px;color:#5AB24B;">style</span>
-      <span style="font-size:13px;font-weight:600;color:#5AB24B;">6 diseños seleccionables</span>
-    </div>
+  <!-- Top left brand tag -->
+  <div class="brand-tag">
+    <span class="material-icons" style="font-size:16px; color:rgba(255,255,255,0.85);">dashboard</span>
+    <span>Sistema de Asistencia QR</span>
   </div>
 
-  <!-- 3x2 grid -->
-  <div class="grid grid-cols-3 gap-4">
-    <!-- 1. Minimalista -->
-    <div class="tpl-card">
-      <div class="preview" style="background:#FFFFFF;border-bottom:1px solid #E0E2E5;">
-        <div style="position:absolute;bottom:0;left:0;right:0;height:14px;background:#5AB24B;"></div>
-        <div style="position:absolute;top:14px;left:14px;width:50px;height:32px;background:#F5F7FA;border-radius:4px;"></div>
-        <div style="position:absolute;top:14px;right:14px;width:28px;height:28px;background:#1f2937;border-radius:4px;"></div>
-        <span class="preview-label" style="color:#706F6F;">01</span>
-      </div>
-      <div class="p-3.5 flex items-center gap-2.5">
-        <span class="material-icons" style="color:#009DD5;font-size:22px;">crop_landscape</span>
-        <div>
-          <div style="font-size:14px;font-weight:700;color:#1f2937;">Minimalista</div>
-          <div style="font-size:11px;color:#706F6F;">Fondo blanco + banda verde</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 2. Zona Verde -->
-    <div class="tpl-card">
-      <div class="preview" style="background:#FFFFFF;">
-        <div style="position:absolute;top:0;left:0;bottom:0;width:42%;background:#5AB24B;"></div>
-        <div style="position:absolute;top:18px;left:8%;width:42px;height:42px;border-radius:50%;background:#FFFFFF;border:2px solid white;"></div>
-        <div style="position:absolute;top:18px;right:14px;width:30px;height:30px;background:#1f2937;border-radius:4px;"></div>
-        <span class="preview-label" style="color:white;">02</span>
-      </div>
-      <div class="p-3.5 flex items-center gap-2.5">
-        <span class="material-icons" style="color:#5AB24B;font-size:22px;">circle</span>
-        <div>
-          <div style="font-size:14px;font-weight:700;color:#1f2937;">Zona Verde</div>
-          <div style="font-size:11px;color:#706F6F;">Zona verde + foto circular</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 3. Clásico -->
-    <div class="tpl-card">
-      <div class="preview" style="background:#FFFFFF;">
-        <div style="position:absolute;top:0;left:0;right:0;height:24px;background:#009DD5;"></div>
-        <div style="position:absolute;top:36px;left:14px;width:48px;height:36px;background:#F5F7FA;border-radius:4px;"></div>
-        <div style="position:absolute;top:36px;right:14px;width:28px;height:28px;background:#1f2937;border-radius:4px;"></div>
-        <span class="preview-label" style="color:white;top:6px;">03</span>
-      </div>
-      <div class="p-3.5 flex items-center gap-2.5">
-        <span class="material-icons" style="color:#009DD5;font-size:22px;">view_agenda</span>
-        <div>
-          <div style="font-size:14px;font-weight:700;color:#1f2937;">Clásico</div>
-          <div style="font-size:11px;color:#706F6F;">Banda azul superior</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 4. Moderno -->
-    <div class="tpl-card">
-      <div class="preview" style="background:linear-gradient(135deg,#1f2937,#374151);">
-        <div style="position:absolute;top:18px;left:14px;width:46px;height:36px;background:rgba(255,255,255,0.15);border-radius:4px;border:1px solid rgba(255,255,255,0.3);"></div>
-        <div style="position:absolute;top:18px;right:14px;width:28px;height:28px;background:#5AB24B;border-radius:4px;"></div>
-        <span class="preview-label" style="color:white;">04</span>
-      </div>
-      <div class="p-3.5 flex items-center gap-2.5">
-        <span class="material-icons" style="color:#1f2937;font-size:22px;">dark_mode</span>
-        <div>
-          <div style="font-size:14px;font-weight:700;color:#1f2937;">Moderno</div>
-          <div style="font-size:11px;color:#706F6F;">Fondo oscuro gradiente</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 5. Corporativo -->
-    <div class="tpl-card">
-      <div class="preview" style="background:#FFFFFF;">
-        <div style="position:absolute;top:0;left:0;bottom:0;width:50%;background:#5AB24B;"></div>
-        <div style="position:absolute;top:18px;left:14%;width:42px;height:32px;background:rgba(255,255,255,0.25);border-radius:4px;"></div>
-        <div style="position:absolute;top:18px;right:14px;width:28px;height:28px;background:#009DD5;border-radius:4px;"></div>
-        <span class="preview-label" style="color:white;">05</span>
-      </div>
-      <div class="p-3.5 flex items-center gap-2.5">
-        <span class="material-icons" style="color:#5AB24B;font-size:22px;">vertical_split</span>
-        <div>
-          <div style="font-size:14px;font-weight:700;color:#1f2937;">Corporativo</div>
-          <div style="font-size:11px;color:#706F6F;">Dividido verde / blanco</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 6. Diseño Propio -->
-    <div class="tpl-card" style="border:2px dashed #009DD5;">
-      <div class="preview" style="background:#F5F7FA;">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;">
-          <span class="material-icons" style="font-size:30px;color:#009DD5;">upload</span>
-          <span style="font-size:9px;font-weight:600;color:#009DD5;text-transform:uppercase;letter-spacing:0.06em;">Subir diseño</span>
-        </div>
-        <span class="preview-label" style="color:#009DD5;">06</span>
-      </div>
-      <div class="p-3.5 flex items-center gap-2.5">
-        <span class="material-icons" style="color:#009DD5;font-size:22px;">upload</span>
-        <div>
-          <div style="font-size:14px;font-weight:700;color:#009DD5;">Diseño Propio</div>
-          <div style="font-size:11px;color:#706F6F;">Subir imagen + QR personalizado</div>
-        </div>
-      </div>
-    </div>
+  <!-- Top right counter -->
+  <div class="section-counter">
+    <span class="material-icons" style="font-size:16px; color:rgba(255,255,255,0.75);">view_module</span>
+    <span>03 / 05</span>
   </div>
 
-  <!-- Bottom note -->
-  <div class="mt-5 flex items-center gap-3 px-4 py-2.5 rounded-lg" style="background:#E1F2F9;">
-    <span class="material-icons" style="color:#009DD5;font-size:20px;">info</span>
-    <span style="font-size:12px;color:#1f2937;">
-      Cada plantilla incluye el código QR del estudiante y se puede imprimir directamente o exportar. La última opción permite elegir dónde colocar el QR sobre un diseño institucional propio.
-    </span>
+  <!-- Big number on the left -->
+  <div class="section-num-bg" data-decor aria-hidden="true">03</div>
+
+  <!-- Right side content, vertically centered -->
+  <div style="position: absolute; right: 80px; top: 50%; transform: translateY(-50%); max-width: 720px;">
+    <div style="font-size: 13px; font-weight: 600; letter-spacing: 0.12em; color: #4DBBE5; text-transform: uppercase; margin-bottom: 14px;">
+      SECCIÓN 03 DE 05
+    </div>
+    <h1 style="font-size: 56px; font-weight: 800; line-height: 1.05; letter-spacing: -0.02em; color: #FFFFFF;">
+      Funcionalidades<br>Principales
+    </h1>
+    <p style="font-size: 20px; font-weight: 400; color: #B8E0F0; line-height: 1.45; margin-top: 18px; max-width: 620px;">
+      Endpoints, flujos, roles y sistema de puntualidad
+    </p>
+    <div style="margin-top: 22px; width: 80px; height: 4px; background: #5AB24B; border-radius: 2px;"></div>
+  </div>
+
+  <!-- Bottom right page number -->
+  <div style="position: absolute; bottom: 28px; right: 64px; font-size: 12px; color: rgba(255,255,255,0.55); letter-spacing: 0.12em;">
+    10 / 20
   </div>
 </div>
-
-<aside data-notes class="hidden">
-El sistema ofrece seis plantillas de credencial predefinidas para adaptarse a diferentes identidades institucionales. La primera, Minimalista, presenta un fondo blanco con una banda verde inferior. La segunda, Zona Verde, integra una zona verde lateral con foto circular del estudiante. La tercera, Clásico, lleva una banda azul superior con la información organizada debajo. La cuarta, Moderno, utiliza un fondo oscuro con gradiente para un look contemporáneo. La quinta, Corporativo, divide la credencial en verde y blanco. La sexta y más flexible, Diseño Propio, permite al administrador subir su propia imagen institucional y elegir la posición del código QR. Todas las plantillas se imprimen en alta calidad e incluyen carnet, nombre, carrera y foto del estudiante.
-</aside>
 </body>
 </html>

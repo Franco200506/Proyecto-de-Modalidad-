@@ -2,140 +2,159 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<title>Sección: Vistas del Administrador</title>
+<title>Stack Tecnológico</title>
+<link rel="stylesheet" href="global.css">
 <script src="https://cdn.tailwindcss.com"></script>
 <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-<link rel="stylesheet" href="global.css">
 <style>
-  body { font-family: 'Inter', sans-serif; }
-  .slide-section {
-    width: 1280px; height: 720px; overflow: hidden;
-    background: linear-gradient(135deg, #009DD5 0%, #007BA8 100%);
+  .h-title { font-size: 28px; font-weight: 800; color: #1A1F26; line-height: 1.2; letter-spacing: -0.01em; }
+  .stack-grid {
+    display: grid;
+    grid-template-columns: 35% 12% 35% 18%;
+    border: 1px solid #D0D5DA;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .stack-header {
+    background: #009DD5;
     color: #FFFFFF;
-    position: relative; box-sizing: border-box;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 12px 14px;
   }
-  .green-band-bottom {
-    position: absolute; bottom: 0; left: 0; right: 0;
-    height: 6px; background: #5AB24B;
+  .stack-cell {
+    padding: 9px 14px;
+    font-size: 12px;
+    color: #1A1F26;
+    border-bottom: 1px solid #E6EAEE;
+    border-right: 1px solid #E6EAEE;
+    line-height: 1.35;
+    display: flex;
+    align-items: center;
   }
-  .ghost-grid {
-    position: absolute; inset: 0;
-    background-image:
-      linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
-    background-size: 64px 64px;
-    pointer-events: none;
-  }
-  .ghost-circle-1 {
-    position: absolute; top: -180px; left: -160px;
-    width: 480px; height: 480px; border-radius: 50%;
-    background: rgba(255,255,255,0.06);
-  }
-  .ghost-circle-2 {
-    position: absolute; bottom: -200px; right: -180px;
-    width: 540px; height: 540px; border-radius: 50%;
-    background: rgba(90,178,75,0.18);
-  }
-  .pill {
-    display: inline-flex; align-items: center; gap: 10px;
-    padding: 8px 18px; border-radius: 999px;
-    background: rgba(255,255,255,0.14);
-    border: 1px solid rgba(255,255,255,0.30);
-    font-size: 14px; font-weight: 600; letter-spacing: 0.06em;
-  }
-  .section-num {
-    font-size: 16px; font-weight: 600;
-    color: rgba(255,255,255,0.75);
-    letter-spacing: 0.18em;
-  }
-  .module-chip {
-    display: inline-flex; align-items: center; gap: 8px;
-    padding: 8px 14px; border-radius: 10px;
-    background: rgba(255,255,255,0.10);
-    border: 1px solid rgba(255,255,255,0.20);
-    font-size: 13px; font-weight: 500;
-  }
+  .stack-cell:nth-child(4n) { border-right: none; }
+  .row-even { background: #FAFBFC; }
+  .tech-name { font-weight: 700; }
+  .tech-version { font-family: 'JetBrains Mono', monospace; font-weight: 600; color: #5AB24B; font-size: 11px; }
+  .tech-purpose { color: #4A5560; }
+  .tech-just { color: #706F6F; font-size: 11px; font-style: italic; }
+  .stack-cell:last-child, .stack-cell:nth-last-child(-n+4) { border-bottom: none; }
 </style>
 </head>
 <body>
-<div class="slide-section">
-  <div class="ghost-grid" data-decor></div>
-  <div class="ghost-circle-1" data-decor aria-hidden="true"></div>
-  <div class="ghost-circle-2" data-decor aria-hidden="true"></div>
+<section class="slide">
+  <div class="ribbon"></div>
 
-  <!-- Top right: section counter -->
-  <div class="absolute top-12 right-16 flex items-center gap-3">
-    <span class="material-icons" style="color:rgba(255,255,255,0.75); font-size:18px;">view_module</span>
-    <span class="section-num">01 / 03</span>
-  </div>
+  <div style="padding-left: 24px;">
+    <div class="eyebrow">Stack Tecnológico</div>
+    <h1 class="h-title">14 tecnologías que componen el sistema</h1>
 
-  <!-- Top left: brand mark -->
-  <div class="absolute top-12 left-16 flex items-center gap-2">
-    <span class="material-icons" style="color:rgba(255,255,255,0.85); font-size:18px;">dashboard</span>
-    <span style="font-size:12px; font-weight:600; letter-spacing:0.14em; color:rgba(255,255,255,0.85); text-transform:uppercase;">Sección 01</span>
-  </div>
+    <div class="stack-grid" style="margin-top: 24px;">
+      <!-- Header -->
+      <div class="stack-header">Tecnología</div>
+      <div class="stack-header">Versión</div>
+      <div class="stack-header">Propósito</div>
+      <div class="stack-header">Justificación</div>
 
-  <!-- Center content -->
-  <div class="absolute inset-0 flex flex-col items-center justify-center px-20 text-center">
-    <div class="pill mb-7">
-      <span class="material-icons" style="font-size:18px;">admin_panel_settings</span>
-      <span>ROL · ADMINISTRADOR</span>
+      <!-- Row 1: Next.js -->
+      <div class="stack-cell"><span class="tech-name">Next.js</span></div>
+      <div class="stack-cell"><span class="tech-version">16.x</span></div>
+      <div class="stack-cell"><span class="tech-purpose">Framework full-stack</span></div>
+      <div class="stack-cell"><span class="tech-just">API Routes + SSR</span></div>
+
+      <!-- Row 2: React -->
+      <div class="stack-cell row-even"><span class="tech-name">React</span></div>
+      <div class="stack-cell row-even"><span class="tech-version">18.x</span></div>
+      <div class="stack-cell row-even"><span class="tech-purpose">UI reactiva</span></div>
+      <div class="stack-cell row-even"><span class="tech-just">Hooks, ecosistema maduro</span></div>
+
+      <!-- Row 3: TypeScript -->
+      <div class="stack-cell"><span class="tech-name">TypeScript</span></div>
+      <div class="stack-cell"><span class="tech-version">5.x</span></div>
+      <div class="stack-cell"><span class="tech-purpose">Tipado estático</span></div>
+      <div class="stack-cell"><span class="tech-just">Detecta errores en compilación</span></div>
+
+      <!-- Row 4: Prisma ORM -->
+      <div class="stack-cell row-even"><span class="tech-name">Prisma ORM</span></div>
+      <div class="stack-cell row-even"><span class="tech-version">6.x</span></div>
+      <div class="stack-cell row-even"><span class="tech-purpose">Capa de datos</span></div>
+      <div class="stack-cell row-even"><span class="tech-just">Type-safe, migraciones</span></div>
+
+      <!-- Row 5: SQLite -->
+      <div class="stack-cell"><span class="tech-name">SQLite</span></div>
+      <div class="stack-cell"><span class="tech-version">3.x</span></div>
+      <div class="stack-cell"><span class="tech-purpose">Base de datos</span></div>
+      <div class="stack-cell"><span class="tech-just">Sin servidor, archivo único</span></div>
+
+      <!-- Row 6: Tailwind -->
+      <div class="stack-cell row-even"><span class="tech-name">Tailwind CSS</span></div>
+      <div class="stack-cell row-even"><span class="tech-version">4.x</span></div>
+      <div class="stack-cell row-even"><span class="tech-purpose">Estilos utility</span></div>
+      <div class="stack-cell row-even"><span class="tech-just">Desarrollo rápido</span></div>
+
+      <!-- Row 7: JWT -->
+      <div class="stack-cell"><span class="tech-name">JWT (jsonwebtoken)</span></div>
+      <div class="stack-cell"><span class="tech-version">9.x</span></div>
+      <div class="stack-cell"><span class="tech-purpose">Autenticación</span></div>
+      <div class="stack-cell"><span class="tech-just">Stateless, escalable</span></div>
+
+      <!-- Row 8: bcryptjs -->
+      <div class="stack-cell row-even"><span class="tech-name">bcryptjs</span></div>
+      <div class="stack-cell row-even"><span class="tech-version">2.x</span></div>
+      <div class="stack-cell row-even"><span class="tech-purpose">Hash contraseñas</span></div>
+      <div class="stack-cell row-even"><span class="tech-just">Resistente a ataques</span></div>
+
+      <!-- Row 9: Socket.io -->
+      <div class="stack-cell"><span class="tech-name">Socket.io</span></div>
+      <div class="stack-cell"><span class="tech-version">4.x</span></div>
+      <div class="stack-cell"><span class="tech-purpose">WebSocket real-time</span></div>
+      <div class="stack-cell"><span class="tech-just">Fallback automático</span></div>
+
+      <!-- Row 10: html5-qrcode -->
+      <div class="stack-cell row-even"><span class="tech-name">html5-qrcode</span></div>
+      <div class="stack-cell row-even"><span class="tech-version">1.x</span></div>
+      <div class="stack-cell row-even"><span class="tech-purpose">Escaneo QR</span></div>
+      <div class="stack-cell row-even"><span class="tech-just">Sin apps nativas</span></div>
+
+      <!-- Row 11: exceljs -->
+      <div class="stack-cell"><span class="tech-name">exceljs</span></div>
+      <div class="stack-cell"><span class="tech-version">4.x</span></div>
+      <div class="stack-cell"><span class="tech-purpose">Exportación Excel</span></div>
+      <div class="stack-cell"><span class="tech-just">Estilos y fórmulas</span></div>
+
+      <!-- Row 12: docx -->
+      <div class="stack-cell row-even"><span class="tech-name">docx</span></div>
+      <div class="stack-cell row-even"><span class="tech-version">9.x</span></div>
+      <div class="stack-cell row-even"><span class="tech-purpose">Exportación Word</span></div>
+      <div class="stack-cell row-even"><span class="tech-just">API completa</span></div>
     </div>
 
-    <h1 style="font-size:48px; font-weight:800; line-height:1.10; letter-spacing:-0.02em; max-width: 980px;">
-      Vistas del Administrador
-    </h1>
-
-    <p style="font-size:20px; font-weight:400; color:rgba(255,255,255,0.85); margin-top:18px; max-width: 880px; line-height:1.45;">
-      Dashboard interactivo, gestión de estudiantes, credenciales QR y reportes
-    </p>
-
-    <!-- Module chips -->
-    <div class="mt-9 flex items-center justify-center gap-3 flex-wrap" style="max-width: 980px;">
-      <div class="module-chip">
-        <span class="material-icons" style="font-size:16px; color:#FFFFFF;">analytics</span>
-        Dashboard
+    <!-- Summary footer -->
+    <div style="margin-top: 16px; display:flex; gap: 24px; align-items:center; justify-content:space-between;">
+      <div style="display:flex; gap: 18px; align-items:center;">
+        <div style="display:flex; align-items:center; gap:6px;">
+          <span style="width:8px; height:8px; background:#009DD5; border-radius:50%;"></span>
+          <span style="font-size:11px; color:#706F6F; text-transform:uppercase; letter-spacing:0.06em; font-weight:600;">Frontend</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:6px;">
+          <span style="width:8px; height:8px; background:#5AB24B; border-radius:50%;"></span>
+          <span style="font-size:11px; color:#706F6F; text-transform:uppercase; letter-spacing:0.06em; font-weight:600;">Backend</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:6px;">
+          <span style="width:8px; height:8px; background:#F5A623; border-radius:50%;"></span>
+          <span style="font-size:11px; color:#706F6F; text-transform:uppercase; letter-spacing:0.06em; font-weight:600;">Utilidades</span>
+        </div>
       </div>
-      <div class="module-chip">
-        <span class="material-icons" style="font-size:16px; color:#FFFFFF;">group</span>
-        Estudiantes
-      </div>
-      <div class="module-chip">
-        <span class="material-icons" style="font-size:16px; color:#FFFFFF;">qr_code</span>
-        Credenciales QR
-      </div>
-      <div class="module-chip">
-        <span class="material-icons" style="font-size:16px; color:#FFFFFF;">table_chart</span>
-        Reportes
-      </div>
-      <div class="module-chip">
-        <span class="material-icons" style="font-size:16px; color:#FFFFFF;">security</span>
-        Guardias
+      <div style="font-size:11px; color:#706F6F; font-weight:600;">
+        <span style="color:#009DD5; font-weight:700;">12</span> dependencias core ·
+        <span style="color:#5AB24B; font-weight:700;">2</span> adicionales (linting/testing)
       </div>
     </div>
-
-    <!-- Section progress -->
-    <div class="mt-10 flex items-center gap-3">
-      <div style="height:4px; width:80px; background:#FFFFFF; border-radius:2px;"></div>
-      <div style="height:4px; width:80px; background:rgba(255,255,255,0.30); border-radius:2px;"></div>
-      <div style="height:4px; width:80px; background:rgba(255,255,255,0.30); border-radius:2px;"></div>
-    </div>
   </div>
 
-  <!-- Bottom right: project tag -->
-  <div class="absolute bottom-8 left-16 flex items-center gap-2">
-    <span class="material-icons" style="color:rgba(255,255,255,0.75); font-size:16px;">school</span>
-    <span style="font-size:11px; color:rgba(255,255,255,0.75); letter-spacing:0.1em; text-transform:uppercase;">UNMRMA · Enero – Junio 2026</span>
-  </div>
-  <div class="absolute bottom-8 right-16" style="font-size:11px; color:rgba(255,255,255,0.75); letter-spacing:0.1em; text-transform:uppercase;">
-    07 / 20
-  </div>
-
-  <div class="green-band-bottom" data-decor></div>
-</div>
-
-<aside data-notes class="hidden">
-Con esta diapositiva inauguramos la primera de tres grandes secciones de la demostración: las vistas del administrador. El administrador es el rol con mayor cobertura funcional del sistema. Desde su panel accede al dashboard interactivo con KPIs que reaccionan al hover, al módulo de gestión de estudiantes con su CRUD completo, a la generación y personalización de credenciales QR con seis plantillas disponibles, a la exportación de reportes en Word y Excel, y a la gestión de guardias y trabajadores del sistema. A lo largo de las próximas diapositivas profundizaremos en cada uno de estos módulos, comenzando por el dashboard con sus indicadores clave y la mecánica interactiva que los hace únicos.
-</aside>
+  <span class="page-num">07</span>
+</section>
 </body>
 </html>

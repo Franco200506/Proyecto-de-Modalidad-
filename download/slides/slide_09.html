@@ -2,154 +2,97 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<title>Gestión de Estudiantes</title>
-<link rel="stylesheet" href="global.css">
+<title>Modelo de Datos — Sistema de Asistencia QR</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<link rel="stylesheet" href="global.css">
 <style>
-  body { margin: 0; font-family: 'Inter', sans-serif; }
+  body { font-family: 'Inter', sans-serif; }
+  .slide {
+    width: 1280px; height: 720px; overflow: hidden;
+    background: #FFFFFF; color: #1A1F26; position: relative; box-sizing: border-box;
+  }
+  .eyebrow-green {
+    font-size: 13px; font-weight: 600; color: #5AB24B;
+    text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 8px;
+  }
+  .table-card {
+    background: #FAFBFC;
+    border: 1px solid #D0D5DA;
+    border-radius: 10px;
+    padding: 12px 14px;
+    border-left: 4px solid #5AB24B;
+    display: flex; align-items: flex-start; gap: 10px;
+  }
+  .table-card .icon-circle {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: rgba(90,178,75,0.12);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .table-card .icon-circle .material-icons { color: #5AB24B; font-size: 16px; }
+  .table-tag {
+    font-size: 11px; font-weight: 800; letter-spacing: 0.12em;
+    color: #5AB24B; text-transform: uppercase;
+  }
+  .table-text {
+    font-size: 12.5px; color: #1A1F26; line-height: 1.4;
+    margin-top: 2px; font-weight: 500;
+  }
 </style>
 </head>
 <body>
-<div class="slide flex flex-col" style="padding: 56px 64px 48px;">
-  <div class="accent-bar"></div>
+<div class="slide">
+  <div class="ribbon ribbon-green" data-decor></div>
 
-  <!-- Header -->
-  <div class="flex items-end justify-between mb-7">
-    <div>
-      <div class="flex items-center gap-3 mb-2">
-        <span class="badge badge-primary">Vista Administrador</span>
-        <span style="font-size:12px;color:#706F6F;">Módulo / Estudiantes</span>
+  <div style="padding: 48px 56px 56px 80px; height: 100%; display: flex; flex-direction: column;">
+    <div class="eyebrow-green">MODELO DE DATOS</div>
+    <h1 style="font-size: 24px; font-weight: 800; color: #1A1F26; line-height: 1.2; letter-spacing: -0.01em; margin-bottom: 20px;">
+      4 tablas: Usuario, Estudiante, Asistencia, HorarioConfig
+    </h1>
+
+    <div style="display: grid; grid-template-columns: 60% 40%; gap: 22px; flex: 1; min-height: 0;">
+      <!-- LEFT: Image -->
+      <div class="image-frame" style="height: 540px; padding: 12px;">
+        <img src="../imgs/diagrama_er.png" alt="Diagrama ER" style="width:100%; height:100%; object-fit:contain;">
       </div>
-      <h1 style="font-size:32px;font-weight:700;color:#009DD5;letter-spacing:-0.01em;">CRUD de Estudiantes</h1>
-    </div>
-    <div class="flex items-center gap-2 px-4 py-2 rounded-full" style="background:rgba(0,157,213,0.1);">
-      <span class="material-icons" style="font-size:18px;color:#009DD5;">school</span>
-      <span style="font-size:13px;font-weight:600;color:#009DD5;">8 estudiantes registrados</span>
-    </div>
-  </div>
 
-  <!-- Two columns -->
-  <div class="grid grid-cols-12 gap-6" style="flex:1;">
-    <!-- Left: Feature list -->
-    <div class="col-span-7 flex flex-col gap-2">
-      <div class="grid grid-cols-2 gap-x-5 gap-y-2.5">
-        <div class="flex items-start gap-2.5">
-          <span class="material-icons" style="color:#5AB24B;font-size:20px;margin-top:1px;">check_circle</span>
+      <!-- RIGHT: 4 mini-cards -->
+      <div style="display: flex; flex-direction: column; gap: 12px;">
+        <div class="table-card">
+          <div class="icon-circle"><span class="material-icons">person</span></div>
           <div>
-            <div style="font-size:13px;font-weight:700;color:#1f2937;">Búsqueda y filtros</div>
-            <div style="font-size:11px;color:#706F6F;">Por carrera / estado</div>
+            <div class="table-tag">USUARIO</div>
+            <div class="table-text">Credenciales y roles (admin/guardia)</div>
           </div>
         </div>
-        <div class="flex items-start gap-2.5">
-          <span class="material-icons" style="color:#5AB24B;font-size:20px;margin-top:1px;">check_circle</span>
+        <div class="table-card">
+          <div class="icon-circle"><span class="material-icons">badge</span></div>
           <div>
-            <div style="font-size:13px;font-weight:700;color:#1f2937;">Crear, editar, eliminar</div>
-            <div style="font-size:11px;color:#706F6F;">CRUD completo</div>
+            <div class="table-tag">ESTUDIANTE</div>
+            <div class="table-text">16 campos, carnet único, foto base64</div>
           </div>
         </div>
-        <div class="flex items-start gap-2.5">
-          <span class="material-icons" style="color:#5AB24B;font-size:20px;margin-top:1px;">check_circle</span>
+        <div class="table-card">
+          <div class="icon-circle"><span class="material-icons">event_available</span></div>
           <div>
-            <div style="font-size:13px;font-weight:700;color:#1f2937;">Subir foto del estudiante</div>
-            <div style="font-size:11px;color:#706F6F;">Almacenada en base64</div>
+            <div class="table-tag">ASISTENCIA</div>
+            <div class="table-text">Registro central, puntualidad calculada</div>
           </div>
         </div>
-        <div class="flex items-start gap-2.5">
-          <span class="material-icons" style="color:#5AB24B;font-size:20px;margin-top:1px;">check_circle</span>
+        <div class="table-card">
+          <div class="icon-circle"><span class="material-icons">schedule</span></div>
           <div>
-            <div style="font-size:13px;font-weight:700;color:#1f2937;">Color de tarjeta</div>
-            <div style="font-size:11px;color:#706F6F;">8 opciones disponibles</div>
-          </div>
-        </div>
-        <div class="flex items-start gap-2.5">
-          <span class="material-icons" style="color:#5AB24B;font-size:20px;margin-top:1px;">check_circle</span>
-          <div>
-            <div style="font-size:13px;font-weight:700;color:#1f2937;">Plantilla de credencial</div>
-            <div style="font-size:11px;color:#706F6F;">6 plantillas a elegir</div>
-          </div>
-        </div>
-        <div class="flex items-start gap-2.5">
-          <span class="material-icons" style="color:#5AB24B;font-size:20px;margin-top:1px;">check_circle</span>
-          <div>
-            <div style="font-size:13px;font-weight:700;color:#1f2937;">Diseño propio de carnet</div>
-            <div style="font-size:11px;color:#706F6F;">Subir imagen personalizada</div>
-          </div>
-        </div>
-        <div class="flex items-start gap-2.5">
-          <span class="material-icons" style="color:#5AB24B;font-size:20px;margin-top:1px;">check_circle</span>
-          <div>
-            <div style="font-size:13px;font-weight:700;color:#1f2937;">Generar y descargar QR</div>
-            <div style="font-size:11px;color:#706F6F;">Código único por estudiante</div>
-          </div>
-        </div>
-        <div class="flex items-start gap-2.5">
-          <span class="material-icons" style="color:#5AB24B;font-size:20px;margin-top:1px;">check_circle</span>
-          <div>
-            <div style="font-size:13px;font-weight:700;color:#1f2937;">Imprimir credencial</div>
-            <div style="font-size:11px;color:#706F6F;">Salida directa a impresora</div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Right: Table row card -->
-    <div class="col-span-5">
-      <div class="card p-5" style="border-radius:14px;">
-        <div style="font-size:11px;font-weight:600;color:#706F6F;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:10px;">Vista de tabla — fila de ejemplo</div>
-
-        <!-- Table header -->
-        <div class="grid grid-cols-12 gap-2 px-3 py-2 rounded-md mb-2" style="background:#009DD5;color:white;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.04em;">
-          <div class="col-span-3">Carnet</div>
-          <div class="col-span-4">Nombre</div>
-          <div class="col-span-3">Carrera</div>
-          <div class="col-span-2">Estado</div>
-        </div>
-
-        <!-- Table row -->
-        <div class="grid grid-cols-12 gap-2 items-center px-3 py-3 rounded-md mb-3" style="background:#F5F7FA;font-size:12px;">
-          <div class="col-span-3 font-semibold" style="color:#009DD5;">EST-2026-0001</div>
-          <div class="col-span-4" style="color:#1f2937;">Carlos Mendoza</div>
-          <div class="col-span-3" style="color:#374151;">Ing. Sistemas</div>
-          <div class="col-span-2">
-            <span class="badge badge-accent" style="font-size:10px;">Activo</span>
-          </div>
-        </div>
-
-        <!-- Action buttons -->
-        <div class="grid grid-cols-3 gap-2">
-          <button class="flex items-center justify-center gap-1.5 py-2 rounded-md" style="background:#5AB24B;color:white;font-size:11px;font-weight:600;">
-            <span class="material-icons" style="font-size:14px;">qr_code</span>QR
-          </button>
-          <button class="flex items-center justify-center gap-1.5 py-2 rounded-md" style="background:#009DD5;color:white;font-size:11px;font-weight:600;">
-            <span class="material-icons" style="font-size:14px;">edit</span>Editar
-          </button>
-          <button class="flex items-center justify-center gap-1.5 py-2 rounded-md" style="background:#DC3545;color:white;font-size:11px;font-weight:600;">
-            <span class="material-icons" style="font-size:14px;">delete</span>Eliminar
-          </button>
-        </div>
-
-        <!-- Color swatches -->
-        <div class="mt-4 pt-3" style="border-top:1px solid #E0E2E5;">
-          <div style="font-size:10px;color:#706F6F;margin-bottom:6px;">Color de tarjeta seleccionable</div>
-          <div class="flex gap-1.5">
-            <div class="w-5 h-5 rounded-full" style="background:#009DD5;"></div>
-            <div class="w-5 h-5 rounded-full" style="background:#5AB24B;"></div>
-            <div class="w-5 h-5 rounded-full" style="background:#DC3545;"></div>
-            <div class="w-5 h-5 rounded-full" style="background:#F59E0B;"></div>
-            <div class="w-5 h-5 rounded-full" style="background:#8B5CF6;"></div>
-            <div class="w-5 h-5 rounded-full" style="background:#EC4899;"></div>
-            <div class="w-5 h-5 rounded-full" style="background:#1f2937;"></div>
-            <div class="w-5 h-5 rounded-full" style="background:#706F6F;"></div>
+            <div class="table-tag">HORARIOCONFIG</div>
+            <div class="table-text">Hora entrada + tolerancia, 1 activo</div>
           </div>
         </div>
       </div>
     </div>
   </div>
+
+  <div class="page-num">09</div>
+  <div class="brand-mark">Sistema de Asistencia QR</div>
 </div>
-
-<aside data-notes class="hidden">
-El módulo de gestión de estudiantes ofrece un CRUD completo: crear, editar y eliminar registros con validación en tiempo real. Incluye búsqueda y filtros por carrera y estado para localizar estudiantes rápidamente. Cada estudiante puede tener su foto subida y almacenada en base64. La personalización visual es muy flexible: se puede elegir entre ocho colores de tarjeta y seis plantillas de credencial predefinidas. Adicionalmente, existe la opción de subir un diseño propio de carnet para instituciones con identidad gráfica específica. Cada estudiante genera su código QR único, descargable e imprimible. La vista de tabla muestra el carnet, nombre, carrera y estado, con botones de acción para QR, editar y eliminar.
-</aside>
 </body>
 </html>

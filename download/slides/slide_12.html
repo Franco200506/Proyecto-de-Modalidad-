@@ -2,69 +2,117 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<title>Sección: Módulo del Guardia</title>
-<link rel="stylesheet" href="global.css">
+<title>Flujo de Registro por QR — Sistema de Asistencia QR</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<link rel="stylesheet" href="global.css">
 <style>
-  body { margin: 0; font-family: 'Inter', sans-serif; }
+  body { font-family: 'Inter', sans-serif; }
+  .slide {
+    width: 1280px; height: 720px; overflow: hidden;
+    background: #FFFFFF; color: #1A1F26; position: relative; box-sizing: border-box;
+  }
+  .phase-card {
+    background: #FAFBFC;
+    border: 1px solid #D0D5DA;
+    border-radius: 10px;
+    padding: 12px 14px;
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    gap: 12px;
+    align-items: center;
+    border-left: 4px solid #009DD5;
+  }
+  .phase-card.p-capture    { border-left-color: #009DD5; }
+  .phase-card.p-validation { border-left-color: #5AB24B; }
+  .phase-card.p-register   { border-left-color: #F5A623; }
+  .phase-card.p-diffuse    { border-left-color: #706F6F; }
+
+  .phase-range {
+    font-size: 22px; font-weight: 900; line-height: 1;
+    color: #1A1F26; letter-spacing: -0.02em;
+  }
+  .phase-range-label {
+    font-size: 9px; font-weight: 700; letter-spacing: 0.1em;
+    color: #808890; text-transform: uppercase; margin-top: 2px;
+  }
+  .phase-tag {
+    font-size: 11px; font-weight: 800; letter-spacing: 0.12em;
+    color: #1A1F26; text-transform: uppercase;
+  }
+  .phase-text {
+    font-size: 12px; color: #4A5560; line-height: 1.4;
+    margin-top: 2px; font-weight: 500;
+  }
 </style>
 </head>
 <body>
-<div class="slide flex flex-col items-center justify-center text-center" style="background:linear-gradient(135deg,#5AB24B,#3F8A33);color:white;padding:80px;">
-  <!-- Decorative giant icon -->
-  <div data-decor aria-hidden="true" style="position:absolute;top:60px;right:80px;opacity:0.10;">
-    <span class="material-icons" style="font-size:340px;color:white;">qr_code_scanner</span>
-  </div>
-  <div data-decor aria-hidden="true" style="position:absolute;bottom:80px;left:80px;opacity:0.08;">
-    <span class="material-icons" style="font-size:220px;color:white;">security</span>
-  </div>
+<div class="slide">
+  <div class="ribbon" data-decor></div>
 
-  <!-- Section number -->
-  <div class="flex items-center gap-3 mb-6 relative z-10">
-    <div style="width:48px;height:1px;background:rgba(255,255,255,0.5);"></div>
-    <span style="font-size:16px;color:rgba(255,255,255,0.85);font-weight:600;letter-spacing:0.1em;">02 / 03</span>
-    <div style="width:48px;height:1px;background:rgba(255,255,255,0.5);"></div>
-  </div>
+  <div style="padding: 40px 56px 44px 80px; height: 100%; display: flex; flex-direction: column;">
+    <div class="eyebrow">FLUJO PRINCIPAL</div>
+    <h1 style="font-size: 24px; font-weight: 800; color: #1A1F26; line-height: 1.2; letter-spacing: -0.01em; margin-bottom: 14px;">
+      Del escaneo al dashboard en 14 pasos
+    </h1>
 
-  <!-- Pill -->
-  <div class="flex items-center gap-2 px-4 py-1.5 rounded-full mb-6 relative z-10" style="background:rgba(255,255,255,0.15);backdrop-filter:blur(8px);">
-    <span class="material-icons" style="font-size:16px;color:white;">shield</span>
-    <span style="font-size:12px;font-weight:600;color:white;letter-spacing:0.06em;text-transform:uppercase;">Sección 02</span>
-  </div>
+    <div style="display: grid; grid-template-columns: 65% 35%; gap: 22px; flex: 1; min-height: 0;">
+      <!-- LEFT: Image -->
+      <div class="image-frame" style="height: 560px; padding: 8px;">
+        <img src="../imgs/diagrama_flujo_qr.png" alt="Flujo QR" style="width:100%; height:100%; object-fit:contain;">
+      </div>
 
-  <!-- Title -->
-  <h1 style="font-size:48px;font-weight:800;color:white;letter-spacing:-0.02em;line-height:1.1;margin-bottom:18px;max-width:980px;position:relative;z-index:10;">
-    Módulo del Guardia de Seguridad
-  </h1>
+      <!-- RIGHT: 4 phase cards -->
+      <div style="display: flex; flex-direction: column; gap: 12px;">
+        <div class="phase-card p-capture">
+          <div style="text-align:center;">
+            <div class="phase-range" style="color:#009DD5;">1–3</div>
+            <div class="phase-range-label">Pasos</div>
+          </div>
+          <div>
+            <div class="phase-tag" style="color:#009DD5;">CAPTURA</div>
+            <div class="phase-text">Cámara → extracción carnet → POST</div>
+          </div>
+        </div>
 
-  <!-- Subtitle -->
-  <p style="font-size:20px;color:rgba(255,255,255,0.9);font-weight:400;max-width:880px;line-height:1.4;position:relative;z-index:10;">
-    Portón Principal: escaneo QR con confirmación previa e historial en tiempo real
-  </p>
+        <div class="phase-card p-validation">
+          <div style="text-align:center;">
+            <div class="phase-range" style="color:#5AB24B;">4–6</div>
+            <div class="phase-range-label">Pasos</div>
+          </div>
+          <div>
+            <div class="phase-tag" style="color:#5AB24B;">VALIDACIÓN</div>
+            <div class="phase-text">JWT, búsqueda, estado activo</div>
+          </div>
+        </div>
 
-  <!-- Feature pills -->
-  <div class="flex items-center gap-3 mt-9 relative z-10">
-    <div class="flex items-center gap-2 px-4 py-2 rounded-full" style="background:rgba(255,255,255,0.15);backdrop-filter:blur(8px);">
-      <span class="material-icons" style="font-size:18px;color:white;">qr_code</span>
-      <span style="font-size:13px;font-weight:600;color:white;">Escaneo QR</span>
+        <div class="phase-card p-register">
+          <div style="text-align:center;">
+            <div class="phase-range" style="color:#F5A623;">7–10</div>
+            <div class="phase-range-label">Pasos</div>
+          </div>
+          <div>
+            <div class="phase-tag" style="color:#F5A623;">REGISTRO</div>
+            <div class="phase-text">Auto-detect tipo, puntualidad, persistencia</div>
+          </div>
+        </div>
+
+        <div class="phase-card p-diffuse">
+          <div style="text-align:center;">
+            <div class="phase-range" style="color:#706F6F;">11–14</div>
+            <div class="phase-range-label">Pasos</div>
+          </div>
+          <div>
+            <div class="phase-tag" style="color:#706F6F;">DIFUSIÓN</div>
+            <div class="phase-text">WebSocket + respuesta HTTP + dashboard real-time</div>
+          </div>
+        </div>
+      </div>
     </div>
-    <div class="flex items-center gap-2 px-4 py-2 rounded-full" style="background:rgba(255,255,255,0.15);backdrop-filter:blur(8px);">
-      <span class="material-icons" style="font-size:18px;color:white;">check_circle</span>
-      <span style="font-size:13px;font-weight:600;color:white;">Confirmación 2 pasos</span>
-    </div>
-    <div class="flex items-center gap-2 px-4 py-2 rounded-full" style="background:rgba(255,255,255,0.15);backdrop-filter:blur(8px);">
-      <span class="material-icons" style="font-size:18px;color:white;">history</span>
-      <span style="font-size:13px;font-weight:600;color:white;">Historial en vivo</span>
-    </div>
   </div>
 
-  <!-- Bottom blue band -->
-  <div style="position:absolute;bottom:0;left:0;right:0;height:6px;background:#009DD5;"></div>
+  <div class="page-num">12</div>
+  <div class="brand-mark">Sistema de Asistencia QR</div>
 </div>
-
-<aside data-notes class="hidden">
-Entramos en la segunda sección del proyecto, dedicada al módulo del guardia de seguridad. Esta sección cubre todo lo relacionado con el control de acceso en el Portón Principal de la institución. El guardia es el usuario que opera diariamente el sistema y se enfrenta a dos flujos principales: el escaneo de códigos QR con confirmación previa en dos pasos, y el registro rápido manual como respaldo. El historial de entradas y salidas se actualiza en tiempo real y permite exportaciones inmediatas a Excel y Word. A diferencia del administrador, el guardia tiene acceso restringido únicamente a las funciones operativas del portón, sin acceso a la gestión de estudiantes ni a la configuración del sistema. Esta separación de roles garantiza la seguridad y trazabilidad de la información.
-</aside>
 </body>
 </html>

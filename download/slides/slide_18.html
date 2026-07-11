@@ -2,240 +2,293 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<title>Diseño Visual y Paleta Corporativa</title>
-<link rel="stylesheet" href="global.css">
+<title>Pruebas y Verificación</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<link rel="stylesheet" href="global.css">
 <style>
   .slide {
-    width: 1280px; height: 720px;
+    width: 1280px;
+    height: 720px;
     overflow: hidden;
+    padding: 44px 64px 56px 80px;
     background: #FFFFFF;
-    font-family: 'Inter', sans-serif;
-    color: #000000;
     position: relative;
   }
-  .top-bar {
-    position: absolute; top:0; left:0; right:0; height:6px;
-    background: linear-gradient(90deg, #009DD5 65%, #5AB24B 35%);
-  }
-  .bento {
-    border-radius: 16px;
-    border: 1px solid #E0E2E5;
-    background: #FFFFFF;
-    box-shadow: 0 4px 16px rgba(0,0,0,0.05);
-    overflow: hidden;
-    position: relative;
-  }
-  .swatch {
-    height: 100px;
-    position: relative;
-    display:flex; align-items:flex-end; padding: 12px 16px;
-    color:#fff;
-  }
-  .swatch .hex {
-    font-size: 22px; font-weight: 800; letter-spacing: -0.01em;
-  }
-  .swatch .pant {
-    font-size: 11px; opacity:0.85; letter-spacing:0.1em; text-transform:uppercase;
-  }
-  .swatch::after {
-    content:''; position:absolute; right:14px; top:14px;
-    width:28px; height:28px; border-radius:50%;
-    border:2px solid rgba(255,255,255,0.7);
-  }
-  .swatch-blue { background: linear-gradient(135deg,#009DD5 0%, #007BA8 100%); }
-  .swatch-green { background: linear-gradient(135deg,#5AB24B 0%, #3F8A33 100%); }
-  .swatch-gray { background: linear-gradient(135deg,#706F6F 0%, #4A4949 100%); }
-  .swatch-foot {
-    padding: 12px 16px 14px;
-    font-size: 12px;
-    color:#1F2937;
-    line-height:1.4;
-  }
-  .swatch-foot .label {
-    font-size:10px; letter-spacing:0.1em; text-transform:uppercase; color:#706F6F;
-    margin-bottom:4px;
-  }
-  .feat-tile {
-    background: #F5F7FA;
-    border: 1px solid #E0E2E5;
-    border-radius: 12px;
-    padding: 12px 14px;
-    display:flex; align-items:center; gap:10px;
-    font-size: 13px;
-    color:#1F2937;
-    line-height:1.35;
+  .ribbon {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 8px;
     height: 100%;
+    background: #009DD5;
   }
-  .feat-tile .ico {
-    width:32px; height:32px; border-radius:8px;
-    display:flex; align-items:center; justify-content:center;
-    background: rgba(0,157,213,0.12); color:#009DD5;
-    flex-shrink:0;
+  .eyebrow {
+    font-size: 12px;
+    font-weight: 700;
+    color: #009DD5;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    margin-bottom: 6px;
   }
-  .feat-tile.alt .ico { background: rgba(90,178,75,0.14); color:#5AB24B; }
-  .logo-card {
-    background: linear-gradient(135deg, #003D5C 0%, #007BA8 100%);
-    color: #ffffff;
-    padding: 18px 20px;
+  .slide-title {
+    font-size: 28px;
+    font-weight: 800;
+    color: #1A1F26;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    margin-bottom: 20px;
+    max-width: 1000px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .slide-title .pass-pill {
+    font-size: 13px;
+    font-weight: 700;
+    background: #5AB24B;
+    color: #FFFFFF;
+    padding: 4px 12px;
+    border-radius: 999px;
+    letter-spacing: 0.08em;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 28px;
+    align-items: start;
+  }
+  .table-wrap {
+    border: 1px solid #D0D5DA;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .t-row {
+    display: grid;
+    grid-template-columns: 8% 30% 22% 22% 18%;
+    border-bottom: 1px solid #E6EAEE;
+  }
+  .t-row:last-child { border-bottom: none; }
+  .t-header {
+    background: #009DD5;
+    color: #FFFFFF;
+    font-weight: 700;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .t-header .t-cell { color: #FFFFFF; padding: 9px 12px; font-size: 11px; }
+  .t-cell {
+    padding: 9px 12px;
+    font-size: 12px;
+    color: #1A1F26;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .t-row.alt { background: #FAFBFC; }
+  .t-row .num-cell { font-weight: 700; color: #009DD5; font-family: 'Inter', sans-serif; }
+  .t-row .hour-cell { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #1A1F26; }
+  .badge-mini {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 4px;
+    font-size: 10.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .badge-puntual { background: #E8F5E9; color: #2E7D32; border: 1px solid #C8E6C9; }
+  .badge-tardia { background: #FFF3E0; color: #B07012; border: 1px solid #FFE0B2; }
+  .check-cell { color: #5AB24B; font-weight: 700; }
+
+  .stats-stack {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    height: 100%;
+    gap: 10px;
   }
-  .pantone-tag {
-    position:absolute; top:10px; right:12px;
-    font-size:10px; font-weight:600; letter-spacing:0.08em;
-    background: rgba(255,255,255,0.18);
-    color:#fff;
-    padding: 3px 8px; border-radius: 9999px;
-    backdrop-filter: blur(4px);
+  .stat-card {
+    background: #FAFBFC;
+    border: 1px solid #D0D5DA;
+    border-radius: 10px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .stat-card .num {
+    font-size: 32px;
+    font-weight: 800;
+    color: #009DD5;
+    line-height: 1;
+    min-width: 70px;
+  }
+  .stat-card.green .num { color: #5AB24B; }
+  .stat-card.orange .num { color: #F5A623; }
+  .stat-card .lbl {
+    font-size: 12px;
+    color: #4A5560;
+    line-height: 1.3;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-weight: 600;
+  }
+  .stat-card .sub {
+    font-size: 11px;
+    color: #808890;
+    margin-top: 2px;
+    text-transform: none;
+    letter-spacing: 0;
+    font-weight: 400;
+  }
+
+  .endtoend-card {
+    background: #FAFBFC;
+    border: 1px solid #D0D5DA;
+    border-left: 4px solid #5AB24B;
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-top: 4px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .endtoend-card .material-icons {
+    color: #5AB24B;
+    font-size: 28px;
+    flex-shrink: 0;
+  }
+  .endtoend-card .title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #1A1F26;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .endtoend-card .body {
+    font-size: 12px;
+    color: #4A5560;
+    line-height: 1.5;
+  }
+  .endtoend-card .body strong { color: #1A1F26; }
+  .footer-note {
+    position: absolute;
+    bottom: 26px;
+    left: 80px;
+    font-size: 11px;
+    color: #808890;
+    letter-spacing: 0.04em;
   }
 </style>
 </head>
 <body>
 <div class="slide">
-  <div class="top-bar" data-decor></div>
+  <div class="ribbon" data-decor aria-hidden="true"></div>
 
-  <!-- Header -->
-  <div class="absolute top-0 left-0 right-0 px-16 pt-9">
-    <div class="flex items-center justify-between">
-      <div class="flex items-center gap-3">
-        <span class="material-icons" style="color:#009DD5;font-size:26px;">palette</span>
-        <span style="font-size:13px;letter-spacing:0.18em;text-transform:uppercase;color:#706F6F;">Identidad Visual</span>
+  <div class="eyebrow">Pruebas</div>
+  <h1 class="slide-title">Casos de prueba — todos PASS <span class="pass-pill">7 / 7</span></h1>
+
+  <div class="grid-2">
+    <!-- LEFT: Table -->
+    <div>
+      <div class="table-wrap">
+        <div class="t-row t-header">
+          <div class="t-cell">#</div>
+          <div class="t-cell">Hora</div>
+          <div class="t-cell">Esperado</div>
+          <div class="t-cell">Obtenido</div>
+          <div class="t-cell">OK</div>
+        </div>
+        <div class="t-row">
+          <div class="t-cell num-cell">1</div>
+          <div class="t-cell hour-cell">21:43 actual</div>
+          <div class="t-cell"><span class="badge-mini badge-tardia">tardia</span></div>
+          <div class="t-cell"><span class="badge-mini badge-tardia">tardia</span></div>
+          <div class="t-cell check-cell"><i class="material-icons" style="font-size:16px;">check_circle</i></div>
+        </div>
+        <div class="t-row alt">
+          <div class="t-cell num-cell">2</div>
+          <div class="t-cell hour-cell">19:15 límite</div>
+          <div class="t-cell"><span class="badge-mini badge-puntual">puntual</span></div>
+          <div class="t-cell"><span class="badge-mini badge-puntual">puntual</span></div>
+          <div class="t-cell check-cell"><i class="material-icons" style="font-size:16px;">check_circle</i></div>
+        </div>
+        <div class="t-row">
+          <div class="t-cell num-cell">3</div>
+          <div class="t-cell hour-cell">19:16 (+1 min)</div>
+          <div class="t-cell"><span class="badge-mini badge-tardia">tardia</span></div>
+          <div class="t-cell"><span class="badge-mini badge-tardia">tardia</span></div>
+          <div class="t-cell check-cell"><i class="material-icons" style="font-size:16px;">check_circle</i></div>
+        </div>
+        <div class="t-row alt">
+          <div class="t-cell num-cell">4</div>
+          <div class="t-cell hour-cell">19:14 (−1 min)</div>
+          <div class="t-cell"><span class="badge-mini badge-puntual">puntual</span></div>
+          <div class="t-cell"><span class="badge-mini badge-puntual">puntual</span></div>
+          <div class="t-cell check-cell"><i class="material-icons" style="font-size:16px;">check_circle</i></div>
+        </div>
+        <div class="t-row">
+          <div class="t-cell num-cell">5</div>
+          <div class="t-cell hour-cell">06:00 madrugada</div>
+          <div class="t-cell"><span class="badge-mini badge-puntual">puntual</span></div>
+          <div class="t-cell"><span class="badge-mini badge-puntual">puntual</span></div>
+          <div class="t-cell check-cell"><i class="material-icons" style="font-size:16px;">check_circle</i></div>
+        </div>
+        <div class="t-row alt">
+          <div class="t-cell num-cell">6</div>
+          <div class="t-cell hour-cell">23:59 casi medianoche</div>
+          <div class="t-cell"><span class="badge-mini badge-tardia">tardia</span></div>
+          <div class="t-cell"><span class="badge-mini badge-tardia">tardia</span></div>
+          <div class="t-cell check-cell"><i class="material-icons" style="font-size:16px;">check_circle</i></div>
+        </div>
+        <div class="t-row">
+          <div class="t-cell num-cell">7</div>
+          <div class="t-cell hour-cell">19:00 exacto</div>
+          <div class="t-cell"><span class="badge-mini badge-puntual">puntual</span></div>
+          <div class="t-cell"><span class="badge-mini badge-puntual">puntual</span></div>
+          <div class="t-cell check-cell"><i class="material-icons" style="font-size:16px;">check_circle</i></div>
+        </div>
       </div>
-      <span style="font-size:13px;color:#706F6F;">18 / 20</span>
     </div>
-    <div class="mt-3 flex items-end justify-between">
-      <div>
-        <h1 style="font-size:32px;font-weight:800;color:#009DD5;line-height:1.1;letter-spacing:-0.01em;">Diseño Visual y Paleta Corporativa</h1>
-        <p style="font-size:15px;color:#706F6F;margin-top:4px;">Tres colores base, logo institucional y un sistema consistente de componentes UI</p>
-      </div>
-      <div class="flex items-center gap-2">
-        <span class="badge badge-primary">3 Colores</span>
-        <span class="badge badge-accent">5 Patrones UI</span>
-      </div>
-    </div>
-  </div>
 
-  <!-- Bento grid -->
-  <div class="absolute" style="left:64px; right:64px; top:175px; bottom:54px;">
-    <div class="grid grid-cols-12 gap-4 h-full">
-
-      <!-- Logo card -->
-      <div class="col-span-4 bento p-0">
-        <div class="logo-card">
-          <div class="flex items-center justify-between">
-            <span style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;opacity:0.7;">Logo institucional</span>
-            <span class="material-icons" style="font-size:18px;opacity:0.7;">school</span>
-          </div>
-          <div class="flex flex-col items-center justify-center text-center py-3">
-            <div style="background:rgba(255,255,255,0.96);border-radius:14px;padding:14px 18px;box-shadow:0 8px 20px rgba(0,0,0,0.18);">
-              <img src="./logo-universidad.png" alt="Logo UNMRA" style="width:60px;height:auto;display:block;margin:0 auto;">
-            </div>
-            <div style="font-size:13px;font-weight:600;margin-top:14px;line-height:1.4;">
-              Universidad Nacional Multidisciplinaria<br>Ricardo Morales Avilés
-            </div>
-            <div style="font-size:11px;opacity:0.7;margin-top:4px;letter-spacing:0.06em;">UNMRA · Identidad oficial</div>
-          </div>
-          <div class="flex items-center justify-between text-xs" style="opacity:0.75;">
-            <span>Aplicado en login, sidebar y reportes</span>
-            <span class="material-icons" style="font-size:14px;">verified</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- 3 color cards stacked -->
-      <div class="col-span-3 bento">
-        <div class="swatch swatch-blue">
-          <div>
-            <div class="pant">Pantone 299C</div>
-            <div class="hex">#009DD5</div>
-          </div>
-        </div>
-        <div class="swatch-foot">
-          <div class="label">Azul corporativo</div>
-          Botones azules, cabeceras y links activos
-        </div>
-      </div>
-
-      <div class="col-span-3 bento">
-        <div class="swatch swatch-green">
-          <div>
-            <div class="pant">Pantone 7738C</div>
-            <div class="hex">#5AB24B</div>
-          </div>
-        </div>
-        <div class="swatch-foot">
-          <div class="label">Verde corporativo</div>
-          Botones primarios, éxito y entradas
-        </div>
-      </div>
-
-      <div class="col-span-2 bento">
-        <div class="swatch swatch-gray">
-          <div>
-            <div class="pant">Pantone 424C</div>
-            <div class="hex">#706F6F</div>
-          </div>
-        </div>
-        <div class="swatch-foot">
-          <div class="label">Gris</div>
-          Texto secundario y bordes
-        </div>
-      </div>
-
-      <!-- Feature tiles row -->
-      <div class="col-span-4 feat-tile">
-        <div class="ico"><span class="material-icons" style="font-size:18px;">gradient</span></div>
+    <!-- RIGHT: Stats + end-to-end -->
+    <div class="stats-stack">
+      <div class="stat-card">
+        <div class="num">529</div>
         <div>
-          <div style="font-weight:600;">Botones con gradientes</div>
-          <div style="font-size:11px;color:#706F6F;">Azul a verde corporativo</div>
+          <div class="lbl">Registros revisados</div>
+          <div class="sub">Universo completo de asistencias</div>
         </div>
       </div>
-      <div class="col-span-4 feat-tile alt">
-        <div class="ico"><span class="material-icons" style="font-size:18px;">hover_indicator</span></div>
+      <div class="stat-card orange">
+        <div class="num">120</div>
         <div>
-          <div style="font-weight:600;">KPIs interactivos con hover</div>
-          <div style="font-size:11px;color:#706F6F;">Listas desplegables en el dashboard</div>
+          <div class="lbl">Corregidos</div>
+          <div class="sub">Migración puntualidad TZ</div>
         </div>
       </div>
-      <div class="col-span-4 feat-tile">
-        <div class="ico"><span class="material-icons" style="font-size:18px;">layers</span></div>
+      <div class="stat-card green">
+        <div class="num">409</div>
         <div>
-          <div style="font-weight:600;">Tarjetas con sombras de doble capa</div>
-          <div style="font-size:11px;color:#706F6F;">Profundidad y jerarquía visual</div>
+          <div class="lbl">Ya OK</div>
+          <div class="sub">Sin cambio necesario</div>
         </div>
       </div>
 
-      <div class="col-span-6 feat-tile alt">
-        <div class="ico"><span class="material-icons" style="font-size:18px;">table_chart</span></div>
+      <div class="endtoend-card">
+        <i class="material-icons">verified</i>
         <div>
-          <div style="font-weight:600;">Tablas con cabeceras azul corporativo</div>
-          <div style="font-size:11px;color:#706F6F;">Filas alternadas para legibilidad</div>
+          <div class="title">Test end-to-end</div>
+          <div class="body"><strong>HTTP 201</strong> con <strong>puntualidad=tardia</strong> a las <strong>21:44</strong> — coincide con cálculo independiente de <code style="background:#E6EAEE;padding:1px 5px;border-radius:3px;font-family:'JetBrains Mono',monospace;font-size:11px;">evaluarPuntualidad()</code>.</div>
         </div>
       </div>
-      <div class="col-span-6 feat-tile">
-        <div class="ico"><span class="material-icons" style="font-size:18px;">dashboard_customize</span></div>
-        <div>
-          <div style="font-weight:600;">Sidebar blanco con links interactivos</div>
-          <div style="font-size:11px;color:#706F6F;">Estado activo con acento de color</div>
-        </div>
-      </div>
-
     </div>
   </div>
 
-  <!-- Footer -->
-  <div class="absolute bottom-3 left-16 right-16 flex items-center justify-between" style="font-size:12px;color:#706F6F;">
-    <span>Sistema de Control de Asistencia Estudiantil QR</span>
-    <span>Franco · Enero – Junio 2026</span>
-  </div>
+  <div class="footer-note">Cobertura: casos borde · límite exacto · ±1 min · madrugada · medianoche</div>
+  <div class="page-num">18</div>
+  <div class="brand-mark">Sistema de Asistencia QR</div>
 </div>
-
-<aside data-notes class="hidden">
-La identidad visual del sistema toma como base la paleta corporativa de la universidad: el azul Pantone 299C para botones, cabeceras y links activos; el verde Pantone 7738C para acciones primarias, estados de éxito y entradas de asistencia; y el gris Pantone 424C para texto secundario y bordes. El logo institucional de la Universidad Nacional Multidisciplinaria Ricardo Morales Avilés aparece en el login, el sidebar y los reportes exportados. Sobre esta base se aplican patrones de interfaz consistentes: botones con gradientes, KPIs interactivos con hover, tarjetas con sombras de doble capa, tablas con cabeceras azules y un sidebar blanco con links que cambian de estado al navegar, dando coherencia a toda la experiencia.
-</aside>
 </body>
 </html>

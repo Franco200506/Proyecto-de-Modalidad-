@@ -2,197 +2,248 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<title>Conclusiones y Aprendizajes</title>
-<link rel="stylesheet" href="global.css">
+<title>Lecciones y Recomendaciones</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<link rel="stylesheet" href="global.css">
 <style>
   .slide {
-    width: 1280px; height: 720px;
+    width: 1280px;
+    height: 720px;
     overflow: hidden;
+    padding: 44px 64px 56px 80px;
     background: #FFFFFF;
-    font-family: 'Inter', sans-serif;
-    color: #000000;
     position: relative;
   }
-  .top-bar {
-    position: absolute; top:0; left:0; right:0; height:6px;
-    background: linear-gradient(90deg, #009DD5 65%, #5AB24B 35%);
-  }
-  .col-card {
-    border-radius: 16px;
-    border: 1px solid #E0E2E5;
-    background: #FFFFFF;
-    box-shadow: 0 6px 22px rgba(0,0,0,0.06);
-    padding: 22px 24px;
-    position: relative;
-    overflow: hidden;
+  .ribbon-green {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 8px;
     height: 100%;
+    background: #5AB24B;
   }
-  .col-card::before {
-    content:''; position:absolute; left:0; top:0; bottom:0; width:5px;
-  }
-  .col-card.green::before { background:#5AB24B; }
-  .col-card.blue::before { background:#009DD5; }
-  .col-head {
-    display:flex; align-items:center; gap:12px;
+  .eyebrow-green {
+    font-size: 12px;
+    font-weight: 700;
+    color: #5AB24B;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
     margin-bottom: 6px;
   }
-  .col-icon {
-    width:46px; height:46px; border-radius:12px;
-    display:flex; align-items:center; justify-content:center;
+  .slide-title {
+    font-size: 28px;
+    font-weight: 800;
+    color: #1A1F26;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    margin-bottom: 24px;
+    max-width: 1000px;
   }
-  .col-icon.green { background: rgba(90,178,75,0.14); color:#5AB24B; }
-  .col-icon.blue { background: rgba(0,157,213,0.14); color:#009DD5; }
-  .col-title { font-size: 22px; font-weight: 800; color:#1F2937; line-height:1.1; }
-  .col-sub { font-size: 12px; color:#706F6F; letter-spacing:0.08em; text-transform:uppercase; }
-  .num-list {
-    margin-top: 12px;
+  .grid-2 {
     display: grid;
-    grid-template-columns: 1fr;
-    gap: 8px;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    align-items: stretch;
   }
-  .num-row {
-    display:flex; align-items:flex-start; gap: 10px;
-    padding: 7px 10px;
+  .col-card {
+    background: #FAFBFC;
+    border: 1px solid #D0D5DA;
+    border-radius: 14px;
+    padding: 24px 26px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+  }
+  .col-card.blue { border-top: 4px solid #009DD5; }
+  .col-card.green { border-top: 4px solid #5AB24B; }
+  .col-card .col-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px dashed #D0D5DA;
+  }
+  .col-card .col-icon {
+    width: 36px;
+    height: 36px;
     border-radius: 8px;
-    background: #F9FAFB;
-    border: 1px solid #EEF1F4;
-    font-size: 13.5px;
-    color:#1F2937;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .col-card.blue .col-icon { background: #E6F4FA; color: #009DD5; }
+  .col-card.green .col-icon { background: #E8F5E9; color: #5AB24B; }
+  .col-card .col-icon .material-icons { font-size: 22px; }
+  .col-card .col-title {
+    font-size: 16px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .col-card.blue .col-title { color: #009DD5; }
+  .col-card.green .col-title { color: #5AB24B; }
+  .col-card .col-sub {
+    font-size: 11px;
+    color: #808890;
+    margin-top: 2px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  .lesson-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .lesson-list li {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .lesson-list .li-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 7px;
+    background: #FFFFFF;
+    border: 1px solid #D0D5DA;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: #009DD5;
+  }
+  .col-card.green .lesson-list .li-icon { color: #5AB24B; }
+  .lesson-list .li-icon .material-icons { font-size: 17px; }
+  .lesson-list .li-body {
+    font-size: 13px;
+    color: #1A1F26;
+    line-height: 1.5;
+    padding-top: 4px;
+  }
+  .lesson-list .li-body strong {
+    font-weight: 700;
+    color: #1A1F26;
+  }
+  .lesson-list .li-body .meta {
+    display: block;
+    font-size: 11px;
+    color: #808890;
+    margin-top: 2px;
     line-height: 1.4;
   }
-  .num-row .n {
-    width: 22px; height: 22px;
-    border-radius: 6px;
-    display:flex; align-items:center; justify-content:center;
-    font-size: 11px; font-weight:700;
-    flex-shrink:0;
+  .lesson-list.green-list { gap: 12px; }
+
+  .corner-deco {
+    position: absolute;
+    bottom: -30px;
+    right: -30px;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    pointer-events: none;
   }
-  .num-row .n.g { background:#5AB24B; color:#fff; }
-  .num-row .n.b { background:#009DD5; color:#fff; }
-  .num-row .check {
-    color:#5AB24B; flex-shrink:0; margin-top:2px;
+  .col-card.blue .corner-deco { background: radial-gradient(circle, rgba(0,157,213,0.07) 0%, rgba(0,157,213,0) 70%); }
+  .col-card.green .corner-deco { background: radial-gradient(circle, rgba(90,178,75,0.08) 0%, rgba(90,178,75,0) 70%); }
+
+  .footer-band {
+    position: absolute;
+    bottom: 26px;
+    left: 80px;
+    right: 64px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    color: #808890;
+    letter-spacing: 0.04em;
   }
-  .num-row .code {
-    color:#009DD5; flex-shrink:0; margin-top:2px;
-  }
-  .future-band {
-    background: linear-gradient(135deg, #E1F2F9 0%, #E8F5E8 100%);
-    border: 1px solid rgba(0,157,213,0.18);
-    border-radius: 14px;
-    padding: 14px 18px;
-    display:flex; align-items:center; gap:16px;
-  }
-  .future-pill {
-    display:inline-flex; align-items:center; gap:6px;
-    padding: 5px 11px; border-radius: 9999px;
-    background: #FFFFFF;
-    border: 1px solid #E0E2E5;
-    font-size: 12px;
-    color:#1F2937;
-  }
+  .footer-band .left { display: flex; align-items: center; gap: 8px; }
+  .footer-band .left .material-icons { font-size: 14px; color: #5AB24B; }
 </style>
 </head>
 <body>
 <div class="slide">
-  <div class="top-bar" data-decor></div>
+  <div class="ribbon-green" data-decor aria-hidden="true"></div>
 
-  <!-- Header -->
-  <div class="absolute top-0 left-0 right-0 px-16 pt-9">
-    <div class="flex items-center justify-between">
-      <div class="flex items-center gap-3">
-        <span class="material-icons" style="color:#009DD5;font-size:26px;">flag</span>
-        <span style="font-size:13px;letter-spacing:0.18em;text-transform:uppercase;color:#706F6F;">Cierre del proyecto</span>
-      </div>
-      <span style="font-size:13px;color:#706F6F;">19 / 20</span>
-    </div>
-    <div class="mt-3 flex items-end justify-between">
-      <div>
-        <h1 style="font-size:32px;font-weight:800;color:#009DD5;line-height:1.1;letter-spacing:-0.01em;">Conclusiones y Aprendizajes</h1>
-        <p style="font-size:15px;color:#706F6F;margin-top:4px;">Resultados conseguidos frente a las competencias técnicas desarrolladas durante el proyecto</p>
-      </div>
-      <div class="flex items-center gap-2">
-        <span class="badge badge-accent">7 logros</span>
-        <span class="badge badge-primary">7 aprendizajes</span>
-      </div>
-    </div>
-  </div>
+  <div class="eyebrow-green">Conclusiones</div>
+  <h1 class="slide-title">Lecciones aprendidas y próximos pasos</h1>
 
-  <!-- Two columns -->
-  <div class="absolute" style="left:64px; right:64px; top:170px; bottom:140px;">
-    <div class="grid grid-cols-2 gap-5 h-full">
-      <!-- Lo que conseguimos -->
-      <div class="col-card green">
-        <div class="col-head">
-          <div class="col-icon green"><span class="material-icons" style="font-size:24px;">check_circle</span></div>
-          <div>
-            <div class="col-sub">Resultados</div>
-            <div class="col-title">Lo que conseguimos</div>
-          </div>
-        </div>
-        <div class="num-list">
-          <div class="num-row"><span class="n g">1</span><span>Sistema web full-stack funcional</span></div>
-          <div class="num-row"><span class="n g">2</span><span>9 vistas + 20+ endpoints API</span></div>
-          <div class="num-row"><span class="n g">3</span><span>6 plantillas de credenciales personalizables</span></div>
-          <div class="num-row"><span class="n g">4</span><span>Escáner QR con confirmación de 2 pasos</span></div>
-          <div class="num-row"><span class="n g">5</span><span>Exportaciones Word y Excel profesionales</span></div>
-          <div class="num-row"><span class="n g">6</span><span>KPIs interactivos con hover dinámico</span></div>
-          <div class="num-row"><span class="n g">7</span><span>Gestión de guardias con CRUD completo</span></div>
-        </div>
-      </div>
-
-      <!-- Aprendizajes técnicos -->
-      <div class="col-card blue">
-        <div class="col-head">
-          <div class="col-icon blue"><span class="material-icons" style="font-size:24px;">school</span></div>
-          <div>
-            <div class="col-sub">Competencias</div>
-            <div class="col-title">Aprendizajes técnicos</div>
-          </div>
-        </div>
-        <div class="num-list">
-          <div class="num-row"><span class="n b">1</span><span>Desarrollo full-stack con Next.js</span></div>
-          <div class="num-row"><span class="n b">2</span><span>Autenticación JWT + bcrypt</span></div>
-          <div class="num-row"><span class="n b">3</span><span>Prisma ORM + SQLite</span></div>
-          <div class="num-row"><span class="n b">4</span><span>Generación y escaneo de QR</span></div>
-          <div class="num-row"><span class="n b">5</span><span>Exportación de documentos Word/Excel</span></div>
-          <div class="num-row"><span class="n b">6</span><span>Diseño con paleta corporativa</span></div>
-          <div class="num-row"><span class="n b">7</span><span>Gestión de estado React (Context + Zustand)</span></div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Future band -->
-  <div class="absolute" style="left:64px; right:64px; bottom:54px;">
-    <div class="future-band">
-      <div class="flex items-center gap-3">
-        <div style="width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#009DD5,#5AB24B);display:flex;align-items:center;justify-content:center;">
-          <span class="material-icons" style="color:#fff;font-size:22px;">rocket_launch</span>
-        </div>
+  <div class="grid-2">
+    <!-- LEFT: Lecciones técnicas -->
+    <div class="col-card blue">
+      <div class="corner-deco" data-decor aria-hidden="true"></div>
+      <div class="col-head">
+        <div class="col-icon"><i class="material-icons">school</i></div>
         <div>
-          <div style="font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#706F6F;">Mejoras futuras</div>
-          <div style="font-size:14px;font-weight:700;color:#1F2937;">Próximos pasos del sistema</div>
+          <div class="col-title">Lecciones técnicas</div>
+          <div class="col-sub">4 hallazgos del proyecto</div>
         </div>
       </div>
-      <div class="flex items-center gap-2 flex-wrap ml-auto">
-        <span class="future-pill"><span class="material-icons" style="font-size:14px;color:#5AB24B;">smartphone</span>App móvil</span>
-        <span class="future-pill"><span class="material-icons" style="font-size:14px;color:#009DD5;">storage</span>Migración a MySQL</span>
-        <span class="future-pill"><span class="material-icons" style="font-size:14px;color:#5AB24B;">notifications_active</span>Notificaciones push</span>
+      <ul class="lesson-list">
+        <li>
+          <div class="li-icon"><i class="material-icons">schedule</i></div>
+          <div class="li-body"><strong>Zonas horarias: siempre explícitas</strong> con <code style="background:#E6EAEE;padding:1px 5px;border-radius:3px;font-family:'JetBrains Mono',monospace;font-size:11px;">Intl.DateTimeFormat</code><span class="meta">Nunca asumir TZ del proceso — el bug crítico lo demostró.</span></div>
+        </li>
+        <li>
+          <div class="li-icon"><i class="material-icons">storage</i></div>
+          <div class="li-body"><strong>Prisma+SQLite subestimado</strong>: ideal para volumen medio<span class="meta">Sin servidor, archivo único, migraciones type-safe.</span></div>
+        </li>
+        <li>
+          <div class="li-icon"><i class="material-icons">sync</i></div>
+          <div class="li-body"><strong>WebSocket separado del proceso principal</strong>: arquitectura escalable<span class="meta">Socket.io en puerto 3003, fallback HTTP automático.</span></div>
+        </li>
+        <li>
+          <div class="li-icon"><i class="material-icons">qr_code_2</i></div>
+          <div class="li-body"><strong>html5-qrcode</strong>: escaneo sin apps nativas<span class="meta">Solo navegador — cero fricción para guardias y admin.</span></div>
+        </li>
+      </ul>
+    </div>
+
+    <!-- RIGHT: Recomendaciones producción -->
+    <div class="col-card green">
+      <div class="corner-deco" data-decor aria-hidden="true"></div>
+      <div class="col-head">
+        <div class="col-icon"><i class="material-icons">rocket_launch</i></div>
+        <div>
+          <div class="col-title">Recomendaciones producción</div>
+          <div class="col-sub">5 pasos siguientes</div>
+        </div>
       </div>
+      <ul class="lesson-list green-list">
+        <li>
+          <div class="li-icon"><i class="material-icons">database</i></div>
+          <div class="li-body"><strong>Migrar a PostgreSQL</strong> si escala a toda la universidad<span class="meta">Concurrencia, respaldo y replicación nativa.</span></div>
+        </li>
+        <li>
+          <div class="li-icon"><i class="material-icons">science</i></div>
+          <div class="li-body"><strong>Pruebas automatizadas</strong> con Jest/Vitest/Playwright<span class="meta">Unit + integration + E2E sobre el flujo QR.</span></div>
+        </li>
+        <li>
+          <div class="li-icon"><i class="material-icons">rocket_launch</i></div>
+          <div class="li-body"><strong>CI/CD</strong> con GitHub Actions<span class="meta">Lint, test, build y deploy en cada push.</span></div>
+        </li>
+        <li>
+          <div class="li-icon"><i class="material-icons">backup</i></div>
+          <div class="li-body"><strong>Backups automáticos</strong> programados<span class="meta">Snapshot diario de SQLite y export a almacenamiento externo.</span></div>
+        </li>
+        <li>
+          <div class="li-icon"><i class="material-icons">monitoring</i></div>
+          <div class="li-body"><strong>Monitorización</strong> con PM2 o Datadog<span class="meta">Métricas de proceso, alertas y trazas en tiempo real.</span></div>
+        </li>
+      </ul>
     </div>
   </div>
 
-  <!-- Footer -->
-  <div class="absolute bottom-3 left-16 right-16 flex items-center justify-between" style="font-size:12px;color:#706F6F;">
-    <span>Sistema de Control de Asistencia Estudiantil QR</span>
-    <span>Franco · Enero – Junio 2026</span>
-  </div>
+  <div class="page-num">19</div>
+  <div class="brand-mark">Sistema de Asistencia QR</div>
 </div>
-
-<aside data-notes class="hidden">
-El proyecto cumplió sus objetivos: se entregó un sistema web full-stack funcional con nueve vistas y más de veinte endpoints, seis plantillas de credenciales, un escáner QR con confirmación de dos pasos, exportaciones profesionales a Word y Excel, KPIs interactivos y un CRUD completo de guardias. En paralelo, los aprendizajes técnicos fueron sólidos: desarrollo full-stack con Next.js, autenticación con JWT y bcrypt, modelado con Prisma y SQLite, generación y lectura de códigos QR, generación de documentos, diseño con paleta corporativa y gestión de estado en React. Como mejoras futuras se plantean una aplicación móvil para el guardia, migración a MySQL para entornos de mayor concurrencia y notificaciones push que avisen en tiempo real sobre novedades de asistencia.
-</aside>
 </body>
 </html>
