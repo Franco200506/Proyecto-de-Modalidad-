@@ -206,17 +206,12 @@ export function LoginView() {
           marginTop: '1.75rem',
           paddingTop: '1.25rem',
           borderTop: '1px solid #E8EAEC',
-          fontSize: '0.75rem',
-          color: '#706F6F',
+          fontSize: '0.6875rem',
+          color: '#A8A7A7',
           textAlign: 'center',
           fontWeight: 500,
         }}>
-          <div style={{ marginBottom: '0.375rem' }}>
-            <strong style={{ color: NEGRO }}>Admin:</strong> admin / adminpassword
-          </div>
-          <div>
-            <strong style={{ color: NEGRO }}>Guardia:</strong> jose.cordonero / 12345
-          </div>
+          Sistema de Control de Asistencia · v1.0.0
         </div>
       </div>
     </div>

@@ -347,3 +347,24 @@ Stage Summary:
   • Guardia:  jose.cordonero / 12345
 - Pantalla de login muestra las credenciales visibles como antes
 - Sistema operativo y listo para uso
+
+---
+Task ID: ocultar-credenciales-login
+Agent: Super Z (main)
+Task: Ocultar las credenciales visibles en la pantalla de login, manteniendo las mismas credenciales activas.
+
+Work Log:
+- Edité LoginView.tsx: removí el bloque que mostraba "Admin: admin / adminpassword" y "Guardia: jose.cordonero / 12345"
+- Reemplacé por un footer discreto: "Sistema de Control de Asistencia · v1.0.0"
+- Las credenciales siguen activas en la base de datos (sin cambios)
+- Verifiqué que ambos logins siguen funcionando via API:
+  • admin / adminpassword → JWT válido
+  • jose.cordonero / 12345 → JWT válido
+- Servidor responde HTTP 200
+
+Stage Summary:
+- Pantalla de login limpia, sin credenciales visibles
+- Credenciales activas sin cambios:
+  • Admin:    admin / adminpassword
+  • Guardia:  jose.cordonero / 12345
+- Footer discreto con la versión del sistema
