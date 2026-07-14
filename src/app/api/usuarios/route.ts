@@ -2,12 +2,38 @@ import { NextRequest, NextResponse } from 'next/server'
 import { db } from '@/lib/db'
 import { requireAuth, requireRole, hashPassword } from '@/lib/auth'
 
-// GET /api/usuarios — lista todos los usuarios
+// GET /api/usuarios — lista todos los usuarios (o busca por username si se pasa ?username=)
 export async function GET(req: NextRequest) {
   const auth = requireAuth(req)
   if ('error' in auth) return auth.error
 
   try {
+    const { searchParams } = new URL(req.url)
+    const usernameFilter = searchParams.get('username')
+
+    if (usernameFilter) {
+      // Búsqueda por username específico
+      const usuario = await db.usuario.findUnique({
+        where: { username: usernameFilter },
+        select: {
+          id: true,
+          username: true,
+          nombre_completo: true,
+          rol: true,
+          estado: true,
+          created_at: true,
+        },
+      })
+      if (!usuario) {
+        return NextResponse.json(
+          { error: 'Usuario no encontrado' },
+          { status: 404 }
+        )
+      }
+      return NextResponse.json(usuario)
+    }
+
+    // Lista completa
     const usuarios = await db.usuario.findMany({
       orderBy: { created_at: 'desc' },
       select: {

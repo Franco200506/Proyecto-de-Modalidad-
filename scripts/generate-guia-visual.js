@@ -348,21 +348,42 @@ function buildLogin() {
   return [
     heading1("1. Iniciar Sesión"),
     body("Para acceder al sistema necesitas tu usuario y contraseña de administrador. El proceso es simple y rápido."),
-    ...screenshot(`${SHOTS}/01_login.png`, "Pantalla de inicio de sesión del sistema."),
+    ...screenshot(`${SHOTS}/new_login.png`, "Pantalla de inicio de sesión actualizada. Sin credenciales visibles y con el enlace \"¿Olvidaste tu contraseña?\"."),
     ...paso(1, "Abre el sistema", "Ingresa la URL del sistema en tu navegador (Chrome o Edge recomendados)."),
     ...paso(2, "Escribe tu usuario", "En el primer campo, ingresa tu nombre de usuario asignado (ej: admin)."),
     ...paso(3, "Escribe tu contraseña", "En el segundo campo, ingresa tu contraseña. Los caracteres se ocultan por seguridad."),
     ...paso(4, "Haz clic en \"Ingresar\"", "Si las credenciales son correctas, serás llevado al Dashboard."),
-    ...screenshot(`${SHOTS}/02_login_filled.png`, "Formulario de login con credenciales ingresadas, listo para enviar."),
     spacer(),
-    adv("Si fallas 3 veces seguidas, espera unos minutos antes de reintentar. Si persiste, contacta a soporte técnico para verificar tu cuenta."),
+    adv("Si fallas 3 veces seguidas, espera unos minutos antes de reintentar. Si persiste, usa el enlace \"¿Olvidaste tu contraseña?\"."),
     tip("Por seguridad, cierra sesión cuando termines (botón en la esquina superior derecha). El sistema cierra sesión automáticamente tras 24 horas de inactividad."),
+  ];
+}
+
+function buildRecuperarPassword() {
+  return [
+    heading1("2. Recuperar Contraseña"),
+    body("Si olvidas tu contraseña, el sistema tiene un flujo de recuperación que te permite solicitar una nueva contraseña al administrador directamente desde la pantalla de login."),
+    ...screenshot(`${SHOTS}/new_recuperar_paso1.png`, "Modal de recuperar contraseña — Paso 1: instrucciones y verificación de usuario."),
+    heading2("Cómo recuperar tu contraseña"),
+    ...paso(1, "Haz clic en \"¿Olvidaste tu contraseña?\"", "Enlace azul debajo del botón \"Ingresar\" en la pantalla de login."),
+    ...paso(2, "Lee las instrucciones", "El modal explica el proceso en 4 pasos y muestra los datos de contacto del administrador."),
+    ...paso(3, "Escribe tu usuario", "En el campo de texto, ingresa tu nombre de usuario para verificar que existe en el sistema."),
+    ...paso(4, "Haz clic en \"Continuar\"", "El sistema verifica que tu usuario exista y esté activo."),
+    ...screenshot(`${SHOTS}/new_recuperar_paso2.png`, "Paso 2: formulario para verificar tu identidad con nombre completo y motivo."),
+    ...paso(5, "Completa el formulario", "Escribe tu nombre completo y el motivo de la solicitud (ej: \"Olvidé mi contraseña\")."),
+    ...paso(6, "Envía la solicitud", "Haz clic en \"Enviar solicitud\". Verás una pantalla de confirmación."),
+    ...screenshot(`${SHOTS}/new_recuperar_paso3_confirmacion.png`, "Paso 3: confirmación de envío con detalles de la solicitud y datos de contacto."),
+    heading2("¿Qué pasa después?"),
+    body("El administrador recibirá tu solicitud en su panel de \"Solicitudes\". La revisará y, si todo está correcto, restablecerá tu contraseña. Recibirás la nueva contraseña temporal a través del canal institucional (correo o llamada) dentro de las 24 horas hábiles."),
+    spacer(),
+    nota("El sistema limita a 3 solicitudes pendientes por usuario. Si ya tienes 3 solicitudes sin atender, debes esperar a que el administrador las procese o contactarlo directamente."),
+    adv("Si necesitas acceso urgente (no puedes esperar 24 horas), llama directamente al administrador: +502 2222-3333."),
   ];
 }
 
 function buildDashboard() {
   return [
-    heading1("2. Dashboard"),
+    heading1("3. Dashboard"),
     body("El Dashboard es tu pantalla principal. Aquí ves en tiempo real cuántos estudiantes han ingresado, cuántos llegaron tarde, y los últimos registros. Es como el \"tablero de control\" del sistema."),
     ...screenshot(`${SHOTS}/03_dashboard.png`, "Dashboard del administrador con KPIs y tabla de últimos registros."),
     heading2("Qué verás en el Dashboard"),
@@ -380,7 +401,7 @@ function buildDashboard() {
 
 function buildEstudiantes() {
   return [
-    heading1("3. Gestión de Estudiantes"),
+    heading1("4. Gestión de Estudiantes"),
     body("Aquí creas, editas, buscas y eliminas los estudiantes del sistema. Cada estudiante tiene un carnet único que se codifica en su QR. Es el módulo que más usarás al inicio de cada semestre."),
     ...screenshot(`${SHOTS}/04_estudiantes.png`, "Lista de estudiantes registrados con búsqueda y filtros."),
     heading2("Buscar un estudiante"),
@@ -400,7 +421,7 @@ function buildEstudiantes() {
 
 function buildGenerarQR() {
   return [
-    heading1("4. Generar QR"),
+    heading1("5. Generar QR"),
     body("Este módulo te permite generar códigos QR para estudiantes individuales o en lote. El QR contiene el carnet del estudiante y es lo que el guardia escanea para registrar la asistencia."),
     ...screenshot(`${SHOTS}/05_generar_qr.png`, "Módulo de generación de códigos QR para credenciales estudiantiles."),
     heading2("Cuándo usarlo"),
@@ -418,7 +439,7 @@ function buildGenerarQR() {
 
 function buildReportes() {
   return [
-    heading1("5. Reportes"),
+    heading1("6. Reportes"),
     body("El módulo de reportes te permite generar informes de asistencia por rango de fechas, carrera, o estudiante específico. Puedes verlos en pantalla o exportarlos a Excel y Word para enviar a coordinación académica."),
     ...screenshot(`${SHOTS}/06_reportes.png`, "Módulo de reportes con filtros y tabla de resultados."),
     heading2("Tipos de reporte"),
@@ -438,7 +459,7 @@ function buildReportes() {
 
 function buildGuardias() {
   return [
-    heading1("6. Gestión de Guardias"),
+    heading1("7. Gestión de Guardias"),
     body("Aquí gestionas los usuarios del sistema: administradores y guardias de seguridad. Puedes crear nuevas cuentas, cambiar contraseñas, o suspender usuarios cuando sea necesario."),
     ...screenshot(`${SHOTS}/07_guardias.png`, "Lista de usuarios del sistema con sus roles y estados."),
     heading2("Crear un nuevo usuario"),
@@ -456,7 +477,7 @@ function buildGuardias() {
 
 function buildHorario() {
   return [
-    heading1("7. Configuración de Horario"),
+    heading1("8. Configuración de Horario"),
     body("Aquí defines la hora oficial de entrada y la tolerancia en minutos. Esta configuración determina qué registros se marcan como PUNTUAL o TARDÍA. Es una de las configuraciones más importantes del sistema."),
     ...screenshot(`${SHOTS}/08_horario.png`, "Configuración de horario con selector AM/PM y tolerancia en minutos."),
     heading2("Cómo funciona la puntualidad"),
@@ -474,14 +495,34 @@ function buildHorario() {
   ];
 }
 
+function buildSolicitudes() {
+  return [
+    heading1("9. Solicitudes de Recuperación"),
+    body("Cuando un usuario (admin o guardia) olvida su contraseña, puede solicitar recuperación desde la pantalla de login. Esas solicitudes llegan a este módulo, donde puedes verlas, atenderlas y restablecer la contraseña directamente."),
+    ...screenshot(`${SHOTS}/new_admin_solicitudes.png`, "Vista de Solicitudes del administrador con tarjetas de cada solicitud y opciones para restablecer o rechazar."),
+    heading2("Cómo atender una solicitud"),
+    ...paso(1, "Ve a \"Solicitudes\" en el menú lateral", "Verás el conteo de solicitudes pendientes en el badge del menú."),
+    ...paso(2, "Filtra por \"Pendientes\"", "Por defecto se muestran solo las pendientes. Puedes ver todas o solo atendidas con los filtros."),
+    ...paso(3, "Revisa los datos del solicitante", "Cada tarjeta muestra: nombre, username, motivo, fecha, IP, y datos del usuario verificado."),
+    ...paso(4, "Verifica la identidad", "Confirma que el nombre completo proporcionado coincide con el del usuario registrado en el sistema."),
+    ...paso(5, "Restablece la contraseña", "Haz clic en \"Restablecer contraseña\", escribe la nueva contraseña temporal (mín. 6 caracteres), y confirma."),
+    ...paso(6, "Comunica la nueva contraseña", "Entrega la contraseña temporal al usuario a través de un canal seguro (correo institucional o llamada)."),
+    heading2("Si necesitas rechazar una solicitud"),
+    body("Si la solicitud es sospechosa o los datos no coinciden, haz clic en \"Rechazar\". La solicitud se marca como rechazada y queda registrada para auditoría."),
+    spacer(),
+    adv("Nunca restablezcas una contraseña sin verificar primero que el nombre completo proporcionado coincide con el del usuario registrado. Esto previene suplantaciones."),
+    tip("El sistema registra la IP y el User-Agent de cada solicitud para auditoría. Si ves solicitudes desde IPs inusuales, verifica antes de atender."),
+  ];
+}
+
 function buildProblemasFrecuentes() {
   return [
-    heading1("8. Problemas Frecuentes"),
+    heading1("10. Problemas Frecuentes"),
     body("Soluciones rápidas a los problemas más comunes que puedes encontrar."),
 
     heading2("No puedo iniciar sesión"),
     bullet("Verifica que escribes usuario y contraseña exactamente como te los dieron (respeta mayúsculas/minúsculas)."),
-    bullet("Si olvidaste tu contraseña, contacta al soporte técnico para restablecerla."),
+    bullet("Si olvidaste tu contraseña, usa el enlace \"¿Olvidaste tu contraseña?\" para solicitar recuperación."),
     bullet("Verifica tu conexión a internet abriendo otra página web."),
 
     heading2("El Dashboard no se actualiza en tiempo real"),
@@ -502,7 +543,12 @@ function buildProblemasFrecuentes() {
     heading2("Un estudiante no aparece en el sistema"),
     bullet("Cambia el filtro de estado a \"todos\" por si está suspendido o inactivo."),
     bullet("Verifica que estás escribiendo el carnet correctamente."),
-    bullet("Si nunca fue creado, créalo siguiendo los pasos de la sección 3."),
+    bullet("Si nunca fue creado, créalo siguiendo los pasos de la sección 4."),
+
+    heading2("Recibí una solicitud de recuperación sospechosa"),
+    bullet("Verifica que el nombre completo proporcionado coincide con el del usuario registrado."),
+    bullet("Revisa la IP y User-Agent de la solicitud para detectar anomalías."),
+    bullet("Si tienes dudas, rechaza la solicitud y contacta directamente al usuario para confirmar."),
 
     spacer(),
     tip("Antes de contactar a soporte técnico, toma captura de pantalla del problema. Acelera mucho la resolución."),
@@ -511,7 +557,7 @@ function buildProblemasFrecuentes() {
 
 function buildCierre() {
   return [
-    heading1("9. Buenas Prácticas"),
+    heading1("11. Buenas Prácticas"),
     body("Para sacar el máximo provecho del sistema y evitar problemas a largo plazo:"),
 
     heading2("Backups periódicos"),
@@ -522,6 +568,9 @@ function buildCierre() {
 
     heading2("Gestión responsable de datos"),
     body("El sistema almacena información personal de estudiantes (nombres, correos, fotos). Accede a ella solo cuando haya razón institucional válida. No compartas tus credenciales con nadie."),
+
+    heading2("Atención de solicitudes de recuperación"),
+    body("Revisa diariamente el módulo de Solicitudes para atender a tiempo las peticiones de los usuarios. Restablece contraseñas solo tras verificar la identidad del solicitante."),
 
     heading2("Monitoreo de puntualidad"),
     body("Genera reportes mensuales y revisa patrones: carreras con muchas tardías, días de la semana con peor puntualidad, etc. Esta información puede informar decisiones académicas."),
@@ -543,12 +592,14 @@ async function main() {
   const bodyChildren = [
     ...buildIntroduccion(),
     ...buildLogin(),
+    ...buildRecuperarPassword(),
     ...buildDashboard(),
     ...buildEstudiantes(),
     ...buildGenerarQR(),
     ...buildReportes(),
     ...buildGuardias(),
     ...buildHorario(),
+    ...buildSolicitudes(),
     ...buildProblemasFrecuentes(),
     ...buildCierre(),
   ];

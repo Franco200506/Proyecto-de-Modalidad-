@@ -216,3 +216,66 @@ Stage Summary:
   • Guia_Administrador_Sistema_Asistencia_QR.docx (373 KB, formal admin)
   • Guia_Visual_Administrador.docx (6.5 MB, visual admin)
   • Guia_Visual_Guardia.docx (3.0 MB, visual guardia)
+
+---
+Task ID: recuperar-password
+Agent: Super Z (main)
+Task: Quitar credenciales de prueba del login y agregar flujo de "Olvidé mi contraseña" para que los usuarios puedan recuperar su acceso.
+
+Work Log:
+- Edité LoginView.tsx: removí el footer que mostraba credenciales de prueba (admin/adminpassword, jose.cordonero/12345)
+- Agregué botón "¿Olvidaste tu contraseña?" con ícono KeyRound debajo del botón Ingresar
+- Implementé modal RecuperarPasswordModal con flujo de 3 pasos:
+  • Paso 1 (instrucciones): explica el proceso + datos de contacto del admin + campo para verificar username
+  • Paso 2 (form): pide nombre completo y motivo tras verificar que el username existe
+  • Paso 3 (confirmación): muestra resumen de la solicitud + tiempo estimado + contacto urgente
+- Creé modelo SolicitudRecuperacion en schema.prisma con campos: id, username, nombre_completo, motivo, estado, ip_solicitante, user_agent, creado_en, atendida_en, atendida_por
+- Ejecuté prisma db push para sincronizar la BD
+- Creé 2 endpoints públicos (sin auth) para el flujo de recuperación:
+  • POST /api/auth/verificar-usuario: verifica si un username existe y está activo
+  • POST /api/auth/solicitar-recuperacion: registra la solicitud con rate limiting (máx 3 pendientes por usuario)
+- Creé 2 endpoints admin para gestionar solicitudes:
+  • GET /api/solicitudes-recuperacion: lista todas las solicitudes
+  • PATCH /api/solicitudes-recuperacion/[id]: actualiza estado (atendida/rechazada)
+- Modifiqué GET /api/usuarios para soportar filtro ?username= (usado por la vista de solicitudes)
+- Creé vista SolicitudesView.tsx para el admin:
+  • Stats rápidas (pendientes, total, atendidas)
+  • Filtros (pendientes/atendidas/todas)
+  • Tarjetas por solicitud con todos los datos (motivo, IP, user-agent, fecha)
+  • Botón "Restablecer contraseña" que abre formulario inline para asignar nueva contraseña
+  • Botón "Rechazar" para solicitudes sospechosas
+- Agregué item "Solicitudes" en el menú lateral del admin con ícono KeyRound
+- Agregué 'admin-solicitudes' al ViewKey en nav.ts
+- Registré la vista en page.tsx (import + case + adminViews array)
+- Capturé 7 nuevas screenshots: login actualizado, 3 pasos del modal, login lleno, vista de solicitudes del admin
+- Regeneré ambas guías visuales (admin y guardia) con:
+  • Nueva captura de login sin credenciales
+  • Nueva sección "Recuperar Contraseña" con capturas del flujo completo
+  • En la guía del admin: nueva sección "Solicitudes de Recuperación" explicando cómo atenderlas
+  • En la guía del guardia: nuevo problema frecuente "Olvidé mi contraseña" con pasos simplificados
+
+Stage Summary:
+- Funcionalidad completa de recuperación de contraseña implementada end-to-end:
+  • Usuario ve el enlace en el login (sin credenciales de prueba visibles)
+  • Usuario completa el formulario de 3 pasos → solicitud queda registrada
+  • Admin ve la solicitud en su panel "Solicitudes"
+  • Admin puede restablecer contraseña directamente desde la solicitud
+  • Admin puede rechazar solicitudes sospechosas
+  • Sistema registra IP y User-Agent para auditoría
+  • Rate limiting: máx 3 solicitudes pendientes por usuario
+- Archivos creados:
+  • src/views/SolicitudesView.tsx (vista del admin)
+  • src/app/api/auth/verificar-usuario/route.ts (público)
+  • src/app/api/auth/solicitar-recuperacion/route.ts (público)
+  • src/app/api/solicitudes-recuperacion/route.ts (admin)
+  • src/app/api/solicitudes-recuperacion/[id]/route.ts (admin)
+- Archivos modificados:
+  • src/views/LoginView.tsx (creenciales removidas + modal + link)
+  • prisma/schema.prisma (modelo SolicitudRecuperacion)
+  • src/lib/nav.ts (nueva vista admin-solicitudes)
+  • src/components/layout/Sidebar.tsx (item Solicitudes)
+  • src/app/page.tsx (import + case + adminViews)
+  • src/app/api/usuarios/route.ts (filtro ?username=)
+- Guías actualizadas:
+  • Guia_Visual_Administrador.docx (5.6 MB, ahora con sección Solicitudes)
+  • Guia_Visual_Guardia.docx (4.0 MB, ahora con sección Recuperar Contraseña)
