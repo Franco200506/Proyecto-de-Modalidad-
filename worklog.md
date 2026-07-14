@@ -162,3 +162,31 @@ Stage Summary:
 - 4 diagramas PNG embebidos (login, dashboard, crear estudiante, exportación)
 - Estilo: paso a paso, formal, con cajas de nota/advertencia/tip
 - Cubre: login, dashboard, estudiantes, horario, reportes, registro manual, FAQ, buenas prácticas
+
+---
+Task ID: guia-visual-admin
+Agent: Super Z (main)
+Task: Generar guía visual y dinámica para el administrador con capturas reales del proyecto e información resumida.
+
+Work Log:
+- Verifiqué que el servidor Next.js estuviera corriendo en localhost:3000
+- Creé script de Playwright (capture-screens.js) para automatizar capturas de las pantallas del admin
+- Tuve que investigar la estructura de la app: es SPA (no rutas URL), login en /api/auth (no /api/auth/login)
+- Inyecté el JWT en localStorage antes de navegar para simular sesión iniciada
+- Capturé 9 pantallas: login, login lleno, dashboard, estudiantes, generar QR, reportes, guardias, horario, formulario nuevo estudiante
+- Todas las capturas en alta resolución (2880x1800, deviceScaleFactor: 2)
+- Creé generate-guia-visual.js: documento Word moderno con paleta corporativa, capturas grandes (600px), texto resumido, cajas de nota/tip/advertencia, pasos numerados
+- Estructura: portada con banners azules y verdes + 9 secciones (intro, login, dashboard, estudiantes, QR, reportes, guardias, horario, problemas frecuentes, buenas prácticas)
+- Estilo Calibri (no Times New Roman como la guía anterior), más dinámico y visual
+- Sin TOC (más directo, menos burocrático)
+
+Stage Summary:
+- Guía visual generada: /home/z/my-project/download/Guia_Visual_Administrador.docx (6.5 MB)
+- 9 capturas de pantalla reales embebidas
+- Estilo moderno con paleta corporativa (azul #009DD5, verde #5AB24B)
+- Información resumida pero completa: cada módulo en 1-2 páginas con captura grande
+- Cajas de colores: azul (notas), verde (tips), amarillo (advertencias)
+- Pasos numerados destacados en azul corporativo
+- Usuarios ahora tienen 2 versiones de la guía:
+  • Guia_Administrador_Sistema_Asistencia_QR.docx (373 KB, formal, sin capturas, 8 capítulos detallados)
+  • Guia_Visual_Administrador.docx (6.5 MB, visual, con capturas, 9 secciones resumidas)
