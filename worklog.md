@@ -133,3 +133,32 @@ Stage Summary:
 - Ambos entregables ahora disponibles:
   • Word: Documentacion_Sistema_Asistencia_QR.docx (510 KB, 12 capítulos, ~40 páginas)
   • PPT:  Presentacion_Sistema_Asistencia_QR.pptx (9.5 MB, 20 slides)
+
+---
+Task ID: guia-admin-docx
+Agent: Super Z (main)
+Task: Generar Guía de Usuario detallada paso a paso para el rol administrador, en formato Word, con diagramas de flujo.
+
+Work Log:
+- Cargado skill docx (ya estaba en contexto)
+- Pregunté al usuario 6 preguntas de clarificación (formato, profundidad, módulos, estilo, visuales, tono)
+- Respuestas: Word .docx, Detallado (15-25 páginas), 5 módulos principales + registro manual, paso a paso, con diagramas, tono formal
+- Definí outline de 11 secciones con la herramienta Outline
+- Generé 4 diagramas PNG con graphviz: login, dashboard layout, crear estudiante, exportación
+- Reutilicé los helpers de docx del documento anterior (docx-helpers.js) y creé 4 nuevos módulos:
+  - guia-content-1.js (portada, introducción, capítulo 1)
+  - guia-content-2.js (capítulos 2 y 3)
+  - guia-content-3.js (capítulos 4, 5, 6)
+  - guia-content-4.js (capítulos 7 y 8)
+- Implementé helpers específicos para guía: notaBox (azul), advertenciaBox (amarillo), tipBox (verde), paso() (numerado grande)
+- Portada académica R5 con título "Guía de Usuario - Rol Administrador"
+- TOC con 3 secciones (portada / TOC romana / cuerpo arábigo)
+- Ejecuté add_toc_placeholders.py: 83 headings indexados, 72 bookmarks
+- Postcheck: 0 errores, 2 warnings cosméticos
+
+Stage Summary:
+- Guía generada: /home/z/my-project/download/Guia_Administrador_Sistema_Asistencia_QR.docx (373 KB)
+- 8 capítulos + introducción + portada + TOC
+- 4 diagramas PNG embebidos (login, dashboard, crear estudiante, exportación)
+- Estilo: paso a paso, formal, con cajas de nota/advertencia/tip
+- Cubre: login, dashboard, estudiantes, horario, reportes, registro manual, FAQ, buenas prácticas
