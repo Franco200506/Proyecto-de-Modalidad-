@@ -257,10 +257,10 @@ function buildLogin() {
   return [
     heading1("1. Iniciar Sesión"),
     body("Cada vez que inicias tu turno, debes iniciar sesión con tu usuario y contraseña de guardia. El proceso es el mismo que el del administrador."),
-    ...screenshot(`${SHOTS}/new_login.png`, "Pantalla de inicio de sesión actualizada. Sin credenciales de prueba visibles y con el enlace \"¿Olvidaste tu contraseña?\"."),
+    ...screenshot(`${SHOTS}/clean_login.png`, "Pantalla de inicio de sesión del sistema."),
     ...paso(1, "Abre el sistema", "Ingresa la URL del sistema en el navegador (Chrome o Edge recomendados). Si no recuerdas la URL, pregunta al administrador."),
     ...paso(2, "Escribe tu usuario", "Generalmente es \"guardia\" o tu nombre de usuario asignado por el administrador."),
-    ...paso(3, "Escribe tu contraseña", "Los caracteres se ocultan con puntos por seguridad. Si la olvidas, usa el enlace \"¿Olvidaste tu contraseña?\"."),
+    ...paso(3, "Escribe tu contraseña", "Los caracteres se ocultan con puntos por seguridad. Si la olvidas, pide al administrador que la restablezca."),
     ...paso(4, "Haz clic en \"Ingresar\"", "Si las credenciales son correctas, serás llevado automáticamente al Lector QR."),
     spacer(),
     adv("Nunca compartas tu contraseña con otras personas, aunque sean colegas. Cada guardia debe tener su propia cuenta."),
@@ -268,32 +268,9 @@ function buildLogin() {
   ];
 }
 
-function buildRecuperarPassword() {
-  return [
-    heading1("2. Recuperar Contraseña"),
-    body("Si olvidas tu contraseña y no puedes iniciar sesión, el sistema te permite solicitar una recuperación directamente desde la pantalla de login. Solo necesitas saber tu nombre de usuario."),
-    ...screenshot(`${SHOTS}/new_recuperar_paso1.png`, "Modal de recuperar contraseña — Paso 1: instrucciones y campo para verificar tu usuario."),
-    heading2("Pasos para recuperar tu contraseña"),
-    ...paso(1, "Haz clic en \"¿Olvidaste tu contraseña?\"", "Enlace azul debajo del botón \"Ingresar\" en la pantalla de login."),
-    ...paso(2, "Lee las instrucciones del modal", "Verás los pasos a seguir y los datos de contacto del administrador por si necesitas ayuda urgente."),
-    ...paso(3, "Escribe tu usuario", "En el campo de texto, ingresa tu nombre de usuario (el que usas para iniciar sesión)."),
-    ...paso(4, "Haz clic en \"Continuar\"", "El sistema verifica que tu usuario exista y esté activo."),
-    ...screenshot(`${SHOTS}/new_recuperar_paso2.png`, "Paso 2: formulario para completar tu nombre completo y el motivo de la solicitud."),
-    ...paso(5, "Completa tu nombre completo", "Escribe tu nombre completo tal como está registrado en el sistema."),
-    ...paso(6, "Escribe el motivo", "Por ejemplo: \"Olvidé mi contraseña y necesito acceso para mi turno de hoy\"."),
-    ...paso(7, "Haz clic en \"Enviar solicitud\"", "El sistema registra tu solicitud y te muestra una confirmación."),
-    ...screenshot(`${SHOTS}/new_recuperar_paso3_confirmacion.png`, "Paso 3: confirmación de envío con detalles y datos de contacto del administrador."),
-    heading2("¿Qué pasa después?"),
-    body("El administrador recibirá tu solicitud y restablecerá tu contraseña. Te entregará la nueva contraseña temporal a través del canal institucional (correo o llamada) dentro de las 24 horas hábiles."),
-    spacer(),
-    adv("Si necesitas acceso urgente y no puedes esperar 24 horas (por ejemplo, ya estás en el portón y comienza tu turno), llama directamente al administrador: +502 2222-3333."),
-    nota("El sistema solo permite 3 solicitudes pendientes por usuario. Si ya enviaste 3 y ninguna ha sido atendida, debes esperar o contactar directamente al administrador."),
-  ];
-}
-
 function buildEscanearQR() {
   return [
-    heading1("3. Escanear QR"),
+    heading1("2. Escanear QR"),
     body("Esta es tu herramienta principal. Cada estudiante tiene un código QR en su credencial; al escanearlo, el sistema registra automáticamente la entrada o salida, calcula si llegó puntual o tarde, y actualiza el dashboard del administrador en tiempo real."),
     ...screenshot(`${SHOTS}/guardia_01_lector_qr.png`, "Vista principal del Lector QR. La cámara se activa al hacer clic en \"Iniciar escáner\"."),
     heading2("Pasos para escanear"),
@@ -314,7 +291,7 @@ function buildEscanearQR() {
 
 function buildRegistroRapido() {
   return [
-    heading1("4. Registro Rápido Manual"),
+    heading1("3. Registro Rápido Manual"),
     body("Cuando el QR no se puede escanear (estudiante olvidó su credencial, el código está dañado, la cámara no funciona, etc.), usas el Registro Rápido. Escribes el carnet del estudiante y el sistema hace el resto igual que con el QR."),
     ...screenshot(`${SHOTS}/guardia_02_registro_rapido.png`, "Vista del Registro Rápido. A la izquierda, el formulario de búsqueda. A la derecha, el historial de registros del día."),
     heading2("Pasos para registrar manualmente"),
@@ -340,7 +317,7 @@ function buildRegistroRapido() {
 
 function buildHistorial() {
   return [
-    heading1("5. Historial del Día"),
+    heading1("4. Historial del Día"),
     body("Tanto en el Lector QR como en el Registro Rápido, verás en la parte derecha (o inferior) una tabla con el historial de registros del día. Esta tabla te permite ver qué estudiantes ya registraron entrada o salida."),
     ...screenshot(`${SHOTS}/guardia_05_lector_qr_historial.png`, "Lector QR con el historial de registros visibles en la parte inferior."),
     heading2("Qué muestra el historial"),
@@ -358,7 +335,7 @@ function buildHistorial() {
 
 function buildExportar() {
   return [
-    heading1("6. Exportar Historial del Día"),
+    heading1("5. Exportar Historial del Día"),
     body("Al final de tu turno, puedes exportar el historial de registros del día a un archivo Excel o Word. Esto es útil para entregar un reporte al supervisor o llevar un control personal de tu jornada."),
     heading2("Pasos para exportar"),
     ...paso(1, "Ve al Lector QR o Registro Rápido", "Cualquiera de las dos vistas tiene el botón de exportación."),
@@ -372,7 +349,7 @@ function buildExportar() {
 
 function buildProblemas() {
   return [
-    heading1("7. Problemas Frecuentes"),
+    heading1("6. Problemas Frecuentes"),
     body("Soluciones rápidas a los problemas más comunes que puedes encontrar durante tu turno."),
 
     heading2("La cámara no se activa"),
@@ -396,10 +373,8 @@ function buildProblemas() {
     bullet("No intentes forzar el registro por Registro Rápido: el sistema también lo bloqueará."),
 
     heading2("Olvidé mi contraseña"),
-    bullet("Usa el enlace \"¿Olvidaste tu contraseña?\" en la pantalla de login."),
-    bullet("Escribe tu usuario, completa el formulario con tu nombre y motivo, y envía la solicitud."),
-    bullet("El administrador restablecerá tu contraseña en máximo 24 horas hábiles."),
-    bullet("Si es urgente (comienza tu turno), llama directamente al administrador: +502 2222-3333."),
+    bullet("No puedes recuperarla tú mismo. Pídele al administrador que te la restablezca."),
+    bullet("Mientras esperas, si hay otro guardia con sesión activa, pueden turnarse el dispositivo."),
 
     heading2("El sistema se quedó congelado"),
     bullet("Presiona F5 para refrescar la página. Si tienes que volver a iniciar sesión, hazlo."),
@@ -413,7 +388,7 @@ function buildProblemas() {
 
 function buildCierre() {
   return [
-    heading1("8. Buenas Prácticas del Guardia"),
+    heading1("7. Buenas Prácticas del Guardia"),
     body("Para que tu trabajo sea eficiente y el sistema funcione correctamente:"),
 
     heading2("Al inicio del turno"),
@@ -427,7 +402,7 @@ function buildCierre() {
     bullet("Si un estudiante reporta problemas con su QR, anota su carnet y repórtalo al administrador al final del turno."),
 
     heading2("Al final del turno"),
-    bullet("Exporta el historial del día (sección 6) si tu institución lo requiere."),
+    bullet("Exporta el historial del día (sección 5) si tu institución lo requiere."),
     bullet("Cierra sesión explícitamente con el botón \"Cerrar Sesión\"."),
     bullet("Si relevas a otro guardia, infórmale de cualquier incidencia (estudiantes con problemas, cámara lenta, etc.)."),
 
@@ -446,7 +421,6 @@ async function main() {
   const bodyChildren = [
     ...buildIntroduccion(),
     ...buildLogin(),
-    ...buildRecuperarPassword(),
     ...buildEscanearQR(),
     ...buildRegistroRapido(),
     ...buildHistorial(),

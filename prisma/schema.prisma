@@ -68,18 +68,3 @@ model HorarioConfig {
 
   @@map("horario_config")
 }
-
-model SolicitudRecuperacion {
-  id              Int      @id @default(autoincrement())
-  username        String   // nombre de usuario del solicitante
-  nombre_completo String   // nombre completo proporcionado por el solicitante
-  motivo          String   // motivo de la solicitud
-  estado          String   @default("pendiente") // 'pendiente' | 'atendida' | 'rechazada'
-  ip_solicitante  String?  // IP desde donde se hizo la solicitud (auditoría)
-  user_agent      String?  // User-Agent del navegador (auditoría)
-  creado_en       DateTime @default(now())
-  atendida_en     DateTime? // fecha en que el admin atendió la solicitud
-  atendida_por    Int?      // ID del admin que atendió (FK a Usuario)
-
-  @@map("solicitudes_recuperacion")
-}

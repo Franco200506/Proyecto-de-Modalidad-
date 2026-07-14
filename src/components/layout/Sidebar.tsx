@@ -1,7 +1,7 @@
 'use client'
 import { useAuth } from '@/context/AuthContext'
 import { useNav, type ViewKey } from '@/lib/nav'
-import { LayoutDashboard, Users, FolderClock, ScanLine, Zap, QrCode, UserCog, Clock, KeyRound } from 'lucide-react'
+import { LayoutDashboard, Users, FolderClock, ScanLine, Zap, QrCode, UserCog, Clock } from 'lucide-react'
 
 interface NavItem {
   view: ViewKey
@@ -16,7 +16,6 @@ const ADMIN_ITEMS: NavItem[] = [
   { view: 'admin-reportes', label: 'Reportes', icon: FolderClock },
   { view: 'admin-usuarios', label: 'Guardias', icon: UserCog },
   { view: 'admin-horario', label: 'Horario', icon: Clock },
-  { view: 'admin-solicitudes', label: 'Solicitudes', icon: KeyRound },
 ]
 
 const GUARDIA_ITEMS: NavItem[] = [

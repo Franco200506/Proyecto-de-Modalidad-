@@ -15,7 +15,6 @@ import { UsuariosView } from '@/views/UsuariosView'
 import { HorarioView } from '@/views/HorarioView'
 import { LectorQrView } from '@/views/LectorQrView'
 import { AsistenciaRapidaView } from '@/views/AsistenciaRapidaView'
-import { SolicitudesView } from '@/views/SolicitudesView'
 import { Loader2 } from 'lucide-react'
 
 function AppShell() {
@@ -40,7 +39,7 @@ function AppShell() {
   // Guard against role-restricted views
   useEffect(() => {
     if (!user) return
-    const adminViews = ['admin-dashboard', 'admin-estudiantes', 'admin-generador-qr', 'admin-buscador-qr', 'admin-reportes', 'admin-usuarios', 'admin-horario', 'admin-solicitudes']
+    const adminViews = ['admin-dashboard', 'admin-estudiantes', 'admin-generador-qr', 'admin-buscador-qr', 'admin-reportes', 'admin-usuarios', 'admin-horario']
     const guardiaViews = ['guardia-lector', 'guardia-asistencia-rapida']
     if (adminViews.includes(view) && !hasRole('admin')) {
       // Non-admin trying to access admin view → bounce to guardia
@@ -73,7 +72,6 @@ function AppShell() {
     case 'admin-reportes': content = <ReportesView />; break
     case 'admin-usuarios': content = <UsuariosView />; break
     case 'admin-horario': content = <HorarioView />; break
-    case 'admin-solicitudes': content = <SolicitudesView />; break
     case 'guardia-lector': content = <LectorQrView />; break
     case 'guardia-asistencia-rapida': content = <AsistenciaRapidaView />; break
     default: content = <LoginView />

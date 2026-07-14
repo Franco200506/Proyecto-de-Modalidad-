@@ -279,3 +279,37 @@ Stage Summary:
 - Guías actualizadas:
   • Guia_Visual_Administrador.docx (5.6 MB, ahora con sección Solicitudes)
   • Guia_Visual_Guardia.docx (4.0 MB, ahora con sección Recuperar Contraseña)
+
+---
+Task ID: quitar-recuperar-password
+Agent: Super Z (main)
+Task: Quitar la funcionalidad de recuperar contraseña completamente del sistema y de las guías.
+
+Work Log:
+- Reescribí LoginView.tsx al estado original (sin modal, sin link "¿Olvidaste tu contraseña?", sin import KeyRound/X/CheckCircle/Mail/Phone)
+- Eliminé 4 endpoints de API:
+  • /api/auth/verificar-usuario
+  • /api/auth/solicitar-recuperacion
+  • /api/solicitudes-recuperacion
+  • /api/solicitudes-recuperacion/[id]
+- Eliminé la vista src/views/SolicitudesView.tsx
+- Revertí src/lib/nav.ts (quité 'admin-solicitudes' del ViewKey)
+- Revertí src/components/layout/Sidebar.tsx (quité el item "Solicitudes" y el import KeyRound)
+- Revertí src/app/page.tsx (quité import de SolicitudesView, el case 'admin-solicitudes', y la entrada en adminViews array)
+- Revertí src/app/api/usuarios/route.ts al estado original (sin el filtro ?username=)
+- Eliminé el modelo SolicitudRecuperacion de prisma/schema.prisma
+- Ejecuté prisma db push: la tabla solicitudes_recuperacion fue eliminada de la BD
+- Verifiqué con grep que no quedaran referencias residuales: cero coincidencias
+- Tomé nueva captura clean_login.png con la pantalla de login ya limpia
+- Regeneré ambas guías visuales:
+  • Guia_Visual_Administrador.docx (4.4 MB, antes 5.6 MB): quité secciones "Recuperar Contraseña" y "Solicitudes de Recuperación"
+  • Guia_Visual_Guardia.docx (3.0 MB, antes 4.0 MB): quité sección "Recuperar Contraseña" y simplifiqué el problema "Olvidé mi contraseña" a la versión original
+
+Stage Summary:
+- Funcionalidad de recuperar contraseña completamente eliminada del sistema:
+  • Vista de login limpia (sin credenciales de prueba, sin enlace de recuperar)
+  • Sin endpoints de API relacionados
+  • Sin vista de Solicitudes en el panel del admin
+  • Sin modelo en la base de datos
+- Guías visuales regeneradas sin menciones a la funcionalidad
+- Sistema queda en estado pre-recuperación, igual que la versión original del proyecto

@@ -12,7 +12,6 @@ export type ViewKey =
   | 'admin-reportes'
   | 'admin-usuarios'
   | 'admin-horario'
-  | 'admin-solicitudes'
   | 'guardia-lector'
   | 'guardia-asistencia-rapida'
 
