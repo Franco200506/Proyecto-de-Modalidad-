@@ -313,3 +313,37 @@ Stage Summary:
   • Sin modelo en la base de datos
 - Guías visuales regeneradas sin menciones a la funcionalidad
 - Sistema queda en estado pre-recuperación, igual que la versión original del proyecto
+
+---
+Task ID: restaurar-credenciales
+Agent: Super Z (main)
+Task: Restaurar las credenciales originales del sistema para que el usuario pueda acceder.
+
+Work Log:
+- Creé script /home/z/my-project/scripts/restaurar-credenciales.js
+- Usé bcrypt para hashear las contraseñas originales: "adminpassword" y "12345"
+- Hice upsert del usuario admin:
+  • username: admin
+  • password: adminpassword (hasheado con bcrypt cost 10)
+  • rol: admin
+  • estado: activo
+  • nombre_completo: Administrador General
+- Hice upsert del usuario jose.cordonero:
+  • username: jose.cordonero
+  • password: 12345 (hasheado con bcrypt cost 10)
+  • rol: guardia
+  • estado: activo
+- Verifiqué via curl que ambos logins funcionan:
+  • POST /api/auth con admin/adminpassword → 200 + JWT
+  • POST /api/auth con jose.cordonero/12345 → 200 + JWT
+- Restauré el footer del LoginView.tsx que muestra las credenciales visibles en la pantalla de login:
+  • "Admin: admin / adminpassword"
+  • "Guardia: jose.cordonero / 12345"
+- Verifiqué que el servidor sigue respondiendo 200 tras el cambio
+
+Stage Summary:
+- Credenciales restauradas y funcionando:
+  • Admin:    admin / adminpassword
+  • Guardia:  jose.cordonero / 12345
+- Pantalla de login muestra las credenciales visibles como antes
+- Sistema operativo y listo para uso
