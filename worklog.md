@@ -396,3 +396,40 @@ Stage Summary:
 - 9 capítulos + bibliografía + tabla de contenido + portada formal
 - Estilo académico formal: Times New Roman, B/N puro, tablas three-line, justificado, sangría primera línea
 - Listo para defensa de proyecto y como documento de estudio
+
+---
+Task ID: album-capturas
+Agent: Super Z (main)
+Task: Crear documento solo de capturas del sistema en uso con explicación rápida por cada una.
+
+Work Log:
+- Tomé capturas exhaustivas de TODAS las vistas del sistema con Playwright:
+  • album_01: login vacío
+  • album_02: login con credenciales admin
+  • album_03: login con credenciales guardia
+  • album_04: dashboard admin
+  • album_05: lista de estudiantes
+  • album_06: formulario nuevo estudiante vacío
+  • album_07: formulario nuevo estudiante lleno
+  • album_08: generar QR
+  • album_10: reportes vacío
+  • album_11: reportes con datos
+  • album_12: usuarios/guardias
+  • album_13: horario
+  • album_14: lector QR del guardia
+  • album_15: registro rápido
+  • album_16: carnet ingresado
+  • album_17: estudiante encontrado
+  • album_18: historial del día
+- Total: 17 capturas reales del sistema en operación (resolución 2880×1800, deviceScaleFactor 2)
+- Creé generate-album-capturas.js con helpers: sectionTitle, captionTitle, infoBox (3 filas: QUÉ ES / QUÉ SE USÓ / CÓMO SE USA), bigImage, imageCaption, separator
+- Estructura: portada con banners azul+verde + introducción + 3 secciones (Login, Vistas Admin, Vistas Guardia) + cierre
+- Cada captura incluye: título numerado, imagen grande (580px), pie de imagen, caja de 3 filas con QUÉ ES / QUÉ SE USÓ / CÓMO SE USA
+- 17 capturas documentadas con explicaciones técnicas y operativas
+
+Stage Summary:
+- Álbum generado: /home/z/my-project/download/Album_Capturas_Sistema.docx (10.06 MB)
+- 17 capturas reales del sistema cubriendo las 10 vistas principales en sus diferentes estados
+- Para cada captura: qué es, qué tecnologías se usaron para construirla, cómo se usa en la operación diaria
+- Estilo moderno con paleta corporativa: azul #009DD5, verde #5AB24B, gris #706F6F
+- Cajas de información con 3 colores diferenciados (azul, verde, gris) para QUÉ ES / QUÉ SE USÓ / CÓMO SE USA
