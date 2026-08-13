@@ -36,8 +36,8 @@ export function Header() {
       {/* Logo + nombre */}
       <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
         <img
-          src="/logo-universidad.png"
-          alt="Logo Universidad"
+          src="/logo-unmrma.png"
+          alt="Logo UNMRMA"
           style={{ width: 40, height: 40, objectFit: 'contain', borderRadius: 6 }}
         />
         <div>

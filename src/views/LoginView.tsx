@@ -135,7 +135,7 @@ export function LoginView() {
             overflow: 'hidden',
           }}>
             <img
-              src="/logo-universidad.png"
+              src="/logo-unmrma.png"
               alt="Logo Universidad"
               style={{ width: '80%', height: '80%', objectFit: 'contain' }}
             />

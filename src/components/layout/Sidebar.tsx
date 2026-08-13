@@ -59,8 +59,8 @@ export function Sidebar() {
       }}>
         {/* Logo de la universidad */}
         <img
-          src="/logo-universidad.png"
-          alt="Logo Universidad"
+          src="/logo-unmrma.png"
+          alt="Logo UNMRMA"
           style={{
             width: 48,
             height: 48,

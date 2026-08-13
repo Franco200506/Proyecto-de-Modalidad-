@@ -1,103 +1,79 @@
 """
-Genera iconos PWA en todos los tamaños requeridos (72, 96, 128, 144, 152, 192, 384, 512).
-Crea un ícono con el logo "QR" sobre fondo azul corporativo.
+Genera TODOS los iconos PWA con el logo oficial de la UNMRMA.
+- Iconos "any": logo sobre fondo blanco circular azul
+- Iconos "maskable": logo original (sin convertir) sobre fondo azul completo
 """
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw
 import os
 
+LOGO_SRC = "/home/z/my-project/public/logo-unmrma.png"
 OUT = "/home/z/my-project/public/icons"
 os.makedirs(OUT, exist_ok=True)
 
-AZUL = (0, 157, 213)  # #009DD5
-AZUL_OSCURO = (0, 123, 168)  # #007BA8
+AZUL = (0, 157, 213)
 BLANCO = (255, 255, 255)
 
 SIZES = [72, 96, 128, 144, 152, 192, 384, 512]
 
-def generate_icon(size):
-    """Genera un ícono de `size` x `size` píxeles."""
-    img = Image.new("RGB", (size, size), AZUL)
+def load_logo():
+    """Carga el logo y lo convierte a RGB."""
+    logo = Image.open(LOGO_SRC).convert("RGB")
+    return logo
+
+def generate_any_icon(size, logo):
+    """Icono 'any': círculo azul de fondo + logo blanco dentro de círculo blanco."""
+    # Fondo blanco
+    img = Image.new("RGB", (size, size), BLANCO)
     draw = ImageDraw.Draw(img)
-    
-    # Margen del 10%
-    margin = int(size * 0.1)
-    inner = size - 2 * margin
-    
-    # Esquinas redondeadas (simuladas con un rectángulo blanco interior)
-    # En realidad pintamos el rectángulo blanco con esquinas redondeadas
-    radius = int(size * 0.18)
-    
-    # Rectángulo blanco redondeado
-    draw.rounded_rectangle(
+
+    # Círculo azul grande (cubre ~92% del icono)
+    margin = int(size * 0.04)
+    draw.ellipse(
         [margin, margin, size - margin, size - margin],
-        radius=radius,
-        fill=BLANCO,
-    )
-    
-    # Cuadrado interior azul (estilo QR) con esquinas redondeadas
-    inner_margin = int(size * 0.22)
-    inner_size = size - 2 * inner_margin
-    inner_radius = int(size * 0.08)
-    
-    draw.rounded_rectangle(
-        [inner_margin, inner_margin, size - inner_margin, size - inner_margin],
-        radius=inner_radius,
         fill=AZUL,
     )
-    
-    # Texto "QR" centrado
-    font_size = int(size * 0.32)
-    try:
-        # Buscar fuente del sistema
-        font_paths = [
-            "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
-            "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
-            "/usr/share/fonts/truetype/freefont/FreeSansBold.ttf",
-        ]
-        font = None
-        for fp in font_paths:
-            if os.path.exists(fp):
-                font = ImageFont.truetype(fp, font_size)
-                break
-        if font is None:
-            font = ImageFont.load_default()
-    except Exception:
-        font = ImageFont.load_default()
-    
-    text = "QR"
-    bbox = draw.textbbox((0, 0), text, font=font)
-    text_w = bbox[2] - bbox[0]
-    text_h = bbox[3] - bbox[1]
-    text_x = (size - text_w) // 2 - bbox[0]
-    text_y = (size - text_h) // 2 - bbox[1]
-    
-    draw.text((text_x, text_y), text, fill=BLANCO, font=font)
-    
-    # Decoración: 3 puntos en las esquinas (estilo QR)
-    dot_size = max(4, int(size * 0.06))
-    dot_margin = int(size * 0.12)
-    
-    # Esquina superior izquierda
-    draw.rectangle(
-        [dot_margin, dot_margin, dot_margin + dot_size * 2, dot_margin + dot_size * 2],
-        fill=BLANCO,
-    )
-    # Esquina superior derecha
-    draw.rectangle(
-        [size - dot_margin - dot_size * 2, dot_margin, size - dot_margin, dot_margin + dot_size * 2],
-        fill=BLANCO,
-    )
-    # Esquina inferior izquierda
-    draw.rectangle(
-        [dot_margin, size - dot_margin - dot_size * 2, dot_margin + dot_size * 2, size - dot_margin],
-        fill=BLANCO,
-    )
-    
+
+    # Logo redimensionado (ocupa ~55% del icono)
+    logo_size = int(size * 0.55)
+    logo_resized = logo.resize((logo_size, logo_size), Image.LANCZOS)
+
+    # Pegar el logo al centro
+    offset = ((size - logo_size) // 2, (size - logo_size) // 2)
+    img.paste(logo_resized, offset)
+
     img.save(f"{OUT}/icon-{size}x{size}.png", "PNG", optimize=True)
-    print(f"  ✅ icon-{size}x{size}.png")
+
+def generate_maskable_icon(size, logo):
+    """Icono 'maskable': fondo azul + logo original (sin convertir) al centro.
+    El logo debe ocupar el 'safe zone' (80% central) para adaptarse a cualquier forma."""
+    # Fondo azul completo
+    img = Image.new("RGB", (size, size), AZUL)
+
+    # Logo al 60% (dentro del safe zone de maskable)
+    logo_size = int(size * 0.60)
+    logo_resized = logo.resize((logo_size, logo_size), Image.LANCZOS)
+
+    offset = ((size - logo_size) // 2, (size - logo_size) // 2)
+    img.paste(logo_resized, offset)
+
+    img.save(f"{OUT}/icon-{size}x{size}-maskable.png", "PNG", optimize=True)
 
 if __name__ == "__main__":
-    print(f"Generando iconos PWA en {OUT}...")
+    print(f"Generando iconos PWA con logo UNMRMA en {OUT}...")
+    print(f"Logo fuente: {LOGO_SRC}")
+    print()
+
+    logo = load_logo()
+    print(f"Logo cargado: {logo.size[0]}x{logo.size[1]} (mode: {logo.mode})")
+    print()
+
     for s in SIZES:
-        generate_icon(s)
-    print(f"\n✅ {len(SIZES)} iconos generados")
+        generate_any_icon(s, logo)
+        print(f"  ✅ icon-{s}x{s}.png ({os.path.getsize(f'{OUT}/icon-{s}x{s}.png')} bytes)")
+
+    # Maskable solo para 192 y 512 (los que Android usa para adaptive icons)
+    for s in [192, 512]:
+        generate_maskable_icon(s, logo)
+        print(f"  ✅ icon-{s}x{s}-maskable.png ({os.path.getsize(f'{OUT}/icon-{s}x{s}-maskable.png')} bytes)")
+
+    print(f"\n✅ {len(SIZES) + 2} iconos generados")

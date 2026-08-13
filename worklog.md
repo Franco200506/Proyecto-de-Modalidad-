@@ -626,3 +626,49 @@ Stage Summary:
 - Soporte completo para iOS Safari: WebkitOverflowScrolling: touch, safe-area-inset para notch, overscroll-behavior: contain para evitar rebote
 - Bottom nav ahora es parte del flexbox (no position:fixed) — evita problemas de capas y solapamiento
 - Header ya no necesita position: sticky porque es hermano del main scrollable
+
+---
+Task ID: pwa-nombre-logo-oficial
+Agent: Super Z (main)
+Task: Ponerle el nombre del proyecto a la PWA descargable y usar el logo oficial de la UNMRMA que el usuario subió.
+
+Work Log:
+- Copié el logo subido por el usuario (upload/logo unmrma.png, 213×304px, modo paleta P sin transparencia) a public/logo-unmrma.png
+- Actualicé public/manifest.json:
+  • name: "Control de Asistencia Estudiantil por QR - UNMRMA" (antes: "Control de Asistencia QR")
+  • short_name: "Asistencia QR" (se mantiene, ideal para icono de escritorio)
+  • description: ampliada con nombre completo de la universidad
+  • Agregué 2 iconos maskable separados (192 y 512) además de los "any" existentes
+- Reescribí scripts/generate-pwa-icons.py para usar el logo oficial:
+  • Iconos "any": fondo blanco + círculo azul corporativo + logo original al centro (55% del tamaño)
+  • Iconos "maskable": fondo azul completo + logo original al 60% (dentro del safe zone para adaptive icons)
+  • Cambié el enfoque del maskable: en lugar de convertir el logo a blanco, uso el logo original porque ya tiene sus propios colores y no requiere transparencia
+- Actualicé src/app/layout.tsx:
+  • title: "Control de Asistencia Estudiantil por QR - UNMRMA"
+  • applicationName: "Asistencia QR - UNMRMA"
+  • authors: "Universidad Nacional Multidisciplinaria Ricardo Morales Avilés"
+  • keywords: agregadas UNMRMA y Ricardo Morales Avilés
+  • icons: 10 iconos declarados (8 any + 2 maskable) en lugar de los 8 anteriores sin separación
+- Actualicé 3 vistas para usar el nuevo logo:
+  • src/views/LoginView.tsx: logo-universidad.png → logo-unmrma.png
+  • src/components/layout/Header.tsx: logo-universidad.png → logo-unmrma.png (con alt "Logo UNMRMA")
+  • src/components/layout/Sidebar.tsx: logo-universidad.png → logo-unmrma.png (con alt "Logo UNMRMA")
+- Verifiqué accesibilidad de todos los assets:
+  • Servidor Next.js: HTTP 200
+  • manifest.json: HTTP 200
+  • logo-unmrma.png: HTTP 200
+  • 8 iconos any (72-512px): todos HTTP 200
+  • 2 iconos maskable (192, 512): ambos HTTP 200
+  • Title de la página: <title>Control de Asistencia Estudiantil por QR - UNMRMA</title>
+- Verifiqué tamaños y dimensiones de iconos:
+  • 8 iconos any (8.5KB - 33KB c/u, dimensiones correctas 72-512px)
+  • 2 iconos maskable (8.9KB y 35KB, dimensiones 192x192 y 512x512)
+
+Stage Summary:
+- PWA descargable ahora muestra:
+  • Nombre completo: "Control de Asistencia Estudiantil por QR - UNMRMA"
+  • Nombre corto (icono): "Asistencia QR"
+  • Logo oficial de la UNMRMA en todos los iconos (72px a 512px)
+  • Logo oficial en el login, header admin/guardia, y sidebar
+- Al instalar la app en Android/iOS/Windows, el ícono en el escritorio será el logo oficial de la universidad
+- Configuración completa: manifest + layout + 3 vistas actualizadas para usar el nuevo logo

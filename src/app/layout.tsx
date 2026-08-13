@@ -11,12 +11,12 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Control de Asistencia | Sistema QR",
+  title: "Control de Asistencia Estudiantil por QR - UNMRMA",
   description: "Sistema de Control de Asistencia Estudiantil mediante códigos QR - Universidad Nacional Multidisciplinaria Ricardo Morales Avilés",
-  keywords: ["asistencia", "QR", "estudiantes", "universidad", "control", "PWA"],
-  authors: [{ name: "Sistema de Asistencia" }],
+  keywords: ["asistencia", "QR", "estudiantes", "universidad", "control", "PWA", "UNMRMA", "Ricardo Morales Avilés"],
+  authors: [{ name: "Universidad Nacional Multidisciplinaria Ricardo Morales Avilés" }],
   manifest: "/manifest.json",
-  applicationName: "Control de Asistencia QR",
+  applicationName: "Asistencia QR - UNMRMA",
   appleWebApp: {
     capable: true,
     title: "Asistencia QR",
@@ -33,8 +33,10 @@ export const metadata: Metadata = {
       { url: "/icons/icon-144x144.png", sizes: "144x144", type: "image/png" },
       { url: "/icons/icon-152x152.png", sizes: "152x152", type: "image/png" },
       { url: "/icons/icon-192x192.png", sizes: "192x192", type: "image/png", purpose: "any" },
+      { url: "/icons/icon-192x192-maskable.png", sizes: "192x192", type: "image/png", purpose: "maskable" },
       { url: "/icons/icon-384x384.png", sizes: "384x384", type: "image/png" },
       { url: "/icons/icon-512x512.png", sizes: "512x512", type: "image/png", purpose: "any" },
+      { url: "/icons/icon-512x512-maskable.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
     ],
     apple: [
       { url: "/icons/icon-152x152.png", sizes: "152x152", type: "image/png" },

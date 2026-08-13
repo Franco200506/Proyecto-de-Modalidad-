@@ -1,7 +1,7 @@
 {
-  "name": "Control de Asistencia QR",
+  "name": "Control de Asistencia Estudiantil por QR - UNMRMA",
   "short_name": "Asistencia QR",
-  "description": "Sistema de Control de Asistencia Estudiantil por Código QR - Universidad Nacional Multidisciplinaria Ricardo Morales Avilés",
+  "description": "Sistema de Control de Asistencia Estudiantil mediante códigos QR de la Universidad Nacional Multidisciplinaria Ricardo Morales Avilés",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#FFFFFF",
@@ -45,7 +45,13 @@
       "src": "/icons/icon-192x192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-192x192-maskable.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
     },
     {
       "src": "/icons/icon-384x384.png",
@@ -57,7 +63,13 @@
       "src": "/icons/icon-512x512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512x512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ],
   "shortcuts": [
