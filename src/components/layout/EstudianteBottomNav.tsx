@@ -20,17 +20,12 @@ export function EstudianteBottomNav() {
 
   return (
     <nav style={{
-      position: 'fixed',
-      bottom: 0,
-      left: '50%',
-      transform: 'translateX(-50%)',
-      width: '100%',
-      maxWidth: '480px',
       background: '#FFFFFF',
       borderTop: '1px solid #E0E2E5',
       display: 'flex',
       padding: '0.5rem 0',
       paddingBottom: 'calc(0.5rem + env(safe-area-inset-bottom, 0px))',
+      flexShrink: 0,  // no se encoja: la bottom nav siempre tiene tamaño fijo
       zIndex: 100,
       boxShadow: '0 -4px 20px rgba(0, 0, 0, 0.06)',
     }}>

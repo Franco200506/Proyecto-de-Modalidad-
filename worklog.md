@@ -586,3 +586,43 @@ Stage Summary:
 - Notificación visual con animación al recibir un nuevo registro (5 segundos visible)
 - Indicador permanente de "conexión en tiempo real activada"
 - Sin cargas innecesarias: la primera carga muestra spinner, las subsiguientes son transparentes al usuario
+
+---
+Task ID: fix-scroll-movil-estudiante
+Agent: Super Z (main)
+Task: Corregir el problema de que no se podía hacer scroll en móvil en las vistas del estudiante.
+
+Work Log:
+- Diagnóstico: el layout anterior usaba `minHeight: '100vh'` en el contenedor padre. Como `min-height` no limita la altura máxima, el contenedor crecía con el contenido y el `<main>` con `overflowY: 'auto'` nunca necesitaba hacer scroll interno. El body entero hacía scroll, pero como el body tiene `overflow: hidden` en globals.css, esto bloqueaba el scroll en móvil.
+- Solución aplicada (4 archivos modificados):
+
+1. src/app/page.tsx (contenedor principal del estudiante):
+   • Cambio clave: `minHeight: '100vh'` → `position: 'fixed'; top: 0; left: 0; right: 0; bottom: 0`
+   • Agregado `overflow: 'hidden'` al contenedor padre (para que SOLO el <main> haga scroll)
+   • En el <main>: agregado `overflowX: 'hidden'`, `overscrollBehavior: 'contain'`, `WebkitOverflowScrolling: 'touch'`
+   • Removido el `paddingBottom: 'calc(80px + env(safe-area-inset-bottom, 0px))'` (ya no necesario porque la bottom nav ahora es parte del flexbox)
+
+2. src/components/layout/EstudianteHeader.tsx:
+   • Removido `position: 'sticky'; top: 0` (ya no es necesario: el header es ahora hermano del <main> scrollable, no su ancestro)
+   • Agregado `flexShrink: 0` para que el header siempre tenga tamaño fijo y no se encoja
+   • Agregado `paddingTop: 'calc(0.75rem + env(safe-area-inset-top, 0px))'` para soportar notch superior en iPhone
+
+3. src/components/layout/EstudianteBottomNav.tsx:
+   • Removido `position: 'fixed'; bottom: 0; left: 50%; transform: translateX(-50%)` (causaba problemas de capa y solapamiento)
+   • Cambio a flexbox puro: la bottom nav ahora es un hijo flex del contenedor fixed, con `flexShrink: 0`
+
+4. src/app/globals.css:
+   • Ya existía `html, body { overflow: hidden; height: 100%; margin: 0 }` — esto es correcto para el patrón de layout mobile app
+   • Las animaciones fadeInDown y pulse ya estaban agregadas en commit anterior
+
+- Verificación con script automatizado (capture-scroll-test.js):
+  • Layout diagnosticado: mainOverflowY: 'auto', mainHeight: 700px, mainScrollHeight: 751, mainClientHeight: 700, canScroll: true
+  • El <main> tiene altura limitada (700px), contenido más grande (751px), y scroll habilitado
+  • Se tomaron 3 capturas: top, middle, bottom — confirmando que el scroll funciona verticalmente
+
+Stage Summary:
+- Scroll móvil restaurado en todas las vistas del estudiante (Carnet y Asistencia)
+- Layout cambiado a patrón "app mobile native": contenedor fixed full-screen + header fijo + main scrollable + bottom nav fija
+- Soporte completo para iOS Safari: WebkitOverflowScrolling: touch, safe-area-inset para notch, overscroll-behavior: contain para evitar rebote
+- Bottom nav ahora es parte del flexbox (no position:fixed) — evita problemas de capas y solapamiento
+- Header ya no necesita position: sticky porque es hermano del main scrollable

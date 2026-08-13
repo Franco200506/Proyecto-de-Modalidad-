@@ -26,12 +26,12 @@ export function EstudianteHeader() {
       background: '#FFFFFF',
       borderBottom: '1px solid #E0E2E5',
       padding: '0.75rem 1rem',
+      paddingTop: 'calc(0.75rem + env(safe-area-inset-top, 0px))',  // espacio para notch superior
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'space-between',
       gap: '0.75rem',
-      position: 'sticky',
-      top: 0,
+      flexShrink: 0,  // no se encoja: el header siempre tiene tamaño fijo
       zIndex: 50,
       boxShadow: '0 2px 8px rgba(0,0,0,0.04)',
     }}>

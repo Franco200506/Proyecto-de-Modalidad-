@@ -83,20 +83,24 @@ function AppShell() {
 
     return (
       <div style={{
-        minHeight: '100vh',
+        position: 'fixed',
+        top: 0, left: 0, right: 0, bottom: 0,
         display: 'flex',
         flexDirection: 'column',
         background: '#F5F8FA',
         maxWidth: '480px',
         margin: '0 auto',
         boxShadow: '0 0 40px rgba(0,0,0,0.08)',
+        overflow: 'hidden',  // el contenedor padre NO hace scroll; solo el <main>
       }}>
         <EstudianteHeader />
         <main style={{
           flex: 1,
           overflowY: 'auto',
-          paddingBottom: '80px',  // espacio para bottom nav
-          WebkitOverflowScrolling: 'touch',
+          overflowX: 'hidden',
+          overscrollBehavior: 'contain',  // evita propagación del scroll al body
+          WebkitOverflowScrolling: 'touch',  // scroll suave en iOS
+          position: 'relative',
         }}>
           {content}
         </main>
