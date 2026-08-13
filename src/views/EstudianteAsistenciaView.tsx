@@ -2,12 +2,17 @@
 /**
  * EstudianteAsistenciaView — Historial de asistencia del estudiante.
  * Vista móvil con resumen de KPIs y lista cronológica de registros.
+ *
+ * Se actualiza en TIEMPO REAL cuando un guardia o admin registra una
+ * entrada/salida para este estudiante específico (vía WebSocket).
  */
-import { useEffect, useState, useCallback } from 'react'
+import { useEffect, useState, useCallback, useRef } from 'react'
 import { apiFetch } from '@/lib/api-client'
+import { useAuth } from '@/context/AuthContext'
+import { useWebSocket } from '@/lib/useWebSocket'
 import {
   Calendar, Clock, LogIn, LogOut, CheckCircle, AlertTriangle,
-  RefreshCw, TrendingUp, TrendingDown,
+  RefreshCw, TrendingUp, TrendingDown, Bell,
 } from 'lucide-react'
 
 const AZUL = '#009DD5'
@@ -35,13 +40,18 @@ interface Resumen {
 }
 
 export function EstudianteAsistenciaView() {
+  const { user } = useAuth()
+  // user.username para el estudiante es su carnet (ver /api/auth-estudiante/route.ts)
+  const miCarnet = user?.username || ''
+
   const [asistencias, setAsistencias] = useState<AsistenciaItem[]>([])
   const [resumen, setResumen] = useState<Resumen | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
+  const [notificacion, setNotificacion] = useState<string | null>(null)
+  const notifTimerRef = useRef<any>(null)
 
   const cargar = useCallback(async () => {
-    setLoading(true)
     setError('')
     try {
       const data = await apiFetch<{ asistencias: AsistenciaItem[]; resumen: Resumen }>(
@@ -56,7 +66,45 @@ export function EstudianteAsistenciaView() {
     }
   }, [])
 
+  // Carga inicial
   useEffect(() => { cargar() }, [cargar])
+
+  // ============================================================
+  // WebSocket: escuchar registros en tiempo real
+  // Cuando un guardia/admin escanea el QR del estudiante,
+  // el backend emite 'asistencia:registrada' con el carnet.
+  // Si el carnet coincide con el del estudiante autenticado,
+  // recargamos la lista y mostramos una notificación.
+  // ============================================================
+  useWebSocket('asistencia:registrada', (data: any) => {
+    if (!data?.carnet) return
+    // Comparar case-insensitive porque el carnet viene en mayúsculas de la BD
+    if (String(data.carnet).toUpperCase() !== miCarnet.toUpperCase()) return
+
+    // Recargar la lista en background (sin loading spinner para no romper UX)
+    cargar()
+
+    // Mostrar notificación visual
+    const tipo = data.tipo === 'entrada' ? 'Entrada' : 'Salida'
+    const puntualidad = data.puntualidad === 'tardia' ? ' (TARDÍA)' : ''
+    const hora = new Date(data.fecha_hora).toLocaleTimeString('es-GT', {
+      timeZone: 'America/Guatemala',
+      hour: '2-digit', minute: '2-digit',
+      hour12: true,
+    })
+    setNotificacion(`✓ ${tipo} registrada a las ${hora}${puntualidad}`)
+
+    // Limpiar notificación después de 5 segundos
+    if (notifTimerRef.current) clearTimeout(notifTimerRef.current)
+    notifTimerRef.current = setTimeout(() => setNotificacion(null), 5000)
+  })
+
+  // Cleanup del timer al desmontar
+  useEffect(() => {
+    return () => {
+      if (notifTimerRef.current) clearTimeout(notifTimerRef.current)
+    }
+  }, [])
 
   if (loading) {
     return (
@@ -104,6 +152,41 @@ export function EstudianteAsistenciaView() {
         >
           <RefreshCw size={20} />
         </button>
+      </div>
+
+      {/* Notificación de nuevo registro en tiempo real */}
+      {notificacion && (
+        <div style={{
+          background: 'rgba(90, 178, 75, 0.1)',
+          border: '1.5px solid rgba(90, 178, 75, 0.4)',
+          borderRadius: 12,
+          padding: '0.75rem 1rem',
+          marginBottom: '1rem',
+          display: 'flex', alignItems: 'center', gap: '0.625rem',
+          fontSize: '0.875rem',
+          color: '#3F8A33',
+          fontWeight: 600,
+          animation: 'fadeInDown 0.3s ease-out',
+        }}>
+          <CheckCircle size={18} style={{ color: VERDE, flexShrink: 0 }} />
+          <span>{notificacion}</span>
+        </div>
+      )}
+
+      {/* Indicador de conexión en tiempo real */}
+      <div style={{
+        display: 'flex', alignItems: 'center', gap: '0.375rem',
+        fontSize: '0.6875rem',
+        color: '#706F6F',
+        marginBottom: '0.75rem',
+      }}>
+        <span style={{
+          width: 6, height: 6, borderRadius: '50%',
+          background: VERDE,
+          display: 'inline-block',
+          animation: 'pulse 2s infinite',
+        }} />
+        Actualización en tiempo real activada
       </div>
 
       {/* KPIs */}

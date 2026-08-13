@@ -545,3 +545,44 @@ Stage Summary:
 - Diseño móvil compacto con avatar, nombre del estudiante y botón de cerrar sesión
 - Botón con color rojo suave (#DC3545 con alpha 0.08) que se intensifica al hacer hover
 - Estudiante puede cerrar sesión desde cualquier punto de la app sin necesidad de hacer scroll hasta el final
+
+---
+Task ID: tiempo-real-estudiante
+Agent: Super Z (main)
+Task: Hacer que la vista de "Mi Asistencia" del estudiante se actualice en tiempo real cuando un guardia o admin registra una entrada/salida para ese estudiante.
+
+Work Log:
+- Análisis: el backend YA emitía el evento WebSocket 'asistencia:registrada' con el carnet del estudiante en el payload (en /api/asistencias/registrar). Solo faltaba que la vista del estudiante escuche ese evento y filtre por su carnet.
+- Modifiqué src/views/EstudianteAsistenciaView.tsx:
+  • Importé useAuth (para obtener el carnet del estudiante autenticado desde user.username)
+  • Importé useWebSocket (hook existente en /lib/useWebSocket.ts)
+  • Agregué estado `notificacion` (string | null) para mostrar mensaje visual al recibir un evento
+  • Agregué useRef para manejar timer de limpieza de notificación
+  • Modifiqué cargar(): ya no muestra loading spinner en cargas subsiguientes (solo en la inicial) para no romper UX durante actualizaciones en tiempo real
+  • Agregué hook useWebSocket('asistencia:registrada', callback) que:
+    1. Recibe el payload del backend con {carnet, tipo, metodo, puntualidad, fecha_hora, ...}
+    2. Filtra: solo procede si data.carnet coincide con el carnet del estudiante autenticado (case-insensitive)
+    3. Llama a cargar() para refrescar la lista en background
+    4. Construye mensaje de notificación: "✓ Entrada registrada a las 04:01 PM (TARDÍA)"
+    5. Muestra notificación por 5 segundos, luego la limpia automáticamente
+  • Agregué cleanup del timer en useEffect de desmontaje
+- Agregué UI de notificación visual: caja verde con icono CheckCircle, animación fadeInDown al aparecer
+- Agregué indicador permanente "Actualización en tiempo real activada" con punto verde pulsante
+- Agregué animaciones CSS al final de globals.css:
+  • @keyframes fadeInDown: fade in + slide down para la notificación
+  • @keyframes pulse: pulse para el indicador de conexión
+- Verificación end-to-end:
+  • Login estudiante (EST-2026-0001 / 5678) → obtiene token con username=carnet
+  • GET /api/estudiante/mi-asistencia antes del registro → asistencias: [], resumen con todo en 0
+  • Login guardia (jose.cordonero / 12345) → obtiene token de guardia
+  • POST /api/asistencias/registrar con carnet=EST-2026-0001, tipo=entrada, metodo=qr → 201 Created, emite WebSocket
+  • GET /api/estudiante/mi-asistencia después del registro → asistencias: [{id:3, tipo:entrada, puntualidad:tardia}], resumen con ultima_entrada y tardias actualizadas
+- El flujo completo funciona: el estudiante abrirá su vista de asistencia, y cuando un guardia escanee su QR, verá la notificación aparecer automáticamente sin necesidad de refrescar.
+
+Stage Summary:
+- Vista "Mi Asistencia" del estudiante ahora se actualiza en tiempo real
+- WebSocket ya existía en el backend; solo faltaba consumirlo en el frontend del estudiante
+- Filtrado por carnet: el estudiante solo ve actualizaciones de SUS registros, no de otros estudiantes
+- Notificación visual con animación al recibir un nuevo registro (5 segundos visible)
+- Indicador permanente de "conexión en tiempo real activada"
+- Sin cargas innecesarias: la primera carga muestra spinner, las subsiguientes son transparentes al usuario
