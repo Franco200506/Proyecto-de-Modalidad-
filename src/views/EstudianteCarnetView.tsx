@@ -7,8 +7,8 @@ import { useEffect, useState, useCallback } from 'react'
 import { apiFetch } from '@/lib/api-client'
 import { useAuth } from '@/context/AuthContext'
 import {
-  IdCard, RefreshCw, AlertTriangle, LogOut, Share2, Download,
-  GraduationCap, Mail, Hash, ShieldCheck,
+  IdCard, RefreshCw, AlertTriangle,
+  GraduationCap, Hash, ShieldCheck,
 } from 'lucide-react'
 
 const AZUL = '#009DD5'
@@ -146,27 +146,6 @@ export function EstudianteCarnetView() {
           <li>Espera la confirmación de entrada o salida.</li>
         </ol>
       </div>
-
-      {/* Botón cerrar sesión */}
-      <button
-        onClick={logout}
-        style={{
-          width: '100%',
-          marginTop: '1.5rem',
-          padding: '0.75rem',
-          background: '#FFFFFF',
-          color: '#DC3545',
-          border: '1.5px solid rgba(220, 53, 69, 0.3)',
-          borderRadius: 10,
-          fontWeight: 600,
-          fontSize: '0.875rem',
-          cursor: 'pointer',
-          display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem',
-          transition: 'all 0.2s',
-        }}
-      >
-        <LogOut size={16} /> Cerrar Sesión
-      </button>
 
       {/* Footer */}
       <div style={{

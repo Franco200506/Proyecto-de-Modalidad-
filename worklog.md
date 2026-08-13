@@ -518,3 +518,30 @@ Stage Summary:
 - El PIN se guarda en endpoint separado (PUT /api/estudiantes/[id]/pin) para mayor seguridad y separación de responsabilidades
 - El hash del PIN nunca se expone al frontend; solo se devuelve pin_habilitado como booleano
 - Flujo completo verificado: admin crea estudiante → configura PIN → estudiante puede loguearse con carnet+PIN en la pestaña Estudiante del login
+
+---
+Task ID: cerrar-sesion-estudiante-header
+Agent: Super Z (main)
+Task: Agregar botón de cerrar sesión visible al estudiante desde cualquier vista (no solo al final del carnet).
+
+Work Log:
+- Creé nuevo componente src/components/layout/EstudianteHeader.tsx:
+  • Header superior fijo (sticky) que se muestra en TODAS las vistas del estudiante
+  • Avatar con iniciales del estudiante (gradiente azul→verde corporativo)
+  • Nombre completo del estudiante a la izquierda
+  • Botón "Salir" con ícono LogOut a la derecha, color rojo suave con hover
+  • Estilo compacto para móvil, con sombra sutil inferior
+- Actualicé src/app/page.tsx para incluir <EstudianteHeader /> en el layout móvil del estudiante (entre el contenedor y el main)
+- Removí el botón "Cerrar Sesión" que estaba al final del EstudianteCarnetView.tsx (ya redundante)
+- Limpié imports no usados (LogOut, Share2, Download, Mail) en EstudianteCarnetView.tsx
+- Verifiqué que el servidor compile correctamente (HTTP 200) y que el login del estudiante siga funcionando
+- Tomé 2 capturas en viewport móvil iPhone 12 Pro:
+  • estudiante_carnet_con_header.png — vista del carnet con el nuevo header visible arriba
+  • estudiante_asistencia_con_header.png — vista de mi asistencia con el mismo header
+
+Stage Summary:
+- Botón "Salir" ahora visible en el header superior de ambas vistas del estudiante (carnet y asistencia)
+- Header reutilizable: un solo componente EstudianteHeader que se muestra en todas las vistas
+- Diseño móvil compacto con avatar, nombre del estudiante y botón de cerrar sesión
+- Botón con color rojo suave (#DC3545 con alpha 0.08) que se intensifica al hacer hover
+- Estudiante puede cerrar sesión desde cualquier punto de la app sin necesidad de hacer scroll hasta el final

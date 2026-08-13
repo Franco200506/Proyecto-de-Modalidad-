@@ -18,6 +18,7 @@ import { AsistenciaRapidaView } from '@/views/AsistenciaRapidaView'
 import { EstudianteCarnetView } from '@/views/EstudianteCarnetView'
 import { EstudianteAsistenciaView } from '@/views/EstudianteAsistenciaView'
 import { EstudianteBottomNav } from '@/components/layout/EstudianteBottomNav'
+import { EstudianteHeader } from '@/components/layout/EstudianteHeader'
 import { Loader2 } from 'lucide-react'
 
 function AppShell() {
@@ -90,6 +91,7 @@ function AppShell() {
         margin: '0 auto',
         boxShadow: '0 0 40px rgba(0,0,0,0.08)',
       }}>
+        <EstudianteHeader />
         <main style={{
           flex: 1,
           overflowY: 'auto',
