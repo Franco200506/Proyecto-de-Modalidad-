@@ -36,6 +36,7 @@ model Estudiante {
   template       String    @default("minimalista") // plantilla: minimalista, zona-verde, clasico, moderno, corporativo, personalizado
   custom_template_image String? // base64 data URL del diseño personalizado de carnet
   custom_qr_position String @default("bottom-right") // posición del QR en diseño personalizado
+  pin            String?   // PIN de acceso para el rol estudiante (hash bcrypt, 4-6 dígitos). Null si no tiene acceso habilitado.
   estado         String    @default("activo") // 'activo' | 'inactivo' | 'suspendido'
   qr_generado    Boolean   @default(false)
   fecha_registro DateTime  @default(now())

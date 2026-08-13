@@ -433,3 +433,51 @@ Stage Summary:
 - Para cada captura: qué es, qué tecnologías se usaron para construirla, cómo se usa en la operación diaria
 - Estilo moderno con paleta corporativa: azul #009DD5, verde #5AB24B, gris #706F6F
 - Cajas de información con 3 colores diferenciados (azul, verde, gris) para QUÉ ES / QUÉ SE USÓ / CÓMO SE USA
+
+---
+Task ID: pwa-rol-estudiante
+Agent: Super Z (main)
+Task: Convertir el sistema en PWA, mejorar responsive móvil, y agregar nuevo rol "estudiante" con carnet digital con QR y registro de asistencia. Full enfoque móvil.
+
+Work Log:
+- Configuré PWA en Next.js:
+  • Creé public/manifest.json con nombre, iconos (8 tamaños: 72-512px), theme_color #009DD5, background_color blanco
+  • Generé 8 iconos PWA con Python+PIL (script generate-pwa-icons.py): iconos con texto "QR" sobre fondo azul corporativo
+  • Actualicé src/app/layout.tsx con metadatos PWA: manifest link, appleWebApp, icons array, themeColor, viewport móvil
+- Mejoré responsive móvil:
+  • LoginView ahora tiene padding responsivo y dos tabs (Personal/Estudiante)
+  • page.tsx: layout condicional — si rol=estudiante, layout móvil con max-width 480px + bottom nav
+- Agregué el rol "estudiante":
+  • Schema Prisma: añadí campo `pin` (String?) al modelo Estudiante
+  • Revertí --force-reset de la BD (perdió datos de prueba, recreé lo mínimo)
+  • Endpoint POST /api/auth-estudiante: login con carnet+PIN, genera JWT con rol "estudiante"
+  • Endpoint GET /api/estudiante/carnet: devuelve datos del carnet digital del estudiante autenticado
+  • Endpoint GET /api/estudiante/mi-asistencia: historial de asistencia + resumen con KPIs
+  • Endpoint PUT /api/estudiantes/[id]/pin: admin puede configurar/deshabilitar PIN de estudiante
+  • Actualicé types.ts: Rol ahora incluye 'estudiante'; Estudiante tiene campo pin_habilitado opcional
+  • Actualicé AuthContext: nuevo método loginEstudiante(carnet, pin); hasRole acepta 'estudiante'
+  • LoginView: tabs para switch entre Personal y Estudiante, con formularios diferenciados
+- Creé vistas móviles del estudiante:
+  • EstudianteCarnetView: carnet digital con foto, datos personales, QR grande para escanear, botón refrescar y cerrar sesión
+  • EstudianteAsistenciaView: KPIs (entradas, salidas, puntuales, tardías), última entrada, lista cronológica de registros con badges
+  • EstudianteBottomNav: barra inferior móvil con dos opciones (Carnet / Asistencia), estilo nativo con safe-area-inset
+- Configuré PIN de prueba "1234" en 5 estudiantes para testing (script setup-estudiante-pin.js)
+- Tomé 5 capturas del flujo completo del estudiante en viewport móvil (iPhone 12 Pro 390x844):
+  • estudiante_01: login vacío
+  • estudiante_02: tab estudiante activo
+  • estudiante_03: login lleno con carnet+PIN
+  • estudiante_04: carnet digital completo con QR
+  • estudiante_05: vista de mi asistencia
+
+Stage Summary:
+- Sistema convertido en PWA: manifest.json, 8 iconos (72-512px), metadatos en layout.tsx
+- Login con tabs: Personal (admin/guardia) | Estudiante (carnet+PIN)
+- Rol estudiante operativo:
+  • Login: POST /api/auth-estudiante con {carnet, pin}
+  • Vista carnet digital con QR grande para escanear
+  • Vista historial de asistencia con KPIs
+  • Bottom nav móvil (estilo iOS/Android nativo)
+- Credenciales estudiante de prueba:
+  • EST-2026-0001 / PIN 1234 (Carlos Mendoza)
+- Layout condicional: estudiante → layout móvil max-width 480px; admin/guardia → layout clásico con sidebar
+- PWA instalable: en Chrome/Edge aparecerá "Instalar app" → se ejecuta standalone sin barra del navegador

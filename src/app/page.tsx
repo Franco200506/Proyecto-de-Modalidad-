@@ -15,6 +15,9 @@ import { UsuariosView } from '@/views/UsuariosView'
 import { HorarioView } from '@/views/HorarioView'
 import { LectorQrView } from '@/views/LectorQrView'
 import { AsistenciaRapidaView } from '@/views/AsistenciaRapidaView'
+import { EstudianteCarnetView } from '@/views/EstudianteCarnetView'
+import { EstudianteAsistenciaView } from '@/views/EstudianteAsistenciaView'
+import { EstudianteBottomNav } from '@/components/layout/EstudianteBottomNav'
 import { Loader2 } from 'lucide-react'
 
 function AppShell() {
@@ -32,7 +35,8 @@ function AppShell() {
   useEffect(() => {
     if (user && view === 'login') {
       if (user.rol === 'admin') setView('admin-dashboard')
-      else setView('guardia-lector')
+      else if (user.rol === 'guardia') setView('guardia-lector')
+      else if (user.rol === 'estudiante') setView('estudiante-carnet')
     }
   }, [user, view, setView])
 
@@ -41,10 +45,13 @@ function AppShell() {
     if (!user) return
     const adminViews = ['admin-dashboard', 'admin-estudiantes', 'admin-generador-qr', 'admin-buscador-qr', 'admin-reportes', 'admin-usuarios', 'admin-horario']
     const guardiaViews = ['guardia-lector', 'guardia-asistencia-rapida']
+    const estudianteViews = ['estudiante-carnet', 'estudiante-asistencia']
+
     if (adminViews.includes(view) && !hasRole('admin')) {
-      // Non-admin trying to access admin view → bounce to guardia
       setView('guardia-lector')
     } else if (guardiaViews.includes(view) && !hasRole('guardia')) {
+      setView('admin-dashboard')
+    } else if (estudianteViews.includes(view) && user.rol !== 'estudiante') {
       setView('admin-dashboard')
     }
   }, [user, view, hasRole, setView])
@@ -62,7 +69,43 @@ function AppShell() {
     return <LoginView />
   }
 
-  // Render the active view
+  // ============================================================
+  // ESTUDIANTE: layout móvil con bottom navigation
+  // ============================================================
+  if (user.rol === 'estudiante') {
+    let content: React.ReactNode = null
+    switch (view) {
+      case 'estudiante-carnet': content = <EstudianteCarnetView />; break
+      case 'estudiante-asistencia': content = <EstudianteAsistenciaView />; break
+      default: content = <EstudianteCarnetView />
+    }
+
+    return (
+      <div style={{
+        minHeight: '100vh',
+        display: 'flex',
+        flexDirection: 'column',
+        background: '#F5F8FA',
+        maxWidth: '480px',
+        margin: '0 auto',
+        boxShadow: '0 0 40px rgba(0,0,0,0.08)',
+      }}>
+        <main style={{
+          flex: 1,
+          overflowY: 'auto',
+          paddingBottom: '80px',  // espacio para bottom nav
+          WebkitOverflowScrolling: 'touch',
+        }}>
+          {content}
+        </main>
+        <EstudianteBottomNav />
+      </div>
+    )
+  }
+
+  // ============================================================
+  // ADMIN y GUARDIA: layout normal con sidebar
+  // ============================================================
   let content: React.ReactNode = null
   switch (view) {
     case 'admin-dashboard': content = <DashboardView />; break
@@ -78,7 +121,7 @@ function AppShell() {
   }
 
   return (
-    <div style={{ display: 'flex', width: '100vw', height: '100vh', background: '#FFFFFF' }}>
+    <div className="app-shell-desktop" style={{ display: 'flex', width: '100vw', height: '100vh', background: '#FFFFFF' }}>
       <Sidebar />
       <div style={{ flex: 1, display: 'flex', flexDirection: 'column', minWidth: 0 }}>
         <Header />

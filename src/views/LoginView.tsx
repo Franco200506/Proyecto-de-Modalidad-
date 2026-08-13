@@ -2,7 +2,7 @@
 import { useState, useEffect } from 'react'
 import { useAuth } from '@/context/AuthContext'
 import { useNav } from '@/lib/nav'
-import { User, Lock, AlertTriangle, Loader2 } from 'lucide-react'
+import { User, Lock, AlertTriangle, Loader2, GraduationCap, ShieldCheck, IdCard } from 'lucide-react'
 
 const AZUL = '#009DD5'
 const AZUL_OSCURO = '#007BA8'
@@ -10,11 +10,21 @@ const VERDE = '#5AB24B'
 const VERDE_OSCURO = '#3F8A33'
 const NEGRO = '#000000'
 
+type LoginTab = 'personal' | 'estudiante'
+
 export function LoginView() {
-  const { login, user } = useAuth()
+  const { login, loginEstudiante, user } = useAuth()
   const { setView } = useNav()
+  const [tab, setTab] = useState<LoginTab>('personal')
+
+  // Campos login personal
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
+
+  // Campos login estudiante
+  const [carnet, setCarnet] = useState('')
+  const [pin, setPin] = useState('')
+
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
 
@@ -24,12 +34,14 @@ export function LoginView() {
     }
   }, [user])
 
-  function redirectUser(rol: 'admin' | 'guardia') {
+  function redirectUser(rol: 'admin' | 'guardia' | 'estudiante') {
     if (rol === 'admin') setView('admin-dashboard')
     else if (rol === 'guardia') setView('guardia-lector')
+    else if (rol === 'estudiante') setView('estudiante-carnet')
   }
 
-  async function onSubmit(e: React.FormEvent) {
+  // Login personal (admin/guardia)
+  async function onSubmitPersonal(e: React.FormEvent) {
     e.preventDefault()
     setError('')
     if (!username.trim() || !password.trim()) {
@@ -47,6 +59,25 @@ export function LoginView() {
     }
   }
 
+  // Login estudiante
+  async function onSubmitEstudiante(e: React.FormEvent) {
+    e.preventDefault()
+    setError('')
+    if (!carnet.trim() || !pin.trim()) {
+      setError('Por favor ingrese carnet y PIN')
+      return
+    }
+    setLoading(true)
+    try {
+      const u = await loginEstudiante(carnet.trim().toUpperCase(), pin.trim())
+      redirectUser(u.rol)
+    } catch (err: any) {
+      setError(err?.error || 'Error al iniciar sesión. Inténtalo de nuevo.')
+    } finally {
+      setLoading(false)
+    }
+  }
+
   return (
     <div style={{
       minHeight: '100vh',
@@ -56,6 +87,7 @@ export function LoginView() {
       justifyContent: 'center',
       position: 'relative',
       overflow: 'hidden',
+      padding: '1rem',
     }}>
       {/* Patrón decorativo sutil */}
       <div style={{
@@ -78,7 +110,7 @@ export function LoginView() {
         style={{
           maxWidth: 420,
           width: '100%',
-          padding: '2.75rem',
+          padding: '2rem',
           position: 'relative',
           zIndex: 1,
           background: '#FFFFFF',
@@ -88,12 +120,12 @@ export function LoginView() {
         }}
       >
         {/* Header con logo de la universidad */}
-        <div style={{ textAlign: 'center', marginBottom: '2.25rem' }}>
+        <div style={{ textAlign: 'center', marginBottom: '1.5rem' }}>
           <div style={{
-            width: 90,
-            height: 90,
-            margin: '0 auto 1.25rem',
-            borderRadius: 16,
+            width: 72,
+            height: 72,
+            margin: '0 auto 1rem',
+            borderRadius: 14,
             background: '#FFFFFF',
             display: 'flex',
             alignItems: 'center',
@@ -108,15 +140,62 @@ export function LoginView() {
               style={{ width: '80%', height: '80%', objectFit: 'contain' }}
             />
           </div>
-          <h2 style={{ fontSize: '1.5rem', fontWeight: 700, color: NEGRO, marginBottom: '0.375rem', letterSpacing: '-0.02em' }}>
+          <h2 style={{ fontSize: '1.25rem', fontWeight: 700, color: NEGRO, marginBottom: '0.25rem', letterSpacing: '-0.02em' }}>
             Control de Asistencia
           </h2>
-          <p style={{ fontSize: '0.75rem', color: '#706F6F', fontWeight: 500, marginBottom: '0.125rem' }}>
+          <p style={{ fontSize: '0.6875rem', color: '#706F6F', fontWeight: 500, marginBottom: '0.125rem' }}>
             Universidad Nacional Multidisciplinaria
           </p>
-          <p style={{ fontSize: '0.75rem', color: '#A8A7A7', fontWeight: 500 }}>
+          <p style={{ fontSize: '0.6875rem', color: '#A8A7A7', fontWeight: 500 }}>
             Ricardo Morales Avilés
           </p>
+        </div>
+
+        {/* Tabs: Personal / Estudiante */}
+        <div style={{
+          display: 'flex',
+          gap: '0.375rem',
+          padding: '0.25rem',
+          background: '#F5F8FA',
+          borderRadius: 10,
+          marginBottom: '1.25rem',
+        }}>
+          <button
+            type="button"
+            onClick={() => { setTab('personal'); setError('') }}
+            style={{
+              flex: 1, padding: '0.625rem 0.5rem',
+              borderRadius: 8,
+              background: tab === 'personal' ? '#FFFFFF' : 'transparent',
+              color: tab === 'personal' ? AZUL : '#706F6F',
+              border: 'none',
+              fontWeight: 600, fontSize: '0.75rem',
+              cursor: 'pointer',
+              display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.375rem',
+              boxShadow: tab === 'personal' ? '0 2px 8px rgba(0,0,0,0.08)' : 'none',
+              transition: 'all 0.2s',
+            }}
+          >
+            <ShieldCheck size={14} /> Personal
+          </button>
+          <button
+            type="button"
+            onClick={() => { setTab('estudiante'); setError('') }}
+            style={{
+              flex: 1, padding: '0.625rem 0.5rem',
+              borderRadius: 8,
+              background: tab === 'estudiante' ? '#FFFFFF' : 'transparent',
+              color: tab === 'estudiante' ? VERDE : '#706F6F',
+              border: 'none',
+              fontWeight: 600, fontSize: '0.75rem',
+              cursor: 'pointer',
+              display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.375rem',
+              boxShadow: tab === 'estudiante' ? '0 2px 8px rgba(0,0,0,0.08)' : 'none',
+              transition: 'all 0.2s',
+            }}
+          >
+            <GraduationCap size={14} /> Estudiante
+          </button>
         </div>
 
         {error && (
@@ -124,11 +203,11 @@ export function LoginView() {
             background: 'rgba(220, 53, 69, 0.06)',
             border: '1.5px solid rgba(220, 53, 69, 0.2)',
             borderRadius: 10,
-            padding: '0.875rem 1rem',
-            marginBottom: '1.25rem',
+            padding: '0.75rem 1rem',
+            marginBottom: '1rem',
             display: 'flex',
             alignItems: 'center',
-            gap: '0.625rem',
+            gap: '0.5rem',
             color: '#B02A37',
             fontSize: '0.8125rem',
             fontWeight: 500,
@@ -138,80 +217,161 @@ export function LoginView() {
           </div>
         )}
 
-        <form onSubmit={onSubmit}>
-          <div style={{ marginBottom: '1.25rem' }}>
-            <label style={{
-              display: 'block', fontSize: '0.75rem', color: NEGRO,
-              marginBottom: '0.5rem', fontWeight: 600,
-              textTransform: 'uppercase', letterSpacing: '0.05em',
-            }}>
-              Usuario
-            </label>
-            <div style={{ position: 'relative' }}>
-              <User size={16} style={{ position: 'absolute', left: '0.875rem', top: '50%', transform: 'translateY(-50%)', color: '#706F6F' }} />
-              <input
-                type="text"
-                className="input-glass"
-                value={username}
-                onChange={(e) => setUsername(e.target.value)}
-                placeholder="Ingrese su usuario"
-                autoComplete="username"
-                style={{ paddingLeft: '2.5rem' }}
-                disabled={loading}
-              />
+        {/* Form Personal */}
+        {tab === 'personal' && (
+          <form onSubmit={onSubmitPersonal}>
+            <div style={{ marginBottom: '1rem' }}>
+              <label style={{
+                display: 'block', fontSize: '0.6875rem', color: NEGRO,
+                marginBottom: '0.375rem', fontWeight: 600,
+                textTransform: 'uppercase', letterSpacing: '0.05em',
+              }}>
+                Usuario
+              </label>
+              <div style={{ position: 'relative' }}>
+                <User size={16} style={{ position: 'absolute', left: '0.875rem', top: '50%', transform: 'translateY(-50%)', color: '#706F6F' }} />
+                <input
+                  type="text"
+                  className="input-glass"
+                  value={username}
+                  onChange={(e) => setUsername(e.target.value)}
+                  placeholder="admin / jose.cordonero"
+                  autoComplete="username"
+                  style={{ paddingLeft: '2.5rem' }}
+                  disabled={loading}
+                />
+              </div>
             </div>
-          </div>
 
-          <div style={{ marginBottom: '1.75rem' }}>
-            <label style={{
-              display: 'block', fontSize: '0.75rem', color: NEGRO,
-              marginBottom: '0.5rem', fontWeight: 600,
-              textTransform: 'uppercase', letterSpacing: '0.05em',
-            }}>
-              Contraseña
-            </label>
-            <div style={{ position: 'relative' }}>
-              <Lock size={16} style={{ position: 'absolute', left: '0.875rem', top: '50%', transform: 'translateY(-50%)', color: '#706F6F' }} />
-              <input
-                type="password"
-                className="input-glass"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="Ingrese su contraseña"
-                autoComplete="current-password"
-                style={{ paddingLeft: '2.5rem' }}
-                disabled={loading}
-              />
+            <div style={{ marginBottom: '1.25rem' }}>
+              <label style={{
+                display: 'block', fontSize: '0.6875rem', color: NEGRO,
+                marginBottom: '0.375rem', fontWeight: 600,
+                textTransform: 'uppercase', letterSpacing: '0.05em',
+              }}>
+                Contraseña
+              </label>
+              <div style={{ position: 'relative' }}>
+                <Lock size={16} style={{ position: 'absolute', left: '0.875rem', top: '50%', transform: 'translateY(-50%)', color: '#706F6F' }} />
+                <input
+                  type="password"
+                  className="input-glass"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="Contraseña"
+                  autoComplete="current-password"
+                  style={{ paddingLeft: '2.5rem' }}
+                  disabled={loading}
+                />
+              </div>
             </div>
-          </div>
 
-          <button
-            type="submit"
-            className="btn-primary"
-            disabled={loading}
-            style={{ width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem', padding: '0.875rem' }}
-          >
-            {loading ? (
-              <>
-                <Loader2 size={18} className="spin" />
-                Ingresando...
-              </>
-            ) : (
-              'Ingresar'
-            )}
-          </button>
-        </form>
+            <button
+              type="submit"
+              className="btn-primary"
+              disabled={loading}
+              style={{ width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem', padding: '0.75rem' }}
+            >
+              {loading ? (
+                <><Loader2 size={18} className="spin" /> Ingresando...</>
+              ) : (
+                <>Ingresar</>
+              )}
+            </button>
+          </form>
+        )}
+
+        {/* Form Estudiante */}
+        {tab === 'estudiante' && (
+          <form onSubmit={onSubmitEstudiante}>
+            <div style={{
+              background: 'rgba(90, 178, 75, 0.06)',
+              border: '1px solid rgba(90, 178, 75, 0.2)',
+              borderRadius: 10,
+              padding: '0.625rem 0.875rem',
+              marginBottom: '1rem',
+              fontSize: '0.75rem',
+              color: '#3F8A33',
+              display: 'flex', alignItems: 'center', gap: '0.5rem',
+            }}>
+              <IdCard size={14} flexShrink={0} />
+              Ingresa con tu carnet y PIN para ver tu credencial digital
+            </div>
+
+            <div style={{ marginBottom: '1rem' }}>
+              <label style={{
+                display: 'block', fontSize: '0.6875rem', color: NEGRO,
+                marginBottom: '0.375rem', fontWeight: 600,
+                textTransform: 'uppercase', letterSpacing: '0.05em',
+              }}>
+                Carnet
+              </label>
+              <div style={{ position: 'relative' }}>
+                <IdCard size={16} style={{ position: 'absolute', left: '0.875rem', top: '50%', transform: 'translateY(-50%)', color: '#706F6F' }} />
+                <input
+                  type="text"
+                  className="input-glass"
+                  value={carnet}
+                  onChange={(e) => setCarnet(e.target.value.toUpperCase())}
+                  placeholder="EJ: EST-2026-0001"
+                  autoComplete="username"
+                  style={{ paddingLeft: '2.5rem', textTransform: 'uppercase' }}
+                  disabled={loading}
+                />
+              </div>
+            </div>
+
+            <div style={{ marginBottom: '1.25rem' }}>
+              <label style={{
+                display: 'block', fontSize: '0.6875rem', color: NEGRO,
+                marginBottom: '0.375rem', fontWeight: 600,
+                textTransform: 'uppercase', letterSpacing: '0.05em',
+              }}>
+                PIN
+              </label>
+              <div style={{ position: 'relative' }}>
+                <Lock size={16} style={{ position: 'absolute', left: '0.875rem', top: '50%', transform: 'translateY(-50%)', color: '#706F6F' }} />
+                <input
+                  type="password"
+                  className="input-glass"
+                  value={pin}
+                  onChange={(e) => setPin(e.target.value.replace(/\D/g, '').slice(0, 6))}
+                  placeholder="4-6 dígitos"
+                  autoComplete="current-password"
+                  inputMode="numeric"
+                  pattern="[0-9]*"
+                  maxLength={6}
+                  style={{ paddingLeft: '2.5rem', letterSpacing: '0.5em' }}
+                  disabled={loading}
+                />
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              className="btn-success"
+              disabled={loading}
+              style={{ width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem', padding: '0.75rem' }}
+            >
+              {loading ? (
+                <><Loader2 size={18} className="spin" /> Ingresando...</>
+              ) : (
+                <>Ver mi Carnet</>
+              )}
+            </button>
+          </form>
+        )}
 
         <div style={{
-          marginTop: '1.75rem',
-          paddingTop: '1.25rem',
+          marginTop: '1.5rem',
+          paddingTop: '1rem',
           borderTop: '1px solid #E8EAEC',
           fontSize: '0.6875rem',
           color: '#A8A7A7',
           textAlign: 'center',
           fontWeight: 500,
         }}>
-          Sistema de Control de Asistencia · v1.0.0
+          Sistema de Control de Asistencia · v1.1.0
         </div>
       </div>
     </div>

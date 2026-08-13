@@ -1,5 +1,5 @@
 // Shared TypeScript types matching the original Angular models
-export type Rol = 'admin' | 'guardia'
+export type Rol = 'admin' | 'guardia' | 'estudiante'
 export type EstadoUsuario = 'activo' | 'inactivo'
 
 export interface Usuario {
@@ -31,6 +31,8 @@ export interface Estudiante {
   template?: TemplateCarnet
   custom_template_image?: string | null  // base64 data URL del diseño personalizado
   custom_qr_position?: QrPosition
+  pin?: string | null  // hash bcrypt del PIN (no se retorna al frontend)
+  pin_habilitado?: boolean  // campo calculado, true si tiene PIN configurado
   estado: EstadoEstudiante
   qr_generado?: boolean
   fecha_registro?: string

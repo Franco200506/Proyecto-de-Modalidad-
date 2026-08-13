@@ -7,8 +7,9 @@ interface AuthContextValue {
   user: (JwtPayload & { exp?: number }) | null
   loading: boolean
   login: (username: string, password: string) => Promise<JwtPayload>
+  loginEstudiante: (carnet: string, pin: string) => Promise<JwtPayload>
   logout: () => void
-  hasRole: (role: 'admin' | 'guardia') => boolean
+  hasRole: (role: 'admin' | 'guardia' | 'estudiante') => boolean
 }
 
 const AuthContext = createContext<AuthContextValue | null>(null)
@@ -44,13 +45,29 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     throw { error: 'Respuesta inválida del servidor', status: 500 } as any
   }, [])
 
+  const loginEstudiante = useCallback(async (carnet: string, pin: string) => {
+    const res = await apiFetch<{ token: string }>('/api/auth-estudiante', {
+      method: 'POST',
+      body: JSON.stringify({ carnet, pin }),
+    })
+    if (res?.token) {
+      setToken(res.token)
+      const decoded = decodeToken(res.token)
+      if (decoded) {
+        setUser(decoded as JwtPayload & { exp?: number })
+        return decoded
+      }
+    }
+    throw { error: 'Respuesta inválida del servidor', status: 500 } as any
+  }, [])
+
   const logout = useCallback(() => {
     clearToken()
     setUser(null)
   }, [])
 
   const hasRole = useCallback(
-    (role: 'admin' | 'guardia') => {
+    (role: 'admin' | 'guardia' | 'estudiante') => {
       if (!user) return false
       if (user.rol === 'admin') return true
       return user.rol === role
@@ -59,7 +76,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   )
 
   return (
-    <AuthContext.Provider value={{ user, loading, login, logout, hasRole }}>
+    <AuthContext.Provider value={{ user, loading, login, loginEstudiante, logout, hasRole }}>
       {children}
     </AuthContext.Provider>
   )

@@ -14,6 +14,8 @@ export type ViewKey =
   | 'admin-horario'
   | 'guardia-lector'
   | 'guardia-asistencia-rapida'
+  | 'estudiante-carnet'
+  | 'estudiante-asistencia'
 
 interface NavState {
   view: ViewKey
