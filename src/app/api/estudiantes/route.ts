@@ -24,7 +24,9 @@ export async function GET(req: NextRequest) {
       if (!estudiante) {
         return NextResponse.json({ error: 'Estudiante no encontrado' }, { status: 404 })
       }
-      return NextResponse.json(estudiante)
+      // No devolver el hash del PIN; en su lugar, devolver pin_habilitado como booleano
+      const { pin, ...resto } = estudiante
+      return NextResponse.json({ ...resto, pin_habilitado: !!pin })
     } catch (err: any) {
       console.error('[GET /api/estudiantes?carnet]', err)
       return NextResponse.json({ error: 'Error interno' }, { status: 500 })
@@ -35,7 +37,12 @@ export async function GET(req: NextRequest) {
     const estudiantes = await db.estudiante.findMany({
       orderBy: { fecha_registro: 'desc' },
     })
-    return NextResponse.json(estudiantes)
+    // No devolver el hash del PIN a ningún cliente
+    const sanitized = estudiantes.map(({ pin, ...resto }) => ({
+      ...resto,
+      pin_habilitado: !!pin,
+    }))
+    return NextResponse.json(sanitized)
   } catch (err: any) {
     console.error('[GET /api/estudiantes]', err)
     return NextResponse.json({ error: 'Error interno' }, { status: 500 })

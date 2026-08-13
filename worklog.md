@@ -481,3 +481,40 @@ Stage Summary:
   • EST-2026-0001 / PIN 1234 (Carlos Mendoza)
 - Layout condicional: estudiante → layout móvil max-width 480px; admin/guardia → layout clásico con sidebar
 - PWA instalable: en Chrome/Edge aparecerá "Instalar app" → se ejecuta standalone sin barra del navegador
+
+---
+Task ID: fix-flexshrink-pin-admin
+Agent: Super Z (main)
+Task: Corregir error React (flexShrink prop) y agregar configuración de PIN del estudiante desde el formulario del admin.
+
+Work Log:
+- Error React corregido: removidos 2 usos de `flexShrink={0}` como prop en iconos Lucide (AlertTriangle e IdCard) en LoginView.tsx. Movidos a `style={{ flexShrink: 0 }}` que es la forma correcta en React/Lucide.
+- Limpiados placeholders que mostraban credenciales de prueba en el login ("admin / jose.cordonero" → "Tu usuario", "Contraseña" → "Tu contraseña").
+- Agregué componente PinField en src/components/feature/StudentFormFields.tsx:
+  • Input numérico de 4-6 dígitos con style monospace y letter-spacing para legibilidad
+  • Botón "Ver/Ocultar" para alternar visibilidad del PIN
+  • Botón "🎲 Generar" para crear PIN aleatorio de 4 dígitos automáticamente
+  • Validación visual: rojo si < 4 dígitos, verde si >= 4 dígitos
+  • Aviso amarillo si el estudiante ya tiene PIN configurado (no se muestra el hash)
+- Integré PinField en EstudiantesView.tsx:
+  • Nuevo estado `pinTemporal` separado del estado `form` (porque el PIN no se guarda en el endpoint de estudiante, sino en endpoint separado)
+  • openCreate/openEdit ahora resetean pinTemporal
+  • saveForm valida PIN (mínimo 4 dígitos si se ingresa) y después de guardar/actualizar estudiante, llama a PUT /api/estudiantes/[id]/pin para configurar el PIN
+  • Manejo de error parcial: si el estudiante se guarda pero falla el PIN, muestra aviso sin perder el estudiante
+- Actualicé GET /api/estudiantes para que NO devuelva el hash del PIN al frontend, sino un campo booleano `pin_habilitado: true/false`. Esto protege la información sensible y permite al frontend mostrar el aviso "ya tiene PIN configurado" sin exponer el hash.
+- Verifiqué end-to-end:
+  • PUT /api/estudiantes/1/pin con {pin:"5678"} → 200 OK, estudiante con pin_habilitado:true
+  • POST /api/auth-estudiante con {carnet:"EST-2026-0001", pin:"5678"} → 200 OK con JWT
+  • GET /api/estudiantes?carnet=EST-2026-0001 → no contiene campo pin (hash), solo pin_habilitado:true
+- Tomé 2 capturas del formulario con el nuevo campo PIN:
+  • pin_form_nuevo_vacio.png — modal de nuevo estudiante con campo PIN visible al final
+  • pin_form_nuevo_con_pin.png — campo PIN con un PIN generado aleatoriamente y badge verde "PIN válido"
+
+Stage Summary:
+- Error de React corregido: 2 props flexShrink eliminados de iconos Lucide
+- Login limpio: sin credenciales visibles en placeholders
+- Admin puede configurar PIN del estudiante directamente desde el formulario de crear/editar estudiante, al momento de generar su carnet
+- Componente PinField con: input numérico, botón Ver/Ocultar, botón Generar aleatorio, validación visual
+- El PIN se guarda en endpoint separado (PUT /api/estudiantes/[id]/pin) para mayor seguridad y separación de responsabilidades
+- El hash del PIN nunca se expone al frontend; solo se devuelve pin_habilitado como booleano
+- Flujo completo verificado: admin crea estudiante → configura PIN → estudiante puede loguearse con carnet+PIN en la pestaña Estudiante del login

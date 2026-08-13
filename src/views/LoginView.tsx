@@ -212,7 +212,7 @@ export function LoginView() {
             fontSize: '0.8125rem',
             fontWeight: 500,
           }}>
-            <AlertTriangle size={16} flexShrink={0} />
+            <AlertTriangle size={16} style={{ flexShrink: 0 }} />
             {error}
           </div>
         )}
@@ -235,7 +235,7 @@ export function LoginView() {
                   className="input-glass"
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
-                  placeholder="admin / jose.cordonero"
+                  placeholder="Tu usuario"
                   autoComplete="username"
                   style={{ paddingLeft: '2.5rem' }}
                   disabled={loading}
@@ -258,7 +258,7 @@ export function LoginView() {
                   className="input-glass"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  placeholder="Contraseña"
+                  placeholder="Tu contraseña"
                   autoComplete="current-password"
                   style={{ paddingLeft: '2.5rem' }}
                   disabled={loading}
@@ -294,7 +294,7 @@ export function LoginView() {
               color: '#3F8A33',
               display: 'flex', alignItems: 'center', gap: '0.5rem',
             }}>
-              <IdCard size={14} flexShrink={0} />
+              <IdCard size={14} style={{ flexShrink: 0 }} />
               Ingresa con tu carnet y PIN para ver tu credencial digital
             </div>
 

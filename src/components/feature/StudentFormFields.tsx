@@ -567,3 +567,142 @@ export function QrPositionSelector({ value, onChange, disabled }: QrPositionSele
     </div>
   )
 }
+
+// ============================================================
+// PinField — Configuración del PIN de acceso del estudiante
+// El admin establece este PIN al crear/editar al estudiante.
+// El estudiante lo usa junto con su carnet para acceder al portal móvil.
+// ============================================================
+interface PinFieldProps {
+  value: string
+  onChange: (pin: string) => void
+  disabled?: boolean
+  pinHabilitado?: boolean  // true si el estudiante ya tiene un PIN configurado en BD
+}
+
+export function PinField({ value, onChange, disabled, pinHabilitado }: PinFieldProps) {
+  const [mostrar, setMostrar] = useState(false)
+
+  function generarAleatorio() {
+    // Generar PIN aleatorio de 4 dígitos
+    const pin = Math.floor(1000 + Math.random() * 9000).toString()
+    onChange(pin)
+  }
+
+  return (
+    <div style={{
+      background: 'rgba(90, 178, 75, 0.05)',
+      border: '1px solid rgba(90, 178, 75, 0.2)',
+      borderRadius: 10,
+      padding: '1rem',
+    }}>
+      <label style={{
+        display: 'block', fontSize: '0.8125rem', color: '#000000',
+        marginBottom: '0.5rem', fontWeight: 600,
+        display: 'flex', alignItems: 'center', gap: '0.5rem',
+      }}>
+        🔐 PIN de acceso al portal móvil
+      </label>
+      <div style={{ fontSize: '0.75rem', color: '#706F6F', marginBottom: '0.75rem', lineHeight: 1.5 }}>
+        El estudiante usará este PIN junto con su carnet para acceder a su carnet digital desde el móvil.
+        Déjalo vacío para deshabilitar el acceso del estudiante.
+      </div>
+
+      <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
+        <div style={{ position: 'relative', flex: 1 }}>
+          <input
+            type={mostrar ? 'text' : 'password'}
+            value={value}
+            onChange={(e) => onChange(e.target.value.replace(/\D/g, '').slice(0, 6))}
+            placeholder="4-6 dígitos"
+            inputMode="numeric"
+            pattern="[0-9]*"
+            maxLength={6}
+            disabled={disabled}
+            style={{
+              width: '100%',
+              padding: '0.625rem 0.875rem',
+              fontSize: '1.125rem',
+              fontFamily: 'Courier New, monospace',
+              letterSpacing: '0.3em',
+              background: '#FFFFFF',
+              border: '1.5px solid #D0D3D6',
+              borderRadius: 8,
+              outline: 'none',
+              transition: 'border-color 0.2s',
+              color: '#000000',
+            }}
+            onFocus={(e) => (e.currentTarget.style.borderColor = '#5AB24B')}
+            onBlur={(e) => (e.currentTarget.style.borderColor = '#D0D3D6')}
+          />
+        </div>
+        <button
+          type="button"
+          onClick={() => setMostrar(!mostrar)}
+          disabled={disabled}
+          style={{
+            padding: '0.625rem 0.875rem',
+            background: '#F0F2F4', color: '#000000',
+            border: '1.5px solid #D0D3D6',
+            borderRadius: 8, fontWeight: 600, fontSize: '0.75rem',
+            cursor: disabled ? 'not-allowed' : 'pointer',
+            whiteSpace: 'nowrap',
+          }}
+        >
+          {mostrar ? 'Ocultar' : 'Ver'}
+        </button>
+        <button
+          type="button"
+          onClick={generarAleatorio}
+          disabled={disabled}
+          style={{
+            padding: '0.625rem 0.875rem',
+            background: '#FFFFFF', color: '#5AB24B',
+            border: '1.5px solid #5AB24B',
+            borderRadius: 8, fontWeight: 600, fontSize: '0.75rem',
+            cursor: disabled ? 'not-allowed' : 'pointer',
+            whiteSpace: 'nowrap',
+          }}
+          title="Generar PIN aleatorio de 4 dígitos"
+        >
+          🎲 Generar
+        </button>
+      </div>
+
+      {pinHabilitado && !value && (
+        <div style={{
+          marginTop: '0.5rem',
+          fontSize: '0.6875rem',
+          color: '#8B6B1F',
+          background: 'rgba(245, 166, 35, 0.1)',
+          padding: '0.375rem 0.625rem',
+          borderRadius: 6,
+          display: 'flex', alignItems: 'center', gap: '0.375rem',
+        }}>
+          ⚠ Este estudiante ya tiene un PIN configurado. Si guardas sin ingresar uno nuevo, se mantendrá el actual. Para deshabilitar el acceso, ingresa cualquier PIN y luego bórralo.
+        </div>
+      )}
+
+      {value && value.length < 4 && (
+        <div style={{
+          marginTop: '0.5rem',
+          fontSize: '0.6875rem',
+          color: '#B02A37',
+        }}>
+          El PIN debe tener al menos 4 dígitos.
+        </div>
+      )}
+
+      {value && value.length >= 4 && (
+        <div style={{
+          marginTop: '0.5rem',
+          fontSize: '0.6875rem',
+          color: '#3F8A33',
+          display: 'flex', alignItems: 'center', gap: '0.375rem',
+        }}>
+          ✓ PIN válido ({value.length} dígito{value.length > 1 ? 's' : ''})
+        </div>
+      )}
+    </div>
+  )
+}

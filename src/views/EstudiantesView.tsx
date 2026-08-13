@@ -5,7 +5,7 @@ import type { Estudiante } from '@/lib/types'
 import { CARRERAS_DISPONIBLES } from '@/lib/types'
 import { useNav } from '@/lib/nav'
 import { CredentialCardV2WithQR as CredentialCardV2, imprimirCredencialV2 } from '@/components/feature/CredentialCardV2'
-import { PhotoUploader, ColorPicker, TemplatePicker, CustomTemplateUploader, QrPositionSelector } from '@/components/feature/StudentFormFields'
+import { PhotoUploader, ColorPicker, TemplatePicker, CustomTemplateUploader, QrPositionSelector, PinField } from '@/components/feature/StudentFormFields'
 import {
   Plus, Search, QrCode, Pencil, Trash2, X, RefreshCw, Mail, Phone, Download, Printer, Users,
 } from 'lucide-react'
@@ -29,6 +29,7 @@ export function EstudiantesView() {
   const [form, setForm] = useState<Estudiante>(blankForm())
   const [formError, setFormError] = useState('')
   const [formLoading, setFormLoading] = useState(false)
+  const [pinTemporal, setPinTemporal] = useState('')  // PIN ingresado en el formulario (no se guarda en form directamente)
 
   // QR preview modal
   const [showQR, setShowQR] = useState(false)
@@ -81,6 +82,7 @@ export function EstudiantesView() {
   function openCreate() {
     setEditing(null)
     setForm(blankForm())
+    setPinTemporal('')  // limpiar PIN al crear nuevo
     setFormError('')
     setShowForm(true)
   }
@@ -88,6 +90,7 @@ export function EstudiantesView() {
   function openEdit(e: Estudiante) {
     setEditing(e)
     setForm({ ...e })
+    setPinTemporal('')  // no mostrar el PIN existente; el admin debe ingresar uno nuevo para cambiarlo
     setFormError('')
     setShowForm(true)
   }
@@ -113,8 +116,14 @@ export function EstudiantesView() {
       setFormError('Correo electrónico inválido')
       return
     }
+    // Validar PIN si el admin ingresó algo
+    if (pinTemporal && pinTemporal.length < 4) {
+      setFormError('El PIN debe tener al menos 4 dígitos (o déjalo vacío para mantener el actual)')
+      return
+    }
     setFormLoading(true)
     try {
+      let estudianteId: number
       if (!editing) {
         const unique = await checkCarnetUnique(form.carnet)
         if (!unique) {
@@ -122,17 +131,36 @@ export function EstudiantesView() {
           setFormLoading(false)
           return
         }
-        await apiFetch('/api/estudiantes', {
+        const created = await apiFetch<Estudiante>('/api/estudiantes', {
           method: 'POST',
           body: JSON.stringify(form),
         })
+        estudianteId = created.id!
       } else {
         const { id: _id, fecha_registro: _fr, carnet: _c, ...updateData } = form
         await apiFetch(`/api/estudiantes/${editing.id}`, {
           method: 'PUT',
           body: JSON.stringify(updateData),
         })
+        estudianteId = editing.id!
       }
+
+      // Si el admin ingresó un PIN, guardarlo vía endpoint dedicado
+      if (pinTemporal && pinTemporal.length >= 4) {
+        try {
+          await apiFetch(`/api/estudiantes/${estudianteId}/pin`, {
+            method: 'PUT',
+            body: JSON.stringify({ pin: pinTemporal }),
+          })
+        } catch (pinErr: any) {
+          // No fallar todo el guardado si solo el PIN falló, pero avisar
+          console.error('Error guardando PIN:', pinErr)
+          setFormError(`Estudiante guardado pero hubo un error al configurar el PIN: ${pinErr?.error || 'Error desconocido'}. Intenta editar el estudiante y reconfigurar el PIN.`)
+          setFormLoading(false)
+          return
+        }
+      }
+
       setShowForm(false)
       await load()
     } catch (err: any) {
@@ -391,6 +419,16 @@ export function EstudiantesView() {
                     </div>
                   </>
                 )}
+
+                {/* PIN de acceso al portal móvil del estudiante */}
+                <div style={{ gridColumn: '1 / -1' }}>
+                  <PinField
+                    value={pinTemporal}
+                    onChange={setPinTemporal}
+                    disabled={formLoading}
+                    pinHabilitado={!!editing?.pin_habilitado}
+                  />
+                </div>
               </div>
             </div>
             <div style={{ padding: '1rem 1.5rem', borderTop: '1px solid rgba(255,255,255,0.05)', display: 'flex', justifyContent: 'flex-end', gap: '0.5rem' }}>
