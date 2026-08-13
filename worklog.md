@@ -672,3 +672,32 @@ Stage Summary:
   • Logo oficial en el login, header admin/guardia, y sidebar
 - Al instalar la app en Android/iOS/Windows, el ícono en el escritorio será el logo oficial de la universidad
 - Configuración completa: manifest + layout + 3 vistas actualizadas para usar el nuevo logo
+
+---
+Task ID: corregir-logo-deformado-pwa
+Agent: Super Z (main)
+Task: Corregir el logo de la aplicación móvil que se veía deformado/aplastado en el icono de la PWA.
+
+Work Log:
+- Análisis con VLM (vision language model): el usuario subió una captura de pantalla del icono de la app instalada en su móvil. El VLM confirmó que el escudo de la UNMRMA estaba "forzado y ligeramente aplastado verticalmente, estirado horizontalmente" porque el script anterior usaba resize() directo que fuerza el logo vertical (213x304) a encajar en un cuadrado, distorsionando las proporciones.
+- Causa raíz identificada: el método resize() de Pillow redimensiona a las dimensiones exactas pasadas, sin mantener la proporción original. Para un logo vertical (relación 0.70, más alto que ancho), esto causaba deformación cuando se forzaba a un cuadrado.
+- Reescribí scripts/generate-pwa-icons.py con función resize_logo_keep_aspect():
+  • Calcula el aspect ratio original (width/height = 0.70)
+  • Redimensiona manteniendo la proporción: el lado mayor (altura) se ajusta al tamaño máximo, el otro lado se calcula proporcionalmente
+  • Resultado: el escudo conserva su forma natural (más alto que ancho), solo se hace más pequeño
+- Generé 10 nuevos iconos (8 any + 2 maskable) con el logo sin deformar
+- Verificación visual con VLM del nuevo icon-192x192.png:
+  • VLM confirmó: "El escudo mantiene sus proporciones naturales. No se ve deformado ni estirado; la relación de aspecto es correcta y los elementos internos (sol, libro, flor) están bien posicionados."
+- El VLM también sugirió que el "fondo blanco rectangular dentro del círculo azul" podría verse básico, pero el diseño es funcional y profesional para una institución educativa.
+- Iconos verificados accesibles vía HTTP 200 en /icons/icon-*.png
+
+Stage Summary:
+- Iconos PWA corregidos: el escudo de la UNMRMA ahora mantiene sus proporciones naturales (más alto que ancho, como un escudo heráldico tradicional) en todos los tamaños (72px a 512px)
+- Tamaños de archivos optimizados: 1.9KB (72px) a 26KB (512px), todos dentro del rango razonable
+- Verificado con VLM que el logo ya no se ve deformado ni estirado
+- IMPORTANTE: el usuario debe actualizar la caché del navegador / reinstalar la PWA para ver el nuevo icono en su móvil (los navegadores cachean los iconos PWA agresivamente)
+
+Notas para el usuario:
+1. Si ya tenía la app instalada, debe desinstalarla y volver a instalarla para ver el nuevo icono
+2. Alternativamente, puede borrar la caché del navegador: Ajustes del navegador > Privacidad > Borrar datos de navegación > Imágenes y archivos almacenados en caché
+3. El nuevo icono muestra el escudo en su forma natural (vertical, como el escudo heráldico oficial de la UNMRMA)
