@@ -701,3 +701,42 @@ Notas para el usuario:
 1. Si ya tenía la app instalada, debe desinstalarla y volver a instalarla para ver el nuevo icono
 2. Alternativamente, puede borrar la caché del navegador: Ajustes del navegador > Privacidad > Borrar datos de navegación > Imágenes y archivos almacenados en caché
 3. El nuevo icono muestra el escudo en su forma natural (vertical, como el escudo heráldico oficial de la UNMRMA)
+
+---
+Task ID: manual-tecnico-docx
+Agent: Super Z (main)
+Task: Generar manual técnico en Word explicando paso a paso cómo se construyó cada parte del sistema y qué se utilizó.
+
+Work Log:
+- Reutilicé helpers docx existentes (docx-helpers.js) de generaciones anteriores
+- Creé 4 módulos de contenido modular:
+  • manual-tecnico-content-1.js: Capítulos 1-3 (Introducción, Stack Tecnológico, Arquitectura)
+  • manual-tecnico-content-2.js: Capítulos 4-5 (Modelo de Datos, API REST)
+  • manual-tecnico-content-3.js: Capítulos 6-8 (Puntualidad+Bug TZ, PWA+Estudiante, WebSocket)
+  • manual-tecnico-content-4.js: Capítulos 9-10 (Pruebas, Lecciones Aprendidas) + Conclusión
+- Portada formal con logo oficial UNMRMA, institución, título del documento, metadatos
+- TOC con 3 secciones (portada / TOC romana / cuerpo arábigo)
+- 10 capítulos cubren TODO lo construido:
+  1. Introducción al manual y convenciones
+  2. Stack tecnológico completo (8 tecnologías principales + tabla de complementarias)
+  3. Arquitectura y estructura del proyecto (con diagramas y árbol de carpetas)
+  4. Modelo de datos (schema.prisma completo + decisiones de diseño + comandos Prisma)
+  5. API REST (todos los endpoints + snippets de login estudiante, registro asistencia, PIN)
+  6. Sistema de puntualidad (función evaluarPuntualidad + bug de zona horaria + solución 3 niveles)
+  7. PWA y rol estudiante (manifest, iconos, login con tabs, vistas móviles, layout móvil, PIN admin)
+  8. WebSocket y tiempo real (arquitectura, emitWebSocket, useWebSocket hook, filtrado por carnet)
+  9. Pruebas y verificación (scripts de diagnóstico, casos de prueba, flujo end-to-end)
+  10. Lecciones aprendidas + bugs corregidos + recomendaciones producción + conclusión
+- 3 imágenes embebidas: diagrama arquitectura, diagrama ER, estructura de carpetas
+- 12 snippets de código real comentados (schema.prisma, evaluarPuntualidad, endpoints, hooks)
+- 4 tablas three-line académicas (stack complementario, comandos Prisma, endpoints, bugs corregidos)
+- 76 headings indexados en TOC con bookmarks
+- Postcheck: 0 errores, 2 warnings cosméticos (line-spacing por bloques de código, normal)
+
+Stage Summary:
+- Manual técnico generado: /home/z/my-project/download/Manual_Tecnico_Sistema_Asistencia_QR.docx (260 KB)
+- 10 capítulos cubren paso a paso TODO lo construido en el proyecto
+- Para cada parte: qué se hizo, qué tecnologías se usaron, por qué se eligieron, y snippets de código real
+- Incluye documentación de los 5 bugs corregidos (zona horaria, logo deformado, scroll móvil, flexShrink, hash PIN expuesto)
+- Estilo académico formal: Times New Roman, B/N puro, tablas three-line, código monoespaciado
+- Listo como referencia técnica para desarrolladores que mantengan o extiendan el sistema
