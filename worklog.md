@@ -740,3 +740,39 @@ Stage Summary:
 - Incluye documentación de los 5 bugs corregidos (zona horaria, logo deformado, scroll móvil, flexShrink, hash PIN expuesto)
 - Estilo académico formal: Times New Roman, B/N puro, tablas three-line, código monoespaciado
 - Listo como referencia técnica para desarrolladores que mantengan o extiendan el sistema
+
+---
+Task ID: manual-estudiante-docx
+Agent: Super Z (main)
+Task: Generar un manual técnico igual que el del admin pero explicado para el estudiante.
+
+Work Log:
+- Tomé 5 capturas adicionales del flujo estudiante (carnet full, QR visible, asistencia KPIs, lista registros, vuelta al carnet)
+- Creé 3 módulos de contenido modular:
+  • manual-estudiante-content-1.js: Capítulos 1-3 (Introducción, Login, Carnet Digital)
+  • manual-estudiante-content-2.js: Capítulos 4-5 (Mi Asistencia, Tiempo Real)
+  • manual-estudiante-content-3.js: Capítulos 6-8 (Instalar PWA, FAQ, Seguridad) + Conclusión
+- Portada con logo oficial UNMRMA, título en verde (acento de rol estudiante)
+- TOC con 3 secciones (portada / TOC romana / cuerpo arábigo)
+- 8 capítulos cubren TODO lo que el estudiante necesita:
+  1. Introducción: qué es la app, requisitos técnicos, cómo obtener acceso
+  2. Cómo iniciar sesión: login con tabs, pestaña Estudiante, carnet+PIN, instalar app
+  3. Carnet digital: header, tarjeta con datos, QR grande, cómo usarlo, refrescar, cerrar sesión
+  4. Mi Asistencia: KPIs, última entrada, lista de registros, interpretación de puntualidad
+  5. Actualización en tiempo real: cómo funciona, indicador de conexión, notificación, qué hacer si no se actualiza
+  6. Instalar como app (PWA): ventajas, instalación en Android, instalación en iPhone, actualizar
+  7. Preguntas frecuentes: login fallido, QR no muestra, no veo registros, no se actualiza, olvidé PIN, cambié teléfono, app congelada
+  8. Seguridad y buenas prácticas: proteger PIN, cerrar sesión, no compartir QR, verificar registros, mantener info actualizada + conclusión
+- 9 imágenes embebidas: login vacío, tab estudiante, login lleno, carnet full, QR visible, asistencia KPIs, lista registros, vuelta al carnet
+- 1 tabla three-line (requisitos técnicos)
+- 1 tabla three-line (significado KPIs)
+- 2 bloques de código con pasos numerados (instalación Android, instalación iPhone)
+- 56 headings indexados en TOC con bookmarks
+- Postcheck: 0 errores, 2 warnings cosméticos
+
+Stage Summary:
+- Manual del estudiante generado: /home/z/my-project/download/Manual_Estudiante_Sistema_Asistencia_QR.docx (2.6 MB)
+- 8 capítulos cubren TODO lo que el estudiante necesita para usar la app móvil
+- Lenguaje cercano y didáctico, paso a paso con capturas reales
+- Mismo formato que el manual técnico pero enfocado en el usuario estudiante, no en el desarrollador
+- Cubre: login, carnet digital, historial, tiempo real, instalación PWA, FAQ, seguridad
