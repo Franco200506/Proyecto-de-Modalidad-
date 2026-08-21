@@ -2,7 +2,7 @@
 import { useState, useEffect } from 'react'
 import { useAuth } from '@/context/AuthContext'
 import { useNav } from '@/lib/nav'
-import { User, Lock, AlertTriangle, Loader2, GraduationCap, ShieldCheck, IdCard } from 'lucide-react'
+import { User, Lock, AlertTriangle, Loader2, GraduationCap, ShieldCheck, IdCard, Eye, EyeOff } from 'lucide-react'
 
 const AZUL = '#009DD5'
 const AZUL_OSCURO = '#007BA8'
@@ -12,6 +12,41 @@ const NEGRO = '#000000'
 
 type LoginTab = 'personal' | 'estudiante'
 
+// ============================================================
+// PasswordToggle — Botón de mostrar/ocultar contraseña reusable
+// ============================================================
+function PasswordToggle({ show, onToggle, disabled }: { show: boolean; onToggle: () => void; disabled?: boolean }) {
+  return (
+    <button
+      type="button"
+      onClick={onToggle}
+      disabled={disabled}
+      aria-label={show ? 'Ocultar contraseña' : 'Mostrar contraseña'}
+      tabIndex={-1}
+      style={{
+        position: 'absolute',
+        right: '0.75rem',
+        top: '50%',
+        transform: 'translateY(-50%)',
+        background: 'none',
+        border: 'none',
+        cursor: disabled ? 'not-allowed' : 'pointer',
+        padding: '0.25rem',
+        color: '#706F6F',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        opacity: disabled ? 0.5 : 1,
+        transition: 'color 0.2s',
+      }}
+      onMouseEnter={(e) => !disabled && (e.currentTarget.style.color = '#009DD5')}
+      onMouseLeave={(e) => (e.currentTarget.style.color = '#706F6F')}
+    >
+      {show ? <EyeOff size={16} /> : <Eye size={16} />}
+    </button>
+  )
+}
+
 export function LoginView() {
   const { login, loginEstudiante, user } = useAuth()
   const { setView } = useNav()
@@ -20,10 +55,12 @@ export function LoginView() {
   // Campos login personal
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
+  const [showPassword, setShowPassword] = useState(false)
 
   // Campos login estudiante
   const [carnet, setCarnet] = useState('')
   const [pin, setPin] = useState('')
+  const [showPin, setShowPin] = useState(false)
 
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
@@ -254,15 +291,16 @@ export function LoginView() {
               <div style={{ position: 'relative' }}>
                 <Lock size={16} style={{ position: 'absolute', left: '0.875rem', top: '50%', transform: 'translateY(-50%)', color: '#706F6F' }} />
                 <input
-                  type="password"
+                  type={showPassword ? 'text' : 'password'}
                   className="input-glass"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Tu contraseña"
                   autoComplete="current-password"
-                  style={{ paddingLeft: '2.5rem' }}
+                  style={{ paddingLeft: '2.5rem', paddingRight: '2.5rem' }}
                   disabled={loading}
                 />
+                <PasswordToggle show={showPassword} onToggle={() => setShowPassword(!showPassword)} disabled={loading} />
               </div>
             </div>
 
@@ -332,7 +370,7 @@ export function LoginView() {
               <div style={{ position: 'relative' }}>
                 <Lock size={16} style={{ position: 'absolute', left: '0.875rem', top: '50%', transform: 'translateY(-50%)', color: '#706F6F' }} />
                 <input
-                  type="password"
+                  type={showPin ? 'text' : 'password'}
                   className="input-glass"
                   value={pin}
                   onChange={(e) => setPin(e.target.value.replace(/\D/g, '').slice(0, 6))}
@@ -341,9 +379,10 @@ export function LoginView() {
                   inputMode="numeric"
                   pattern="[0-9]*"
                   maxLength={6}
-                  style={{ paddingLeft: '2.5rem', letterSpacing: '0.5em' }}
+                  style={{ paddingLeft: '2.5rem', paddingRight: '2.5rem', letterSpacing: showPin ? '0.3em' : '0.5em' }}
                   disabled={loading}
                 />
+                <PasswordToggle show={showPin} onToggle={() => setShowPin(!showPin)} disabled={loading} />
               </div>
             </div>
 

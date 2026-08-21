@@ -776,3 +776,39 @@ Stage Summary:
 - Lenguaje cercano y didáctico, paso a paso con capturas reales
 - Mismo formato que el manual técnico pero enfocado en el usuario estudiante, no en el desarrollador
 - Cubre: login, carnet digital, historial, tiempo real, instalación PWA, FAQ, seguridad
+
+---
+Task ID: mostrar-ocultar-contrasena-login
+Agent: Super Z (main)
+Task: Agregar botón de mostrar/ocultar contraseña en los campos de contraseña del login (personal y estudiante).
+
+Work Log:
+- Creé componente reutilizable PasswordToggle en LoginView.tsx:
+  • Botón con ícono Eye (ojo abierto) cuando la contraseña está oculta
+  • Botón con ícono EyeOff (ojo tachado) cuando la contraseña está visible
+  • Posicionado absolute a la derecha dentro del input (right: 0.75rem)
+  • tabIndex={-1} para no interferir con la navegación por teclado
+  • aria-label dinámico: "Mostrar contraseña" / "Ocultar contraseña"
+  • Hover effect: cambia color de gris a azul corporativo
+  • Disabled state: opacidad 0.5 cuando loading=true
+- Agregué estados showPassword y showPin en el componente LoginView
+- Actualicé input de contraseña del formulario Personal:
+  • type={showPassword ? 'text' : 'password'} (dinámico)
+  • style paddingRight: '2.5rem' para que el texto no se solape con el botón
+  • Agregué <PasswordToggle show={showPassword} onToggle={() => setShowPassword(!showPassword)} disabled={loading} />
+- Actualicé input de PIN del formulario Estudiante:
+  • type={showPin ? 'text' : 'password'} (dinámico)
+  • style paddingRight: '2.5rem'
+  • letterSpacing dinámico: 0.5em cuando está oculto, 0.3em cuando está visible (más legible al mostrar)
+  • Agregué <PasswordToggle show={showPin} onToggle={() => setShowPin(!showPin)} disabled={loading} />
+- Verifiqué con VLM el funcionamiento: la captura toggle_02_personal_visible.png muestra la contraseña "adminpassword" visible y el ícono EyeOff (ojo tachado) en el lado derecho del campo
+
+Stage Summary:
+- Botón de mostrar/ocultar contraseña agregado en AMBOS campos del login:
+  • Formulario Personal: campo "Contraseña"
+  • Formulario Estudiante: campo "PIN"
+- Implementación reutilizable: un solo componente PasswordToggle sirve para ambos
+- Toggle con íconos Lucide (Eye/EyeOff) que cambian según el estado
+- El campo de PIN ajusta el letter-spacing dinámicamente: más espaciado cuando oculto (seguridad visual), menos cuando visible (legibilidad)
+- Hover effect azul corporativo en el botón
+- Funciona en móvil y desktop, no interfiere con la navegación por teclado (tabIndex=-1)
