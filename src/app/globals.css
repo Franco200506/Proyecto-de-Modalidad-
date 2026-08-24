@@ -494,3 +494,32 @@
     transform: scale(1.2);
   }
 }
+
+/* ============================================================
+   ANIMACIONES PARA SIDEBAR COLAPSABLE
+   ============================================================ */
+@keyframes slideInLeft {
+  from {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* ============================================================
+   RESPONSIVE HEADER
+   ============================================================ */
+@media (max-width: 768px) {
+  .header-title {
+    display: none !important;
+  }
+  .header-user-info {
+    display: none !important;
+  }
+  .header-logout-text {
+    display: none !important;
+  }
+}

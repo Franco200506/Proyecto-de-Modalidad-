@@ -812,3 +812,48 @@ Stage Summary:
 - El campo de PIN ajusta el letter-spacing dinámicamente: más espaciado cuando oculto (seguridad visual), menos cuando visible (legibilidad)
 - Hover effect azul corporativo en el botón
 - Funciona en móvil y desktop, no interfiere con la navegación por teclado (tabIndex=-1)
+
+---
+Task ID: boton-hamburguesa-navbar
+Agent: Super Z (main)
+Task: Agregar botón de hamburguesa en la navbar para colapsar el sidebar en todo el proyecto.
+
+Work Log:
+- Agregué estado global sidebarCollapsed en Zustand (src/lib/nav.ts):
+  • sidebarCollapsed: boolean (default false)
+  • toggleSidebar(): alterna el estado
+  • setSidebarCollapsed(collapsed): setter directo
+- Reescribí src/components/layout/Header.tsx:
+  • Agregué botón de hamburguesa a la izquierda del logo
+  • Ícono Menu (líneas horizontales) cuando sidebar está colapsado
+  • Ícono X (cerrar) cuando sidebar está expandido
+  • onClick llama a toggleSidebar del store Zustand
+  • aria-label dinámico: "Abrir menú" / "Cerrar menú"
+  • aria-expanded para accesibilidad
+  • Hover effect: fondo azul suave al pasar el cursor
+- Reescribí src/components/layout/Sidebar.tsx:
+  • SidebarContent: componente reutilizable con prop collapsed
+  • En desktop colapsado: width 72px (solo iconos), tooltips al hover, indicador azul activo
+  • En desktop expandido: width 260px (iconos + texto) — como antes
+  • En móvil colapsado: sidebar completamente oculto (return null)
+  • En móvil expandido: sidebar como overlay fijo con backdrop semitransparente
+  • Animación slideInLeft al abrir en móvil
+  • useEffect detecta resize: si pasa a móvil, colapsa automáticamente
+  • En móvil, al seleccionar un item, el sidebar se colapsa automáticamente
+  • SidebarLink: componente individual con modo colapsado (solo icono centrado + tooltip)
+- Agregué animaciones CSS en globals.css:
+  • @keyframes slideInLeft: para sidebar overlay móvil
+  • Media query @media (max-width: 768px): oculta título, info de usuario y texto "Salir" en móvil para ahorrar espacio
+- Verifiqué con VLM que el botón funciona:
+  • Desktop colapsado: sidebar con solo iconos, botón hamburguesa visible
+  • Móvil: sidebar oculto por defecto, overlay al abrir
+
+Stage Summary:
+- Botón de hamburguesa agregado en el Header, visible en todo el proyecto (admin y guardia)
+- Comportamiento desktop: clic en hamburguesa colapsa/expande el sidebar (260px ↔ 72px) con transición suave
+- Comportamiento móvil: clic en hamburguesa abre el sidebar como overlay con backdrop semitransparente
+- Sidebar colapsado muestra solo iconos con tooltips y indicador visual del item activo
+- Auto-colapso en móvil al seleccionar un item de navegación
+- Auto-colapso al detectar cambio a viewport móvil (resize)
+- Header responsive: oculta título, info de usuario y texto "Salir" en pantallas pequeñas
+- El layout del estudiante no se ve afectado (tiene su propio header y bottom nav móvil)
