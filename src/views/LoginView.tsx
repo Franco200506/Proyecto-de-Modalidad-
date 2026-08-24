@@ -2,7 +2,7 @@
 import { useState, useEffect } from 'react'
 import { useAuth } from '@/context/AuthContext'
 import { useNav } from '@/lib/nav'
-import { User, Lock, AlertTriangle, Loader2, GraduationCap, ShieldCheck, IdCard, Eye, EyeOff } from 'lucide-react'
+import { User, Lock, AlertTriangle, Loader2, GraduationCap, ShieldCheck, IdCard, Eye, EyeOff, Zap } from 'lucide-react'
 
 const AZUL = '#009DD5'
 const AZUL_OSCURO = '#007BA8'
@@ -400,6 +400,50 @@ export function LoginView() {
             </button>
           </form>
         )}
+
+        {/* Botón Demo Instantáneo */}
+        <button
+          type="button"
+          onClick={() => {
+            if (tab === 'personal') {
+              setUsername('admin')
+              setPassword('adminpassword')
+            } else {
+              setCarnet('EST-2026-0001')
+              setPin('1234')
+            }
+          }}
+          style={{
+            width: '100%',
+            marginTop: '1rem',
+            padding: '0.625rem',
+            background: 'transparent',
+            color: '#706F6F',
+            border: '1px dashed #D0D3D6',
+            borderRadius: 8,
+            fontWeight: 600,
+            fontSize: '0.75rem',
+            cursor: 'pointer',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: '0.375rem',
+            transition: 'all 0.2s',
+          }}
+          onMouseEnter={(e) => {
+            e.currentTarget.style.borderColor = tab === 'personal' ? AZUL : VERDE
+            e.currentTarget.style.color = tab === 'personal' ? AZUL : VERDE
+            e.currentTarget.style.background = tab === 'personal' ? 'rgba(0, 157, 213, 0.04)' : 'rgba(90, 178, 75, 0.04)'
+          }}
+          onMouseLeave={(e) => {
+            e.currentTarget.style.borderColor = '#D0D3D6'
+            e.currentTarget.style.color = '#706F6F'
+            e.currentTarget.style.background = 'transparent'
+          }}
+        >
+          <Zap size={14} />
+          Llenar credenciales demo ({tab === 'personal' ? 'admin' : 'estudiante'})
+        </button>
 
         <div style={{
           marginTop: '1.5rem',

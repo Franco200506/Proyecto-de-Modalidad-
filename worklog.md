@@ -896,3 +896,24 @@ Resultados:
   • Login estudiante EST-2026-0500 con PIN 1234 → JWT válido
   • Dashboard admin muestra: 946 estudiantes activos, 113 presentes hoy, 833 ausentes, 12% asistencia
   • Últimos registros visibles en dashboard con badges de puntualidad
+
+---
+Task ID: boton-demo-instantaneo
+Agent: Super Z (main)
+Task: Agregar botón de demo instantáneo en la pantalla de login para pruebas.
+
+Work Log:
+- Agregué ícono Zap a los imports de LoginView
+- Agregué botón "Llenar credenciales demo" debajo de los formularios (visible en ambos tabs)
+- El botón detecta automáticamente el tab activo:
+  • Tab Personal: llena admin / adminpassword
+  • Tab Estudiante: llena EST-2026-0001 / 1234
+- Estilo: borde dashed gris, hover cambia a color corporativo (azul para personal, verde para estudiante)
+- El botón no envía el formulario automáticamente: solo llena los campos para que el usuario vea las credenciales y presione "Ingresar" manualmente
+- type="button" para evitar submit automático del form
+
+Stage Summary:
+- Botón demo instantáneo agregado en la pantalla de login
+- Un solo clic llena automáticamente las credenciales según el tab activo
+- Útil para pruebas rápidas durante demostraciones
+- Hover effect con color corporativo dinámico (azul para personal, verde para estudiante)
