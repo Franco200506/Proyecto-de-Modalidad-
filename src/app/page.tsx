@@ -127,7 +127,7 @@ function AppShell() {
   }
 
   return (
-    <div className="app-shell-desktop" style={{ display: 'flex', width: '100vw', height: '100vh', background: '#FFFFFF' }}>
+    <div className="app-shell-desktop" style={{ display: 'flex', width: '100vw', height: '100vh', background: '#FFFFFF', overflow: 'hidden' }}>
       <Sidebar />
       <div style={{ flex: 1, display: 'flex', flexDirection: 'column', minWidth: 0 }}>
         <Header />
