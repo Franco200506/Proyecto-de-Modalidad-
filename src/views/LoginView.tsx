@@ -48,7 +48,7 @@ function PasswordToggle({ show, onToggle, disabled }: { show: boolean; onToggle:
 }
 
 export function LoginView() {
-  const { login, loginEstudiante, user } = useAuth()
+  const { login, loginEstudiante, loginDemo, user } = useAuth()
   const { setView } = useNav()
   const [tab, setTab] = useState<LoginTab>('personal')
 
@@ -401,49 +401,160 @@ export function LoginView() {
           </form>
         )}
 
-        {/* Botón Demo Instantáneo */}
-        <button
-          type="button"
-          onClick={() => {
-            if (tab === 'personal') {
-              setUsername('admin')
-              setPassword('adminpassword')
-            } else {
-              setCarnet('EST-2026-0001')
-              setPin('1234')
-            }
-          }}
-          style={{
-            width: '100%',
-            marginTop: '1rem',
-            padding: '0.625rem',
-            background: 'transparent',
-            color: '#706F6F',
-            border: '1px dashed #D0D3D6',
-            borderRadius: 8,
-            fontWeight: 600,
-            fontSize: '0.75rem',
-            cursor: 'pointer',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            gap: '0.375rem',
-            transition: 'all 0.2s',
-          }}
-          onMouseEnter={(e) => {
-            e.currentTarget.style.borderColor = tab === 'personal' ? AZUL : VERDE
-            e.currentTarget.style.color = tab === 'personal' ? AZUL : VERDE
-            e.currentTarget.style.background = tab === 'personal' ? 'rgba(0, 157, 213, 0.04)' : 'rgba(90, 178, 75, 0.04)'
-          }}
-          onMouseLeave={(e) => {
-            e.currentTarget.style.borderColor = '#D0D3D6'
-            e.currentTarget.style.color = '#706F6F'
-            e.currentTarget.style.background = 'transparent'
-          }}
-        >
-          <Zap size={14} />
-          Llenar credenciales demo ({tab === 'personal' ? 'admin' : 'estudiante'})
-        </button>
+        {/* Botones Demo Instantáneo */}
+        <div style={{
+          marginTop: '1.5rem',
+          paddingTop: '1.25rem',
+          borderTop: '1px solid #E8EAEC',
+        }}>
+          <div style={{
+            fontSize: '0.625rem',
+            color: '#A8A7A7',
+            fontWeight: 700,
+            textTransform: 'uppercase',
+            letterSpacing: '0.1em',
+            textAlign: 'center',
+            marginBottom: '0.625rem',
+          }}>
+            ⚡ Acceso rápido para demostraciones
+          </div>
+          <div style={{ display: 'flex', gap: '0.5rem' }}>
+            {/* Admin */}
+            <button
+              type="button"
+              onClick={async () => {
+                setError('')
+                setLoading(true)
+                try {
+                  const u = await loginDemo('admin')
+                  redirectUser(u.rol)
+                } catch (err: any) {
+                  setError(err?.error || 'Error en demo admin')
+                } finally {
+                  setLoading(false)
+                }
+              }}
+              disabled={loading}
+              style={{
+                flex: 1, padding: '0.625rem 0.5rem',
+                background: 'rgba(0, 157, 213, 0.08)',
+                color: AZUL_OSCURO,
+                border: '1.5px solid rgba(0, 157, 213, 0.25)',
+                borderRadius: 8,
+                fontWeight: 600, fontSize: '0.6875rem',
+                cursor: loading ? 'not-allowed' : 'pointer',
+                display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.25rem',
+                transition: 'all 0.2s',
+              }}
+              onMouseEnter={(e) => {
+                if (!loading) {
+                  e.currentTarget.style.background = AZUL
+                  e.currentTarget.style.color = '#FFFFFF'
+                }
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.background = 'rgba(0, 157, 213, 0.08)'
+                e.currentTarget.style.color = AZUL_OSCURO
+              }}
+            >
+              <ShieldCheck size={13} />
+              Admin
+            </button>
+
+            {/* Guardia */}
+            <button
+              type="button"
+              onClick={async () => {
+                setError('')
+                setLoading(true)
+                try {
+                  const u = await loginDemo('guardia')
+                  redirectUser(u.rol)
+                } catch (err: any) {
+                  setError(err?.error || 'Error en demo guardia')
+                } finally {
+                  setLoading(false)
+                }
+              }}
+              disabled={loading}
+              style={{
+                flex: 1, padding: '0.625rem 0.5rem',
+                background: 'rgba(112, 111, 111, 0.08)',
+                color: '#404040',
+                border: '1.5px solid rgba(112, 111, 111, 0.25)',
+                borderRadius: 8,
+                fontWeight: 600, fontSize: '0.6875rem',
+                cursor: loading ? 'not-allowed' : 'pointer',
+                display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.25rem',
+                transition: 'all 0.2s',
+              }}
+              onMouseEnter={(e) => {
+                if (!loading) {
+                  e.currentTarget.style.background = '#706F6F'
+                  e.currentTarget.style.color = '#FFFFFF'
+                }
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.background = 'rgba(112, 111, 111, 0.08)'
+                e.currentTarget.style.color = '#404040'
+              }}
+            >
+              <User size={13} />
+              Guardia
+            </button>
+
+            {/* Estudiante */}
+            <button
+              type="button"
+              onClick={async () => {
+                setError('')
+                setLoading(true)
+                try {
+                  const u = await loginDemo('estudiante')
+                  redirectUser(u.rol)
+                } catch (err: any) {
+                  setError(err?.error || 'Error en demo estudiante')
+                } finally {
+                  setLoading(false)
+                }
+              }}
+              disabled={loading}
+              style={{
+                flex: 1, padding: '0.625rem 0.5rem',
+                background: 'rgba(90, 178, 75, 0.08)',
+                color: VERDE_OSCURO,
+                border: '1.5px solid rgba(90, 178, 75, 0.25)',
+                borderRadius: 8,
+                fontWeight: 600, fontSize: '0.6875rem',
+                cursor: loading ? 'not-allowed' : 'pointer',
+                display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.25rem',
+                transition: 'all 0.2s',
+              }}
+              onMouseEnter={(e) => {
+                if (!loading) {
+                  e.currentTarget.style.background = VERDE
+                  e.currentTarget.style.color = '#FFFFFF'
+                }
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.background = 'rgba(90, 178, 75, 0.08)'
+                e.currentTarget.style.color = VERDE_OSCURO
+              }}
+            >
+              <GraduationCap size={13} />
+              Estudiante
+            </button>
+          </div>
+          <div style={{
+            fontSize: '0.5625rem',
+            color: '#B0B5B8',
+            textAlign: 'center',
+            marginTop: '0.5rem',
+            fontWeight: 500,
+          }}>
+            Entrada directa sin escribir credenciales
+          </div>
+        </div>
 
         <div style={{
           marginTop: '1.5rem',

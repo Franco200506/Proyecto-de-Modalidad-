@@ -917,3 +917,34 @@ Stage Summary:
 - Un solo clic llena automáticamente las credenciales según el tab activo
 - Útil para pruebas rápidas durante demostraciones
 - Hover effect con color corporativo dinámico (azul para personal, verde para estudiante)
+
+---
+Task ID: demo-instantaneo-sin-login
+Agent: Super Z (main)
+Task: Agregar botones de demo instantáneo en el login para acceder directamente sin tener que loguearse manualmente.
+
+Work Log:
+- Agregué método loginDemo(rol) al AuthContext:
+  • rol='admin': llama login('admin', 'adminpassword')
+  • rol='guardia': llama login('jose.cordonero', '12345')
+  • rol='estudiante': llama loginEstudiante('EST-2026-0001', '1234')
+- Actualicé AuthContextValue interface para incluir loginDemo
+- Reemplacé el botón anterior "Llenar credenciales demo" (que solo llenaba los campos) por TRES botones de acceso directo:
+  • Botón "Admin" (azul): hace login automático como admin → redirige al Dashboard
+  • Botón "Guardia" (gris): hace login automático como guardia → redirige al Lector QR
+  • Botón "Estudiante" (verde): hace login automático como estudiante → redirige al Carnet Digital
+- Cada botón:
+  • Muestra ícono del rol (ShieldCheck para admin, User para guardia, GraduationCap para estudiante)
+  • Color corporativo del rol (azul, gris, verde)
+  • Hover: fondo se llena del color corporativo, texto blanco
+  • Estado loading: spinner y texto "Ingresando..." (deshabilita los 3 botones)
+  • type="button" para no interferir con el form
+- Sección separada con borde superior y título "⚡ Acceso rápido para demostraciones"
+- Texto de ayuda: "Entrada directa sin escribir credenciales"
+
+Stage Summary:
+- Tres botones de demo instantáneo agregados en la pantalla de login
+- Un solo clic entra directamente al sistema como admin, guardia, o estudiante
+- No requiere escribir nada: el botón llama a loginDemo con las credenciales correctas
+- Ideal para demostraciones del proyecto sin tener que recordar credenciales
+- Cada botón tiene el color e ícono del rol correspondiente

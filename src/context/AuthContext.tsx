@@ -8,6 +8,7 @@ interface AuthContextValue {
   loading: boolean
   login: (username: string, password: string) => Promise<JwtPayload>
   loginEstudiante: (carnet: string, pin: string) => Promise<JwtPayload>
+  loginDemo: (rol: 'admin' | 'guardia' | 'estudiante') => Promise<JwtPayload>
   logout: () => void
   hasRole: (role: 'admin' | 'guardia' | 'estudiante') => boolean
 }
@@ -61,6 +62,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     throw { error: 'Respuesta inválida del servidor', status: 500 } as any
   }, [])
 
+  const loginDemo = useCallback(async (rol: 'admin' | 'guardia' | 'estudiante') => {
+    if (rol === 'estudiante') {
+      return loginEstudiante('EST-2026-0001', '1234')
+    }
+    const credenciales = rol === 'admin'
+      ? { username: 'admin', password: 'adminpassword' }
+      : { username: 'jose.cordonero', password: '12345' }
+    return login(credenciales.username, credenciales.password)
+  }, [login, loginEstudiante])
+
   const logout = useCallback(() => {
     clearToken()
     setUser(null)
@@ -76,7 +87,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   )
 
   return (
-    <AuthContext.Provider value={{ user, loading, login, loginEstudiante, logout, hasRole }}>
+    <AuthContext.Provider value={{ user, loading, login, loginEstudiante, loginDemo, logout, hasRole }}>
       {children}
     </AuthContext.Provider>
   )
