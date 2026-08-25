@@ -1035,3 +1035,35 @@ Stage Summary:
 - PPTX: /home/z/my-project/download/Presentacion_Proyecto_Pitch.pptx (6.9 MB, 12 slides)
 - Formato pitch: poca información, mensajes directos, enfocado en vender la idea
 - Ambas presentaciones listas para usar en defensa o demostración del proyecto
+
+---
+Task ID: presentacion-simple-pptx
+Agent: Super Z (main)
+Task: Crear presentación PowerPoint de 12 slides con imágenes del proyecto, sin términos técnicos, entendible para cualquier persona.
+
+Work Log:
+- Creé 12 slides HTML con capturas reales del sistema y lenguaje simple:
+  1. Portada — gradiente azul, logo + título
+  2. El Problema — listas en papel, sin imágenes, solo emojis
+  3. La Solución — gradiente verde, escaneo QR en 2 segundos
+  4. Pantalla del Guardia — captura del Lector QR + 4 bullets
+  5. Panel del Admin — captura del Dashboard + 3 bullets
+  6. Carnet Digital — captura móvil del carnet + 4 bullets
+  7. Tiempo Real — captura móvil de asistencia + 3 bullets
+  8. Puntualidad — captura de configuración horario + 2 cards verde/amarillo
+  9. Números — gradiente azul, 3 stats (1000, 5000+, 2s)
+  10. Reportes — captura de reportes con datos + 4 bullets
+  11. Ventajas — 6 cards con emojis (gratis, móvil, rápido, seguro, reportes, fácil)
+  12. Cierre — gradiente verde, "Modernicemos juntos"
+- Usé 7 imágenes reales del proyecto: guardia escaneando, dashboard, carnet móvil, asistencia móvil, horario, reportes, logo
+- Lenguaje 100% no técnico: "El guardia pierde tiempo buscando nombres" en vez de "latencia de consulta"
+- Sin mencionar tecnologías: nada de Next.js, Prisma, JWT, Socket.io
+- Convertí a PPTX con Playwright (screenshots) + pptxgenjs (ensamblaje)
+- Verifiqué con VLM: "La diapositiva está lista para presentar"
+
+Stage Summary:
+- PPTX generado: /home/z/my-project/download/Presentacion_Proyecto_Simple.pptx (4.6 MB, 12 slides)
+- 7 capturas reales del sistema embebidas en los slides
+- Lenguaje simple y directo, entendible para cualquier persona sin conocimientos de programación
+- Enfoque en beneficios: "2 segundos por estudiante", "gratis", "fácil de usar"
+- Estilo visual limpio: mucho whitespace, emojis grandes, cards con íconos
