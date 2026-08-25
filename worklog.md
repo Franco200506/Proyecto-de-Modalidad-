@@ -948,3 +948,31 @@ Stage Summary:
 - No requiere escribir nada: el botón llama a loginDemo con las credenciales correctas
 - Ideal para demostraciones del proyecto sin tener que recordar credenciales
 - Cada botón tiene el color e ícono del rol correspondiente
+
+---
+Task ID: requerimientos-funcionales-docx
+Agent: Super Z (main)
+Task: Crear documento Word con los requerimientos funcionales y no funcionales del sistema.
+
+Work Log:
+- Creé 2 módulos de contenido:
+  • requerimientos-content-1.js: Introducción + 11 módulos de requerimientos funcionales (RF-01 a RF-79)
+  • requerimientos-content-2.js: 8 categorías de requerimientos no funcionales (RNF-01 a RNF-49) + matriz de trazabilidad
+- Portada formal con logo UNMRMA, título "Especificación de Requerimientos"
+- TOC con numeración romana
+- Capítulos:
+  1. Introducción (alcance, usuarios del sistema)
+  2. Requerimientos Funcionales (11 módulos, 79 RFs en tablas three-line)
+  3. Requerimientos No Funcionales (8 categorías, 49 RNFs en tablas three-line)
+  4. Matriz de Trazabilidad (RF→archivo/vista, RNF→tecnología)
+- Cada requerimiento tiene: ID único (RF-XX / RNF-XX), descripción, rol/métrica, prioridad
+- Categorías de RNF: rendimiento, seguridad, usabilidad, disponibilidad, compatibilidad, mantenibilidad, zona horaria, escalabilidad
+- Matriz de trazabilidad: relaciona cada RF con el módulo y archivo que lo implementa, y cada RNF con la tecnología que lo cumple
+- 27 headings, 14 tablas, 0 errores en postcheck
+
+Stage Summary:
+- Documento generado: /home/z/my-project/download/Requerimientos_Sistema_Asistencia_QR.docx (30 KB)
+- 79 requerimientos funcionales (RF-01 a RF-79) en 11 módulos
+- 49 requerimientos no funcionales (RNF-01 a RNF-49) en 8 categorías
+- Matriz de trazabilidad completa: todos los RF mapeados a archivo/vista, todos los RNF mapeados a tecnología
+- Estilo académico formal: Times New Roman, B/N, tablas three-line, portada con logo oficial
