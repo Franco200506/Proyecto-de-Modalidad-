@@ -120,11 +120,13 @@ export function LoginView() {
       minHeight: '100vh',
       background: `linear-gradient(135deg, ${AZUL} 0%, ${AZUL_OSCURO} 50%, ${VERDE_OSCURO} 100%)`,
       display: 'flex',
-      alignItems: 'center',
+      alignItems: 'flex-start',
       justifyContent: 'center',
       position: 'relative',
-      overflow: 'hidden',
+      overflowY: 'auto',
+      overflowX: 'hidden',
       padding: '1rem',
+      WebkitOverflowScrolling: 'touch',
     }}>
       {/* Patrón decorativo sutil */}
       <div style={{
@@ -148,6 +150,7 @@ export function LoginView() {
           maxWidth: 420,
           width: '100%',
           padding: '2rem',
+          margin: 'auto',
           position: 'relative',
           zIndex: 1,
           background: '#FFFFFF',
