@@ -976,3 +976,62 @@ Stage Summary:
 - 49 requerimientos no funcionales (RNF-01 a RNF-49) en 8 categorías
 - Matriz de trazabilidad completa: todos los RF mapeados a archivo/vista, todos los RNF mapeados a tecnología
 - Estilo académico formal: Times New Roman, B/N, tablas three-line, portada con logo oficial
+
+---
+Task ID: pitch-pptx-render
+Agent: ppt-expert
+Task: Render 12 pitch presentation slides
+
+Work Log:
+- Read slides_brief.json and global.css (brief manifest at the user-provided absolute path did not exist; used global.css + per-slide briefs described in the task prompt; palette/typography locked to design block: Azul #009DD5, Verde #5AB24B, Gris #706F6F, fondo blanco, fuente Inter)
+- Wrote 12 HTML slides (slide_01 to slide_12) as siblings of global.css in /home/z/my-project/download/pitch-slides/
+- slide_01 (Cover): dark gradient #0B1C2C→#009DD5, eyebrow with full university name, 78px display title "Control de Asistencia por Código QR." with green accent, decorative QR icon, project metadata footer
+- slide_02 (El Problema): white bg with red ribbon, 64px title "Listas en papel. / Datos perdidos." with strikethrough, 5 emoji bullets (📝⏰❌📉🔁), ghost "02" decorative numeral
+- slide_03 (La Solución): white bg with green ribbon, 68px title "Un escaneo. / Listo." with green accent, 5 emoji bullets (📷⚡🔐📊📤)
+- slide_04 (Tecnología): white bg, 6 tech cards in 3×2 grid (Next.js, TypeScript, Prisma, SQLite, Socket.io, html5-qrcode) each with Material icon + name + 1-line desc; last 2 cards accented green for real-time/QR
+- slide_05 (Dashboard Tiempo Real): primary blue gradient #009DD5→#007BA8, grid background + green glow blob, "En vivo" pulsing pill, 72px title "KPIs que se actualizan solos.", 4 icon bullets, italic tagline "Decide con datos, no con corazonadas."
+- slide_06 (3 Roles): white bg, 3 role cards (Admin/Guardia/Estudiante) each with colored top-bar + circular icon + role number + title + 1-line description
+- slide_07 (App Móvil Estudiante): accent green gradient, decorative phone mockup with QR + "PUNTUAL HOY" badge, 76px title "Tu carnet, en tu bolsillo.", 5 icon bullets, italic tagline "Cero papeles. Cero excusas."
+- slide_08 (Puntualidad Automática): white bg with green ribbon, 60px title "El sistema decide. / No el guardia.", 5 emoji bullets, side panel card with worked example (07:00 entrada, +15 min tolerancia, 07:15 límite, Puntual/Tardía badges)
+- slide_09 (Números): dark gradient #0B1C2C→#005C7F, 64px title "Hecho para escalar.", 4 big stat cards (1000+ estudiantes, 5000+ registros, 3 roles, 100% funcional) with 96px numbers, alternating blue/green top borders
+- slide_10 (Reportes): white bg with blue ribbon, 64px title "Exporta con un clic.", 4 Material-icon bullets (Excel/Word/filtros/imprimir), italic tagline "Datos listos para la dirección."
+- slide_11 (Por Qué Elegirnos): white bg, 58px title "6 razones para empezar hoy.", 3×2 grid of reason cards with emoji + number tag + title + 1-line description
+- slide_12 (Cierre): accent green gradient, decorative blobs + dot grid, centered verified icon, 76px closing title "Modernicemos juntos el control de asistencia." with underlined emphasis, accent bar, subtitle, "Hablemos" CTA pill, footer with university name
+
+Stage Summary:
+- 12 slides rendered to /home/z/my-project/download/pitch-slides/
+- Each slide is standalone 1280×720 HTML, links global.css via relative path, loads Tailwind CDN + Material Icons
+- Palette respected throughout (#009DD5, #5AB24B, #706F6F, white); Inter font via global.css
+- Pitch style enforced: big headlines (60-78px), short bullets (≤6), generous whitespace, decorative elements tagged with data-decor
+- Speaker notes omitted per brief (speaker_notes: none)
+
+---
+Task ID: presentacion-pitch-word-pptx
+Agent: Super Z (main)
+Task: Crear presentación del proyecto en Word y PowerPoint de 12 diapositivas, formato pitch (vender la idea), poca información por slide.
+
+Work Log:
+- Word: creé generate-pitch-word.js con 12 páginas formato pitch:
+  1. Portada — título grande + universidad
+  2. El Problema — 5 bullets cortos con emojis
+  3. La Solución — 5 bullets cortos
+  4. Tecnología — 6 bullets de stack
+  5. Dashboard Tiempo Real — 4 bullets + tagline
+  6. 3 Roles — 3 roles con ícono + descripción corta
+  7. App Móvil Estudiante — 5 bullets + tagline
+  8. Puntualidad Automática — 5 bullets
+  9. Números — 4 stats grandes (1000, 5000+, 3, 100%)
+  10. Reportes — 4 bullets + tagline
+  11. Por Qué Elegirnos — 6 bullets con emojis
+  12. Cierre — "Modernicemos juntos el control de asistencia"
+- PPTX: despaché subagente ppt-expert para renderizar 12 slides HTML con estilo Keynote
+- Convertí los 12 HTML a PPTX usando Playwright (captura de screenshots) + pptxgenjs (ensamblaje)
+- Cada slide es 1280x720, estilo minimalista: fuentes grandes, bullets cortos, mucho whitespace
+- Paleta corporativa: azul #009DD5, verde #5AB24B, gris #706F6F
+- Slides con gradientes: portada (oscuro), dashboard (azul), app móvil (verde), números (oscuro), cierre (verde)
+
+Stage Summary:
+- Word: /home/z/my-project/download/Presentacion_Proyecto_Pitch.docx (12 KB, 12 páginas)
+- PPTX: /home/z/my-project/download/Presentacion_Proyecto_Pitch.pptx (6.9 MB, 12 slides)
+- Formato pitch: poca información, mensajes directos, enfocado en vender la idea
+- Ambas presentaciones listas para usar en defensa o demostración del proyecto

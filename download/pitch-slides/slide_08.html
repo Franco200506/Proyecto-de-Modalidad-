@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Puntualidad Automática · Pitch</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="global.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+<style>
+  .slide-pitch {
+    width: 1280px; height: 720px;
+    background: #FFFFFF;
+    color: #1A1F26;
+    position: relative;
+    overflow: hidden;
+    padding: 72px 96px;
+    display: flex;
+    flex-direction: column;
+  }
+  .ribbon {
+    position: absolute; top: 0; left: 0;
+    width: 8px; height: 100%;
+    background: #5AB24B;
+  }
+  .eyebrow {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #5AB24B;
+  }
+  .h-title {
+    font-size: 60px;
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: #1A1F26;
+  }
+  .h-title .accent { color: #5AB24B; }
+  .p-list { list-style: none; padding: 0; margin: 0; }
+  .p-list li {
+    display: flex; align-items: center; gap: 22px;
+    font-size: 25px;
+    font-weight: 500;
+    color: #1A1F26;
+    padding: 16px 0;
+    border-bottom: 1px solid #E6EAEE;
+  }
+  .p-list li:last-child { border-bottom: none; }
+  .emoji {
+    font-size: 30px;
+    width: 44px;
+    text-align: center;
+    flex-shrink: 0;
+  }
+  .right-panel {
+    position: absolute;
+    right: 96px; top: 50%;
+    transform: translateY(-50%);
+    width: 360px;
+    background: linear-gradient(160deg, #F5FBF2 0%, #E8F5E5 100%);
+    border: 1.5px solid #5AB24B;
+    border-radius: 18px;
+    padding: 28px 26px;
+  }
+  .panel-eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    color: #3F8A33;
+    text-transform: uppercase;
+  }
+  .panel-title {
+    font-size: 22px;
+    font-weight: 800;
+    color: #1A1F26;
+    margin-top: 6px;
+    letter-spacing: -0.01em;
+  }
+  .rule {
+    height: 1px;
+    background: rgba(90,178,75,0.3);
+    margin: 16px 0;
+  }
+  .time-row {
+    display: flex; align-items: baseline; justify-content: space-between;
+    padding: 6px 0;
+  }
+  .time-row .label {
+    font-size: 13px; font-weight: 600; color: #706F6F;
+    text-transform: uppercase; letter-spacing: 0.1em;
+  }
+  .time-row .value {
+    font-size: 24px; font-weight: 800; color: #1A1F26;
+    font-variant-numeric: tabular-nums;
+  }
+  .badge-row {
+    display: flex; gap: 10px; margin-top: 10px;
+  }
+  .badge {
+    flex: 1; padding: 12px 8px;
+    border-radius: 10px;
+    text-align: center;
+    font-size: 12px; font-weight: 800;
+    letter-spacing: 0.12em; text-transform: uppercase;
+  }
+  .badge.ok { background: #5AB24B; color: #fff; }
+  .badge.late { background: #F5A623; color: #fff; }
+  .ghost-num {
+    position: absolute;
+    right: -40px; top: -60px;
+    font-size: 380px;
+    font-weight: 900;
+    color: rgba(90,178,75,0.05);
+    line-height: 1;
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+<div class="slide-pitch">
+  <div class="ribbon" data-decor></div>
+  <div class="ghost-num" data-decor>08</div>
+
+  <div class="eyebrow">Puntualidad Automática</div>
+  <h1 class="h-title mt-5 max-w-[640px]">
+    El sistema decide.<br>
+    <span class="accent">No el guardia.</span>
+  </h1>
+
+  <ul class="p-list mt-8 max-w-[640px]">
+    <li><span class="emoji">⏱️</span> Hora de entrada configurable</li>
+    <li><span class="emoji">🎯</span> Tolerancia ajustable en minutos</li>
+    <li><span class="emoji">🟢</span> Puntual o tardío, auto-calculado</li>
+    <li><span class="emoji">📈</span> Histórico por estudiante</li>
+    <li><span class="emoji">🚫</span> Cero discusiones en la puerta</li>
+  </ul>
+
+  <div class="right-panel">
+    <div class="panel-eyebrow">Ejemplo</div>
+    <div class="panel-title">07:00 AM · Entrada</div>
+    <div class="rule"></div>
+    <div class="time-row"><span class="label">Tolerancia</span><span class="value">+15 min</span></div>
+    <div class="time-row"><span class="label">Límite</span><span class="value">07:15 AM</span></div>
+    <div class="rule"></div>
+    <div class="badge-row">
+      <div class="badge ok">Puntual</div>
+      <div class="badge late">Tardía</div>
+    </div>
+  </div>
+
+  <div class="absolute bottom-7 right-9 text-[12px] font-medium tracking-widest uppercase" style="color:#706F6F; opacity:.6;">08 · Pitch Asistencia QR</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>App Móvil Estudiante · Pitch</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="global.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+<style>
+  .slide-accent {
+    width: 1280px; height: 720px;
+    background: linear-gradient(135deg, #5AB24B 0%, #3F8A33 100%);
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+    padding: 72px 96px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .blob {
+    position: absolute;
+    width: 480px; height: 480px;
+    border-radius: 50%;
+    filter: blur(90px);
+    background: rgba(255,255,255,0.18);
+    right: -160px; bottom: -160px;
+    pointer-events: none;
+  }
+  .dots-bg {
+    position: absolute; inset: 0;
+    background-image: radial-gradient(rgba(255,255,255,0.10) 1.5px, transparent 1.5px);
+    background-size: 28px 28px;
+    pointer-events: none;
+  }
+  .eyebrow-w {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.85);
+    position: relative;
+  }
+  .h-title {
+    font-size: 76px;
+    font-weight: 800;
+    line-height: 1.04;
+    letter-spacing: -0.02em;
+    color: #fff;
+    position: relative;
+  }
+  .h-title .accent { color: #06260E; }
+  .p-list { list-style: none; padding: 0; margin: 0; position: relative; }
+  .p-list li {
+    display: flex; align-items: center; gap: 18px;
+    font-size: 22px;
+    font-weight: 500;
+    color: #fff;
+    padding: 11px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.18);
+  }
+  .p-list li:last-child { border-bottom: none; }
+  .p-list .ic { font-size: 26px; color: #06260E; }
+  .phone-mock {
+    position: absolute;
+    right: 90px; top: 130px;
+    width: 230px; height: 440px;
+    border-radius: 32px;
+    background: #fff;
+    box-shadow: 0 30px 60px -20px rgba(0,0,0,0.45);
+    padding: 22px 18px;
+    display: flex; flex-direction: column; gap: 12px;
+    transform: rotate(-6deg);
+  }
+  .phone-notch {
+    width: 70px; height: 8px;
+    background: #E6EAEE;
+    border-radius: 999px;
+    margin: 0 auto;
+  }
+  .phone-qr {
+    width: 130px; height: 130px;
+    margin: 8px auto 0;
+    background: #1A1F26;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .phone-qr .material-icons {
+    font-size: 96px; color: #5AB24B;
+  }
+  .phone-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: #1A1F26;
+    text-align: center;
+  }
+  .phone-id {
+    font-size: 11px;
+    color: #706F6F;
+    text-align: center;
+    letter-spacing: 0.08em;
+  }
+  .phone-status {
+    margin-top: 4px;
+    padding: 8px 10px;
+    background: #E8F5E5;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #3F8A33;
+    text-align: center;
+    letter-spacing: 0.08em;
+  }
+  .tagline {
+    font-size: 32px;
+    font-weight: 700;
+    color: #fff;
+    font-style: italic;
+    line-height: 1.3;
+    position: relative;
+  }
+  .tagline .accent { color: #06260E; }
+  .tagline-wrap {
+    border-top: 1px solid rgba(255,255,255,0.3);
+    padding-top: 22px;
+    max-width: 580px;
+  }
+</style>
+</head>
+<body>
+<div class="slide-accent">
+  <div class="dots-bg" data-decor></div>
+  <div class="blob" data-decor></div>
+
+  <div class="phone-mock" data-decor>
+    <div class="phone-notch"></div>
+    <div class="phone-qr"><span class="material-icons">qr_code_2</span></div>
+    <div class="phone-name">María González</div>
+    <div class="phone-id">EST-2026-0042</div>
+    <div class="phone-status">● PUNTUAL HOY</div>
+  </div>
+
+  <header>
+    <div class="eyebrow-w">App Móvil del Estudiante</div>
+  </header>
+
+  <div class="max-w-[640px]">
+    <h1 class="h-title mt-4">
+      Tu carnet,<br>
+      <span class="accent">en tu bolsillo.</span>
+    </h1>
+    <ul class="p-list mt-8 max-w-[560px]">
+      <li><span class="material-icons ic">badge</span> Carnet digital con QR</li>
+      <li><span class="material-icons ic">history</span> Historial de asistencia</li>
+      <li><span class="material-icons ic">schedule</span> Estado puntual o tardío</li>
+      <li><span class="material-icons ic">notifications</span> Notificaciones push</li>
+      <li><span class="material-icons ic">smartphone</span> Diseño responsive</li>
+    </ul>
+  </div>
+
+  <div class="tagline-wrap">
+    <p class="tagline">Cero papeles.<br><span class="accent">Cero excusas.</span></p>
+  </div>
+</div>
+</body>
+</html>

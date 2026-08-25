@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Cierre · Pitch</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="global.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+<style>
+  .slide-closing {
+    width: 1280px; height: 720px;
+    background: linear-gradient(135deg, #5AB24B 0%, #3F8A33 100%);
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+    padding: 72px 96px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .blob {
+    position: absolute;
+    width: 620px; height: 620px;
+    border-radius: 50%;
+    filter: blur(110px);
+    background: rgba(255,255,255,0.16);
+    left: -220px; top: -220px;
+    pointer-events: none;
+  }
+  .blob-2 {
+    position: absolute;
+    width: 420px; height: 420px;
+    border-radius: 50%;
+    filter: blur(100px);
+    background: rgba(0,40,12,0.35);
+    right: -140px; bottom: -160px;
+    pointer-events: none;
+  }
+  .dots-bg {
+    position: absolute; inset: 0;
+    background-image: radial-gradient(rgba(255,255,255,0.10) 1.5px, transparent 1.5px);
+    background-size: 32px 32px;
+    pointer-events: none;
+  }
+  .top-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    position: relative;
+  }
+  .eyebrow-w {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.9);
+  }
+  .pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.4);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #fff;
+  }
+  .center-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    flex: 1;
+    position: relative;
+    gap: 28px;
+  }
+  .verified-ic {
+    width: 110px; height: 110px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.14);
+    border: 2px solid rgba(255,255,255,0.4);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .verified-ic .material-icons {
+    font-size: 64px;
+    color: #fff;
+  }
+  .closing-eyebrow {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.85);
+  }
+  .closing-title {
+    font-size: 76px;
+    font-weight: 800;
+    line-height: 1.04;
+    letter-spacing: -0.025em;
+    color: #fff;
+    max-width: 980px;
+  }
+  .closing-title .underline {
+    text-decoration: underline;
+    text-decoration-color: #fff;
+    text-decoration-thickness: 5px;
+    text-underline-offset: 10px;
+  }
+  .accent-bar {
+    width: 88px; height: 4px;
+    background: #fff;
+    opacity: 0.85;
+  }
+  .closing-sub {
+    font-size: 20px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.9);
+    max-width: 720px;
+  }
+  .cta {
+    display: inline-flex; align-items: center; gap: 12px;
+    padding: 16px 32px;
+    border-radius: 999px;
+    background: #fff;
+    color: #3F8A33;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    margin-top: 8px;
+  }
+  .cta .material-icons { font-size: 22px; }
+  footer {
+    display: flex; align-items: center; justify-content: space-between;
+    position: relative;
+    color: rgba(255,255,255,0.85);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .footer-divider {
+    flex: 1; height: 1px;
+    background: rgba(255,255,255,0.25);
+    margin: 0 24px;
+  }
+</style>
+</head>
+<body>
+<div class="slide-closing">
+  <div class="dots-bg" data-decor></div>
+  <div class="blob" data-decor></div>
+  <div class="blob-2" data-decor></div>
+
+  <header class="top-bar">
+    <div class="eyebrow-w">Cierre · Pitch Sistema de Asistencia QR</div>
+    <div class="pill"><span class="material-icons" style="font-size:14px;" data-decor>circle</span>Gracias</div>
+  </header>
+
+  <div class="center-stage">
+    <div class="verified-ic" data-decor><span class="material-icons">verified</span></div>
+    <div class="closing-eyebrow">La invitación</div>
+    <h1 class="closing-title">
+      Modernicemos juntos<br>
+      el <span class="underline">control de asistencia.</span>
+    </h1>
+    <div class="accent-bar" data-decor></div>
+    <p class="closing-sub">
+      Menos papel. Más datos. Una universidad más eficiente y transparente.
+    </p>
+    <a class="cta">
+      Hablemos
+      <span class="material-icons">arrow_forward</span>
+    </a>
+  </div>
+
+  <footer>
+    <span>Universidad Nacional Multidisciplinaria Ricardo Morales Avilés</span>
+    <span class="footer-divider" data-decor></span>
+    <span>Equipo del Proyecto · 2026</span>
+  </footer>
+</div>
+</body>
+</html>

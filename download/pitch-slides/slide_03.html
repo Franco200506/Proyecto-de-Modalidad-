@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>La Solución · Pitch</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="global.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+<style>
+  .slide-pitch {
+    width: 1280px; height: 720px;
+    background: #FFFFFF;
+    color: #1A1F26;
+    position: relative;
+    overflow: hidden;
+    padding: 72px 96px;
+    display: flex;
+    flex-direction: column;
+  }
+  .ribbon {
+    position: absolute; top: 0; left: 0;
+    width: 8px; height: 100%;
+    background: #5AB24B;
+  }
+  .eyebrow-g {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #5AB24B;
+  }
+  .h-title {
+    font-size: 68px;
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: #1A1F26;
+  }
+  .h-title .accent { color: #5AB24B; }
+  .p-list { list-style: none; padding: 0; margin: 0; }
+  .p-list li {
+    display: flex; align-items: center; gap: 22px;
+    font-size: 26px;
+    font-weight: 500;
+    color: #1A1F26;
+    padding: 18px 0;
+    border-bottom: 1px solid #E6EAEE;
+  }
+  .p-list li:last-child { border-bottom: none; }
+  .emoji {
+    font-size: 30px;
+    width: 44px;
+    text-align: center;
+    flex-shrink: 0;
+  }
+  .ghost-num {
+    position: absolute;
+    right: -40px; top: -60px;
+    font-size: 380px;
+    font-weight: 900;
+    color: rgba(90,178,75,0.05);
+    line-height: 1;
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+<div class="slide-pitch">
+  <div class="ribbon" data-decor></div>
+  <div class="ghost-num" data-decor>03</div>
+
+  <div class="eyebrow-g">La Solución</div>
+  <h1 class="h-title mt-5">
+    Un escaneo.<br>
+    <span class="accent">Listo.</span>
+  </h1>
+
+  <ul class="p-list mt-10">
+    <li><span class="emoji">📷</span> Escaneo QR con la cámara del navegador</li>
+    <li><span class="emoji">⚡</span> Registro en menos de 3 segundos</li>
+    <li><span class="emoji">🔐</span> Validación segura con JWT</li>
+    <li><span class="emoji">📊</span> Dashboard en tiempo real</li>
+    <li><span class="emoji">📤</span> Reportes automáticos en Excel y Word</li>
+  </ul>
+
+  <div class="absolute bottom-7 right-9 text-[12px] font-medium tracking-widest uppercase" style="color:#706F6F; opacity:.6;">03 · Pitch Asistencia QR</div>
+</div>
+</body>
+</html>

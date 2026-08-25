@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Tecnología · Pitch</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="global.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+<style>
+  .slide-pitch {
+    width: 1280px; height: 720px;
+    background: #FFFFFF;
+    color: #1A1F26;
+    position: relative;
+    overflow: hidden;
+    padding: 72px 96px;
+    display: flex;
+    flex-direction: column;
+  }
+  .ribbon {
+    position: absolute; top: 0; left: 0;
+    width: 8px; height: 100%;
+    background: #009DD5;
+  }
+  .eyebrow {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #009DD5;
+  }
+  .h-title {
+    font-size: 64px;
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: #1A1F26;
+  }
+  .h-title .accent { color: #009DD5; }
+  .tech-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 36px;
+  }
+  .tech-card {
+    border: 1.5px solid #E6EAEE;
+    border-radius: 14px;
+    padding: 22px 22px;
+    background: #fff;
+    transition: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .tech-card .ic {
+    font-size: 30px;
+    color: #009DD5;
+  }
+  .tech-name {
+    font-size: 24px;
+    font-weight: 700;
+    color: #1A1F26;
+    letter-spacing: -0.01em;
+  }
+  .tech-desc {
+    font-size: 14px;
+    font-weight: 500;
+    color: #706F6F;
+    line-height: 1.4;
+  }
+  .tech-card.accent {
+    border-color: #5AB24B;
+  }
+  .tech-card.accent .ic { color: #5AB24B; }
+  .ghost-num {
+    position: absolute;
+    right: -40px; top: -60px;
+    font-size: 380px;
+    font-weight: 900;
+    color: rgba(0,157,213,0.05);
+    line-height: 1;
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+<div class="slide-pitch">
+  <div class="ribbon" data-decor></div>
+  <div class="ghost-num" data-decor>04</div>
+
+  <div class="eyebrow">Tecnología</div>
+  <h1 class="h-title mt-5">
+    Stack moderno,<br>
+    <span class="accent">rápido y seguro.</span>
+  </h1>
+
+  <div class="tech-grid">
+    <div class="tech-card">
+      <span class="material-icons ic">layers</span>
+      <div class="tech-name">Next.js 16</div>
+      <div class="tech-desc">Framework full-stack con API Routes y SSR.</div>
+    </div>
+    <div class="tech-card">
+      <span class="material-icons ic">code</span>
+      <div class="tech-name">TypeScript</div>
+      <div class="tech-desc">Tipado estático: errores detectados en compilación.</div>
+    </div>
+    <div class="tech-card">
+      <span class="material-icons ic">storage</span>
+      <div class="tech-name">Prisma ORM</div>
+      <div class="tech-desc">Capa de datos type-safe con migraciones.</div>
+    </div>
+    <div class="tech-card">
+      <span class="material-icons ic">database</span>
+      <div class="tech-name">SQLite</div>
+      <div class="tech-desc">Base de datos sin servidor, archivo único.</div>
+    </div>
+    <div class="tech-card accent">
+      <span class="material-icons ic">sync</span>
+      <div class="tech-name">Socket.io</div>
+      <div class="tech-desc">WebSocket para tiempo real, sin refresh.</div>
+    </div>
+    <div class="tech-card accent">
+      <span class="material-icons ic">qr_code_scanner</span>
+      <div class="tech-name">html5-qrcode</div>
+      <div class="tech-desc">Escaneo con cámara, sin apps nativas.</div>
+    </div>
+  </div>
+
+  <div class="absolute bottom-7 right-9 text-[12px] font-medium tracking-widest uppercase" style="color:#706F6F; opacity:.6;">04 · Pitch Asistencia QR</div>
+</div>
+</body>
+</html>

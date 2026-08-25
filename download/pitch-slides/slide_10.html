@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Reportes · Pitch</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="global.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+<style>
+  .slide-pitch {
+    width: 1280px; height: 720px;
+    background: #FFFFFF;
+    color: #1A1F26;
+    position: relative;
+    overflow: hidden;
+    padding: 72px 96px;
+    display: flex;
+    flex-direction: column;
+  }
+  .ribbon {
+    position: absolute; top: 0; left: 0;
+    width: 8px; height: 100%;
+    background: #009DD5;
+  }
+  .eyebrow {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #009DD5;
+  }
+  .h-title {
+    font-size: 64px;
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: #1A1F26;
+  }
+  .h-title .accent { color: #009DD5; }
+  .p-list { list-style: none; padding: 0; margin: 0; }
+  .p-list li {
+    display: flex; align-items: center; gap: 22px;
+    font-size: 26px;
+    font-weight: 500;
+    color: #1A1F26;
+    padding: 18px 0;
+    border-bottom: 1px solid #E6EAEE;
+  }
+  .p-list li:last-child { border-bottom: none; }
+  .p-list .ic { font-size: 30px; color: #009DD5; }
+  .tagline {
+    font-size: 30px;
+    font-weight: 700;
+    color: #1A1F26;
+    font-style: italic;
+    line-height: 1.3;
+  }
+  .tagline .accent { color: #5AB24B; }
+  .tagline-wrap {
+    border-top: 2px solid #1A1F26;
+    padding-top: 22px;
+    margin-top: 28px;
+  }
+  .ghost-num {
+    position: absolute;
+    right: -40px; top: -60px;
+    font-size: 380px;
+    font-weight: 900;
+    color: rgba(0,157,213,0.05);
+    line-height: 1;
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+<div class="slide-pitch">
+  <div class="ribbon" data-decor></div>
+  <div class="ghost-num" data-decor>10</div>
+
+  <div class="eyebrow">Reportes</div>
+  <h1 class="h-title mt-5">
+    Exporta con<br>
+    <span class="accent">un clic.</span>
+  </h1>
+
+  <ul class="p-list mt-8">
+    <li><span class="material-icons ic">table_chart</span> Excel con estilos y fórmulas</li>
+    <li><span class="material-icons ic">description</span> Word con plantillas profesionales</li>
+    <li><span class="material-icons ic">filter_alt</span> Filtros por fecha y curso</li>
+    <li><span class="material-icons ic">print</span> Listo para imprimir</li>
+  </ul>
+
+  <div class="tagline-wrap">
+    <p class="tagline">Datos listos para <span class="accent">la dirección.</span></p>
+  </div>
+
+  <div class="absolute bottom-7 right-9 text-[12px] font-medium tracking-widest uppercase" style="color:#706F6F; opacity:.6;">10 · Pitch Asistencia QR</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Portada · Pitch Sistema de Asistencia QR</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="global.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+<style>
+  .slide-cover {
+    width: 1280px; height: 720px;
+    background: linear-gradient(135deg, #0B1C2C 0%, #005C7F 60%, #009DD5 130%);
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+    padding: 64px 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .cover-eyebrow {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    color: #B8E0F0;
+    text-transform: uppercase;
+  }
+  .cover-title {
+    font-size: 78px;
+    font-weight: 800;
+    line-height: 1.04;
+    color: #fff;
+    letter-spacing: -0.02em;
+  }
+  .cover-title .accent {
+    color: #5AB24B;
+  }
+  .cover-sub {
+    font-size: 22px;
+    font-weight: 400;
+    color: #B8E0F0;
+    line-height: 1.5;
+    max-width: 760px;
+  }
+  .meta-line {
+    font-size: 12px;
+    font-weight: 500;
+    color: #B8E0F0;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .meta-value {
+    color: #fff;
+    font-weight: 600;
+    margin-left: 6px;
+  }
+  .qr-decor {
+    position: absolute;
+    right: -40px;
+    bottom: -40px;
+    font-size: 360px;
+    color: rgba(255,255,255,0.06);
+    line-height: 1;
+    pointer-events: none;
+  }
+  .glow-dot {
+    width: 10px; height: 10px; border-radius: 999px;
+    background: #5AB24B;
+    box-shadow: 0 0 24px 4px rgba(90,178,75,0.6);
+    display: inline-block;
+    margin-right: 10px;
+    vertical-align: middle;
+  }
+  .accent-bar {
+    width: 64px; height: 4px; background: #5AB24B;
+    margin-top: 28px;
+  }
+</style>
+</head>
+<body>
+<div class="slide-cover">
+  <span class="material-icons qr-decor" aria-hidden="true" data-decor>qr_code_scanner</span>
+
+  <header class="flex items-center justify-between">
+    <div class="cover-eyebrow">Universidad Nacional Multidisciplinaria<br>Ricardo Morales Avilés</div>
+    <div class="flex items-center gap-2 text-[12px] font-semibold tracking-[0.22em] uppercase" style="color:#B8E0F0;">
+      <span class="glow-dot" data-decor></span>
+      Pitch · 2026
+    </div>
+  </header>
+
+  <main class="flex flex-col">
+    <h1 class="cover-title">
+      Control de Asistencia<br>
+      <span class="accent">por Código QR.</span>
+    </h1>
+    <div class="accent-bar" data-decor></div>
+    <p class="cover-sub mt-8">
+      Modernicemos el registro diario: un escaneo, datos confiables al instante.
+    </p>
+  </main>
+
+  <footer class="flex items-end justify-between">
+    <div class="flex flex-col gap-2">
+      <div class="meta-line">Proyecto:<span class="meta-value">Sistema de Asistencia QR</span></div>
+      <div class="meta-line">Stack:<span class="meta-value">Next.js 16 · Prisma · SQLite</span></div>
+      <div class="meta-line">Versión:<span class="meta-value">Pitch 1.0 · 2026</span></div>
+    </div>
+    <div class="text-right">
+      <div class="text-[11px] font-semibold tracking-[0.22em] uppercase" style="color:#B8E0F0;">Presentado por</div>
+      <div class="text-[18px] font-bold text-white mt-1">Equipo del Proyecto</div>
+    </div>
+  </footer>
+</div>
+</body>
+</html>

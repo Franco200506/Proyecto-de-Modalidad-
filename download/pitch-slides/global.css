@@ -1,0 +1,155 @@
+/* Pitch deck global CSS — paleta corporativa, estilo Keynote limpio */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+:root {
+  --bg: #FFFFFF;
+  --bg-dark: #0B1C2C;
+  --primary: #009DD5;
+  --accent: #5AB24B;
+  --gray: #706F6F;
+  --gray-light: #E6EAEE;
+  --text: #1A1F26;
+  --text-soft: #4A5560;
+  --white: #FFFFFF;
+  --font-heading: 'Inter', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-num: 'Inter', sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body { font-family: var(--font-body); color: var(--text); background: var(--bg); }
+
+.slide {
+  width: 1280px;
+  min-height: 720px;
+  max-height: 720px;
+  overflow: hidden;
+  padding: 64px 80px;
+  background: var(--bg);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.slide-dark {
+  background: linear-gradient(135deg, #0B1C2C 0%, #005C7F 100%);
+  color: var(--white);
+}
+
+.slide-accent {
+  background: linear-gradient(135deg, #5AB24B 0%, #3F8A33 100%);
+  color: var(--white);
+}
+
+.slide-primary {
+  background: linear-gradient(135deg, #009DD5 0%, #007BA8 100%);
+  color: var(--white);
+}
+
+.slide-num {
+  position: absolute;
+  bottom: 24px;
+  right: 32px;
+  font-size: 14px;
+  color: var(--gray);
+  font-family: var(--font-num);
+  opacity: 0.6;
+}
+
+.eyebrow {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--primary);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  margin-bottom: 16px;
+}
+
+.eyebrow-white { color: rgba(255,255,255,0.7); }
+
+h1.slide-title {
+  font-size: 42px;
+  font-weight: 800;
+  line-height: 1.15;
+  margin-bottom: 32px;
+  color: var(--text);
+}
+
+h1.slide-title-white { color: var(--white); }
+
+.subtitle {
+  font-size: 22px;
+  color: var(--text-soft);
+  line-height: 1.5;
+  margin-bottom: 40px;
+}
+
+.subtitle-white { color: rgba(255,255,255,0.85); }
+
+ul.pitch-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+ul.pitch-list li {
+  font-size: 24px;
+  color: var(--text-soft);
+  padding: 14px 0;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border-bottom: 1px solid var(--gray-light);
+}
+
+ul.pitch-list li:last-child { border-bottom: none; }
+
+ul.pitch-list li .icon {
+  font-size: 28px;
+  flex-shrink: 0;
+  width: 40px;
+  text-align: center;
+}
+
+ul.pitch-list-white li {
+  color: rgba(255,255,255,0.9);
+  border-bottom-color: rgba(255,255,255,0.15);
+}
+
+.stat-block {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.stat-num {
+  font-size: 72px;
+  font-weight: 900;
+  color: var(--primary);
+  line-height: 1;
+}
+
+.stat-label {
+  font-size: 20px;
+  color: var(--gray);
+  font-weight: 500;
+}
+
+.center-content {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.ribbon-left {
+  position: absolute;
+  top: 0; left: 0;
+  width: 8px; height: 100%;
+  background: var(--primary);
+}
+
+.ribbon-accent { background: var(--accent); }
+
+[data-notes].hidden { display: none; }

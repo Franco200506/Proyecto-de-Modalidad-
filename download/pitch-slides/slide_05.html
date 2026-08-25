@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Dashboard Tiempo Real · Pitch</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="global.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+<style>
+  .slide-primary {
+    width: 1280px; height: 720px;
+    background: linear-gradient(135deg, #009DD5 0%, #007BA8 100%);
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+    padding: 72px 96px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .grid-bg {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px);
+    background-size: 56px 56px;
+    pointer-events: none;
+  }
+  .blob {
+    position: absolute;
+    width: 520px; height: 520px;
+    border-radius: 50%;
+    filter: blur(80px);
+    background: rgba(90,178,75,0.35);
+    right: -180px; top: -180px;
+    pointer-events: none;
+  }
+  .eyebrow-w {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.8);
+    position: relative;
+  }
+  .h-title {
+    font-size: 72px;
+    font-weight: 800;
+    line-height: 1.04;
+    letter-spacing: -0.02em;
+    color: #fff;
+    position: relative;
+  }
+  .h-title .accent { color: #B8F0A8; }
+  .live-pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.16);
+    border: 1px solid rgba(255,255,255,0.3);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #fff;
+  }
+  .live-dot {
+    width: 8px; height: 8px;
+    background: #5AB24B;
+    border-radius: 50%;
+    box-shadow: 0 0 12px 3px rgba(184,240,168,0.9);
+    animation: pulse 1.6s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.45; }
+  }
+  .p-list { list-style: none; padding: 0; margin: 0; position: relative; }
+  .p-list li {
+    display: flex; align-items: center; gap: 18px;
+    font-size: 24px;
+    font-weight: 500;
+    color: #fff;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.16);
+  }
+  .p-list li:last-child { border-bottom: none; }
+  .p-list .ic { font-size: 28px; color: #B8F0A8; }
+  .tagline {
+    font-size: 30px;
+    font-weight: 700;
+    color: #fff;
+    font-style: italic;
+    line-height: 1.3;
+  }
+  .tagline .accent { color: #B8F0A8; }
+  .tagline-wrap {
+    border-top: 1px solid rgba(255,255,255,0.25);
+    padding-top: 22px;
+  }
+</style>
+</head>
+<body>
+<div class="slide-primary">
+  <div class="grid-bg" data-decor></div>
+  <div class="blob" data-decor></div>
+
+  <header class="flex items-center justify-between">
+    <div class="eyebrow-w">Dashboard en Tiempo Real</div>
+    <div class="live-pill"><span class="live-dot" data-decor></span>En vivo</div>
+  </header>
+
+  <div class="flex items-end justify-between gap-12">
+    <div class="flex-1">
+      <h1 class="h-title">
+        KPIs que se<br>
+        <span class="accent">actualizan solos.</span>
+      </h1>
+    </div>
+    <ul class="p-list flex-1 max-w-[520px]">
+      <li><span class="material-icons ic">bolt</span> WebSocket sin refresh</li>
+      <li><span class="material-icons ic">groups</span> Presentes al instante</li>
+      <li><span class="material-icons ic">warning</span> Alertas de tardanzas en vivo</li>
+      <li><span class="material-icons ic">history</span> Histórico en el navegador</li>
+    </ul>
+  </div>
+
+  <div class="tagline-wrap">
+    <p class="tagline">Decide con datos,<br><span class="accent">no con corazonadas.</span></p>
+  </div>
+</div>
+</body>
+</html>
