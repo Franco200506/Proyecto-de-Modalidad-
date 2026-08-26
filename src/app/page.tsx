@@ -92,10 +92,9 @@ function AppShell() {
         `}</style>
         <div style={{
           display: 'flex',
-          width: '100vw',
+          width: '100%',
           height: '100vh',
           background: '#F5F8FA',
-          overflow: 'hidden',
         }}>
           {/* Sidebar fijo (solo desktop) */}
           <div className="est-sidebar">
@@ -103,15 +102,17 @@ function AppShell() {
           </div>
 
           {/* Contenido principal (desktop + móvil) */}
-          <div style={{ flex: 1, display: 'flex', flexDirection: 'column', minWidth: 0 }}>
+          <div style={{ flex: 1, display: 'flex', flexDirection: 'column', minWidth: 0, height: '100vh', overflow: 'hidden' }}>
             <EstudianteHeader />
             <main style={{
               flex: 1,
-              overflowY: 'auto',
+              overflowY: 'scroll',
               overflowX: 'hidden',
               background: '#F5F8FA',
-              overscrollBehavior: 'contain',
               WebkitOverflowScrolling: 'touch',
+              overscrollBehavior: 'contain',
+              position: 'relative',
+              minHeight: 0,
             }}>
               {content}
             </main>
