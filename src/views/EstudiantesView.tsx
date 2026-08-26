@@ -444,30 +444,52 @@ export function EstudiantesView() {
       {/* QR Preview Modal con CredentialCardV2 */}
       {showQR && qrEstudiante && (
         <div className="modal-backdrop" onClick={() => setShowQR(false)}>
-          <div className="glass-card-strong slide-in" style={{ maxWidth: 600, width: '100%' }} onClick={(e) => e.stopPropagation()}>
-            <div style={{ padding: '1.25rem 1.5rem', borderBottom: '1px solid rgba(255,255,255,0.05)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <h3 style={{ margin: 0, fontSize: '1.125rem', fontWeight: 700, color: '#000000', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                <QrCode size={18} className="" />
+          <div
+            className="glass-card-strong slide-in"
+            style={{
+              maxWidth: 600,
+              width: 'calc(100% - 2rem)',
+              maxHeight: '90vh',
+              overflowY: 'auto',
+              boxSizing: 'border-box',
+            }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div style={{
+              padding: '1rem 1.25rem',
+              borderBottom: '1px solid rgba(255,255,255,0.05)',
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              position: 'sticky',
+              top: 0,
+              background: 'inherit',
+              zIndex: 2,
+            }}>
+              <h3 style={{ margin: 0, fontSize: '1rem', fontWeight: 700, color: '#000000', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                <QrCode size={18} />
                 Credencial del Estudiante
               </h3>
-              <button onClick={() => setShowQR(false)} style={{ background: 'none', border: 'none', color: '#000000', cursor: 'pointer' }}>
+              <button onClick={() => setShowQR(false)} style={{ background: 'none', border: 'none', color: '#000000', cursor: 'pointer', flexShrink: 0 }}>
                 <X size={20} />
               </button>
             </div>
-            <div style={{ padding: '1.5rem', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-              <CredentialCardV2 estudiante={qrEstudiante} qrDataUrl={qrDataUrl} />
-              <div style={{ display: 'flex', gap: '0.5rem', marginTop: '1.5rem', width: '100%' }}>
-                <button className="btn-blue" onClick={descargarQR} disabled={!qrDataUrl} style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.375rem' }}>
+            <div style={{ padding: '1.25rem', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+              <div style={{ width: '100%', maxWidth: 320, overflow: 'hidden' }}>
+                <CredentialCardV2 estudiante={qrEstudiante} qrDataUrl={qrDataUrl} />
+              </div>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginTop: '1.25rem', width: '100%' }}>
+                <button className="btn-blue" onClick={descargarQR} disabled={!qrDataUrl} style={{ flex: '1 1 140px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.375rem', fontSize: '0.8125rem' }}>
                   <Download size={16} /> Descargar QR
                 </button>
-                <button className="btn-primary" onClick={() => imprimirCredencialV2(qrEstudiante, qrDataUrl)} disabled={!qrDataUrl} style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.375rem' }}>
-                  <Printer size={16} /> Imprimir Carnet
+                <button className="btn-primary" onClick={() => imprimirCredencialV2(qrEstudiante, qrDataUrl)} disabled={!qrDataUrl} style={{ flex: '1 1 140px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.375rem', fontSize: '0.8125rem' }}>
+                  <Printer size={16} /> Imprimir
                 </button>
               </div>
               <button
                 className="btn-blue"
                 onClick={() => { setView('admin-generador-qr', { carnet: qrEstudiante.carnet }) }}
-                style={{ width: '100%', marginTop: '0.5rem', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.375rem' }}
+                style={{ width: '100%', marginTop: '0.5rem', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.375rem', fontSize: '0.8125rem' }}
               >
                 <QrCode size={16} /> Abrir Generador QR
               </button>

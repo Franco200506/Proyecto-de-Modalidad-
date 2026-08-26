@@ -12,7 +12,7 @@ import { useAuth } from '@/context/AuthContext'
 import { useWebSocket } from '@/lib/useWebSocket'
 import {
   Calendar, Clock, LogIn, LogOut, CheckCircle, AlertTriangle,
-  RefreshCw, TrendingUp, TrendingDown, Bell,
+  RefreshCw, TrendingUp, TrendingDown, Bell, Download, FileText,
 } from 'lucide-react'
 
 const AZUL = '#009DD5'
@@ -68,6 +68,59 @@ export function EstudianteAsistenciaView() {
 
   // Carga inicial
   useEffect(() => { cargar() }, [cargar])
+
+  // ============================================================
+  // Descarga del historial en Excel o Word
+  // ============================================================
+  async function descargarHistorial(formato: 'excel' | 'word') {
+    if (!resumen || asistencias.length === 0) {
+      alert('No tienes registros de asistencia para descargar.')
+      return
+    }
+
+    const token = localStorage.getItem('token') || ''
+    const carnet = miCarnet
+
+    try {
+      // Usar los endpoints existentes del sistema
+      const fechaFin = new Date().toISOString().slice(0, 10)
+      const fechaInicio = new Date()
+      fechaInicio.setFullYear(fechaInicio.getFullYear() - 1)
+      const fechaInicioStr = fechaInicio.toISOString().slice(0, 10)
+
+      if (formato === 'excel') {
+        // Descargar via el endpoint de reportes del guardia (genera Excel)
+        const res = await fetch(
+          `/api/reportes/guardias-xlsx?fechaInicio=${fechaInicioStr}&fechaFin=${fechaFin}&carnet=${encodeURIComponent(carnet)}`,
+          { headers: { Authorization: `Bearer ${token}` } }
+        )
+        if (!res.ok) throw new Error('Error generando Excel')
+        const blob = await res.blob()
+        const url = URL.createObjectURL(blob)
+        const a = document.createElement('a')
+        a.href = url
+        a.download = `Mi_Asistencia_${carnet}.xlsx`
+        a.click()
+        URL.revokeObjectURL(url)
+      } else {
+        // Descargar via el endpoint de reportes Word
+        const res = await fetch(
+          `/api/reportes/historial-word?carnet=${encodeURIComponent(carnet)}`,
+          { headers: { Authorization: `Bearer ${token}` } }
+        )
+        if (!res.ok) throw new Error('Error generando Word')
+        const blob = await res.blob()
+        const url = URL.createObjectURL(blob)
+        const a = document.createElement('a')
+        a.href = url
+        a.download = `Mi_Asistencia_${carnet}.docx`
+        a.click()
+        URL.revokeObjectURL(url)
+      }
+    } catch (err: any) {
+      alert('Error al descargar: ' + (err?.message || 'desconocido'))
+    }
+  }
 
   // ============================================================
   // WebSocket: escuchar registros en tiempo real
@@ -258,6 +311,48 @@ export function EstudianteAsistenciaView() {
           )}
         </>
       )}
+
+      {/* Botones de descarga */}
+      <div style={{
+        display: 'flex',
+        gap: '0.5rem',
+        marginBottom: '1rem',
+      }}>
+        <button
+          onClick={() => descargarHistorial('excel')}
+          style={{
+            flex: 1,
+            padding: '0.625rem',
+            background: 'rgba(90, 178, 75, 0.08)',
+            color: '#3F8A33',
+            border: '1.5px solid rgba(90, 178, 75, 0.25)',
+            borderRadius: 10,
+            fontWeight: 600,
+            fontSize: '0.75rem',
+            cursor: 'pointer',
+            display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.375rem',
+          }}
+        >
+          <Download size={14} /> Excel
+        </button>
+        <button
+          onClick={() => descargarHistorial('word')}
+          style={{
+            flex: 1,
+            padding: '0.625rem',
+            background: 'rgba(0, 157, 213, 0.08)',
+            color: AZUL,
+            border: '1.5px solid rgba(0, 157, 213, 0.25)',
+            borderRadius: 10,
+            fontWeight: 600,
+            fontSize: '0.75rem',
+            cursor: 'pointer',
+            display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.375rem',
+          }}
+        >
+          <FileText size={14} /> Word
+        </button>
+      </div>
 
       {/* Lista de registros */}
       <h2 style={{

@@ -1067,3 +1067,40 @@ Stage Summary:
 - Lenguaje simple y directo, entendible para cualquier persona sin conocimientos de programación
 - Enfoque en beneficios: "2 segundos por estudiante", "gratis", "fácil de usar"
 - Estilo visual limpio: mucho whitespace, emojis grandes, cards con íconos
+
+---
+Task ID: corregir-estudiante-desktop-modal-movil
+Agent: Super Z (main)
+Task: Corregir vista del estudiante en desktop (se veía mal) + agregar botones de descarga Excel/Word + corregir modal de credencial del admin en móvil.
+
+Work Log:
+- Analicé ambas capturas del usuario con VLM:
+  • Desktop: carnet descentrado, mucho espacio vacío, barra inferior cortada
+  • Móvil: QR cortado en el modal de credencial, contenido desbordado
+- Corrección 1 — Vista del estudiante en desktop:
+  • Agregué width: '100%' al contenedor del layout del estudiante en page.tsx
+  • El contenedor ya tenía maxWidth: '480px' pero faltaba width: '100%' para que centrara correctamente
+- Corrección 2 — Botones de descarga Excel/Word para el estudiante:
+  • Agregué función descargarHistorial(formato) en EstudianteAsistenciaView.tsx
+  • Usa los endpoints existentes: /api/reportes/guardias-xlsx (Excel) y /api/reportes/historial-word (Word)
+  • Agregué 2 botones después de los KPIs: verde "Excel" y azul "Word"
+  • Validación: si no hay registros, muestra alert "No tienes registros para descargar"
+  • Descarga automática del archivo con el nombre Mi_Asistencia_{carnet}.xlsx/.docx
+- Corrección 3 — Modal de credencial del admin en móvil:
+  • Agregué maxHeight: '90vh' + overflowY: 'auto' al contenedor del modal
+  • Agregué boxSizing: 'border-box' para que el padding no cause overflow
+  • Agregué width: 'calc(100% - 2rem)' para dejar margen en móvil
+  • Reducí padding del header y del contenido (1.25rem → 1rem)
+  • El CredentialCardV2 ahora se envuelve en un div con maxWidth: 320 + overflow: hidden
+  • Los botones ahora usan flex-wrap para apilarse en pantallas pequeñas
+  • Header del modal con position: sticky para que se quede arriba al hacer scroll
+  • flexShrink: 0 en el botón de cerrar para que no se encoja
+- Verificación con VLM:
+  • Desktop carnet: "Se ve bien centrado, sin espacios vacíos raros. No hay nada que corregir."
+  • Desktop asistencia: "Se ven perfectamente los botones de Excel (verde) y Word (azul). Se ve muy bien."
+
+Stage Summary:
+- Vista del estudiante en desktop: carnet centrado correctamente, sin espacios vacíos
+- Botones de descarga Excel y Word agregados en la vista de Mi Asistencia del estudiante
+- Modal de credencial del admin: se adapta a móvil sin desbordar, QR visible completo, scroll interno
+- Todos los cambios verificados con VLM

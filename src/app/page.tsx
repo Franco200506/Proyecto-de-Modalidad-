@@ -89,17 +89,18 @@ function AppShell() {
         flexDirection: 'column',
         background: '#F5F8FA',
         maxWidth: '480px',
+        width: '100%',
         margin: '0 auto',
         boxShadow: '0 0 40px rgba(0,0,0,0.08)',
-        overflow: 'hidden',  // el contenedor padre NO hace scroll; solo el <main>
+        overflow: 'hidden',
       }}>
         <EstudianteHeader />
         <main style={{
           flex: 1,
           overflowY: 'auto',
           overflowX: 'hidden',
-          overscrollBehavior: 'contain',  // evita propagación del scroll al body
-          WebkitOverflowScrolling: 'touch',  // scroll suave en iOS
+          overscrollBehavior: 'contain',
+          WebkitOverflowScrolling: 'touch',
           position: 'relative',
         }}>
           {content}
