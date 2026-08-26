@@ -1208,3 +1208,35 @@ Stage Summary:
 - Excel corregido: las celdas ya no tienen fondo negro
 - Bug era un doble prefijo FF en los colores argb de ExcelJS
 - Verificado con openpyxl leyendo el archivo descargado: todos los colores correctos
+
+---
+Task ID: hamburguesa-estudiante-movil
+Agent: Super Z (main)
+Task: En móvil del estudiante, reemplazar la bottom nav por un botón de hamburguesa que despliegue un menú lateral, dejando el desktop con la barra lateral fija como está.
+
+Work Log:
+- Reescribí EstudianteHeader.tsx:
+  • Agregué botón de hamburguesa (ícono Menu de Lucide) a la izquierda del avatar
+  • El botón solo es visible en móvil (CSS media query: display:none en ≥1024px)
+  • Al hacer clic, abre un panel deslizable desde la izquierda (overlay con backdrop oscuro)
+  • El panel incluye: logo UNMRMA, título "Portal del Estudiante", 2 botones (Mi Carnet azul, Mi Asistencia verde)
+  • Botón activo se resalta con color de fondo
+  • Al seleccionar un item, navega y cierra el menú automáticamente
+  • Botón X para cerrar el panel
+  • Animación slideInLeft al abrir
+- Actualicé page.tsx: removí la bottom nav del estudiante (est-bottom-nav)
+  • Layout ahora es un solo contenedor: sidebar fijo (desktop) + header + main
+  • El sidebar fijo se oculta en móvil con CSS (display:none < 1024px)
+  • El menú hamburguesa del header maneja la navegación en móvil
+- Desktop: sin cambios (sidebar fijo a la izquierda como antes)
+- Móvil: botón hamburguesa en header → panel deslizable con los 2 botones
+- Verificación con VLM:
+  • Desktop: "Sidebar fijo a la izquierda con 2 botones, carnet se ve bien" ✅
+  • Móvil carnet: "Botón de hamburguesa en esquina superior izquierda, sin barra inferior, carnet se ve bien" ✅
+  • Móvil menú: "Panel con botones Mi Carnet y Mi Asistencia, backdrop oscuro, logo visible" ✅
+
+Stage Summary:
+- Desktop: barra lateral fija sin cambios (como el admin)
+- Móvil: botón de hamburguesa en el header que despliega panel lateral con 2 botones
+- Bottom nav eliminada del estudiante en móvil
+- Mismo patrón que el admin: hamburguesa en móvil, sidebar fijo en desktop

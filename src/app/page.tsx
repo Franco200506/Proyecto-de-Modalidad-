@@ -72,7 +72,7 @@ function AppShell() {
   }
 
   // ============================================================
-  // ESTUDIANTE: layout responsivo con sidebar (desktop) / bottom nav (móvil)
+  // ESTUDIANTE: layout con sidebar fijo (desktop) / menú hamburguesa (móvil)
   // ============================================================
   if (user.rol === 'estudiante') {
     let content: React.ReactNode = null
@@ -86,10 +86,8 @@ function AppShell() {
       <>
         <style>{`
           .est-sidebar { display: none !important; }
-          .est-bottom-nav { display: flex !important; }
           @media (min-width: 1024px) {
             .est-sidebar { display: flex !important; }
-            .est-bottom-nav { display: none !important; }
           }
         `}</style>
         <div style={{
@@ -99,12 +97,12 @@ function AppShell() {
           background: '#F5F8FA',
           overflow: 'hidden',
         }}>
-          {/* Sidebar (solo desktop) */}
+          {/* Sidebar fijo (solo desktop) */}
           <div className="est-sidebar">
             <EstudianteSidebar />
           </div>
 
-          {/* Contenido principal */}
+          {/* Contenido principal (desktop + móvil) */}
           <div style={{ flex: 1, display: 'flex', flexDirection: 'column', minWidth: 0 }}>
             <EstudianteHeader />
             <main style={{
@@ -117,10 +115,6 @@ function AppShell() {
             }}>
               {content}
             </main>
-            {/* Bottom nav (solo móvil) */}
-            <div className="est-bottom-nav">
-              <EstudianteBottomNav />
-            </div>
           </div>
         </div>
       </>
