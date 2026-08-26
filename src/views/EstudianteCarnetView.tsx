@@ -161,7 +161,7 @@ export function EstudianteCarnetView() {
 }
 
 // ============================================================
-// CarnetDigital — Componente visual del carnet
+// CarnetDigital — Componente visual del carnet (responsive móvil)
 // ============================================================
 function CarnetDigital({ data, qrUrl }: { data: CarnetData; qrUrl: string }) {
   return (
@@ -173,19 +173,23 @@ function CarnetDigital({ data, qrUrl }: { data: CarnetData; qrUrl: string }) {
       boxShadow: '0 20px 40px rgba(0, 0, 0, 0.15)',
       position: 'relative',
       overflow: 'hidden',
+      width: '100%',
+      maxWidth: 360,
+      margin: '0 auto',
+      boxSizing: 'border-box',
     }}>
       {/* Patrón decorativo */}
       <div style={{
         position: 'absolute',
-        top: '-50px', right: '-50px',
-        width: '150px', height: '150px',
+        top: '-40px', right: '-40px',
+        width: '120px', height: '120px',
         background: 'rgba(255, 255, 255, 0.08)',
         borderRadius: '50%',
       }} />
       <div style={{
         position: 'absolute',
-        bottom: '-30px', left: '-30px',
-        width: '100px', height: '100px',
+        bottom: '-20px', left: '-20px',
+        width: '80px', height: '80px',
         background: 'rgba(90, 178, 75, 0.15)',
         borderRadius: '50%',
       }} />
@@ -198,12 +202,12 @@ function CarnetDigital({ data, qrUrl }: { data: CarnetData; qrUrl: string }) {
         marginBottom: '1rem',
         position: 'relative', zIndex: 1,
       }}>
-        <GraduationCap size={20} />
-        <div>
-          <div style={{ fontSize: '0.625rem', fontWeight: 600, letterSpacing: '0.08em', opacity: 0.9 }}>
+        <GraduationCap size={18} style={{ flexShrink: 0 }} />
+        <div style={{ minWidth: 0, overflow: 'hidden' }}>
+          <div style={{ fontSize: '0.5625rem', fontWeight: 600, letterSpacing: '0.06em', opacity: 0.9, whiteSpace: 'nowrap' }}>
             UNIVERSIDAD
           </div>
-          <div style={{ fontSize: '0.6875rem', fontWeight: 700, lineHeight: 1.2 }}>
+          <div style={{ fontSize: '0.625rem', fontWeight: 700, lineHeight: 1.2, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
             Ricardo Morales Avilés
           </div>
         </div>
@@ -212,14 +216,14 @@ function CarnetDigital({ data, qrUrl }: { data: CarnetData; qrUrl: string }) {
       {/* Foto + datos */}
       <div style={{
         display: 'flex',
-        gap: '0.875rem',
+        gap: '0.75rem',
         marginBottom: '1rem',
         position: 'relative', zIndex: 1,
       }}>
         {/* Foto */}
         <div style={{
-          width: 80, height: 80,
-          borderRadius: 12,
+          width: 64, height: 64,
+          borderRadius: 10,
           background: '#FFFFFF',
           overflow: 'hidden',
           flexShrink: 0,
@@ -233,24 +237,29 @@ function CarnetDigital({ data, qrUrl }: { data: CarnetData; qrUrl: string }) {
               style={{ width: '100%', height: '100%', objectFit: 'cover' }}
             />
           ) : (
-            <IdCard size={32} style={{ color: AZUL }} />
+            <IdCard size={28} style={{ color: AZUL }} />
           )}
         </div>
 
         {/* Datos */}
-        <div style={{ flex: 1, minWidth: 0 }}>
-          <div style={{ fontSize: '1.0625rem', fontWeight: 700, lineHeight: 1.2, marginBottom: '0.25rem' }}>
+        <div style={{ flex: 1, minWidth: 0, overflow: 'hidden' }}>
+          <div style={{
+            fontSize: '1rem', fontWeight: 700, lineHeight: 1.2, marginBottom: '0.25rem',
+            whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis',
+          }}>
             {data.nombre} {data.apellido}
           </div>
           <div style={{
             display: 'flex', alignItems: 'center', gap: '0.25rem',
-            fontSize: '0.6875rem', opacity: 0.9, marginBottom: '0.375rem',
+            fontSize: '0.625rem', opacity: 0.9, marginBottom: '0.25rem',
+            whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis',
           }}>
-            <Hash size={10} /> {data.carnet}
+            <Hash size={10} style={{ flexShrink: 0 }} />
+            <span style={{ overflow: 'hidden', textOverflow: 'ellipsis' }}>{data.carnet}</span>
           </div>
           <div style={{
             display: 'flex', alignItems: 'flex-start', gap: '0.25rem',
-            fontSize: '0.6875rem', opacity: 0.9, lineHeight: 1.3,
+            fontSize: '0.625rem', opacity: 0.9, lineHeight: 1.3,
           }}>
             <GraduationCap size={10} style={{ marginTop: 2, flexShrink: 0 }} />
             <span style={{
@@ -267,7 +276,7 @@ function CarnetDigital({ data, qrUrl }: { data: CarnetData; qrUrl: string }) {
       <div style={{
         background: '#FFFFFF',
         borderRadius: 16,
-        padding: '1rem',
+        padding: '0.875rem',
         textAlign: 'center',
         position: 'relative', zIndex: 1,
       }}>
@@ -276,14 +285,18 @@ function CarnetDigital({ data, qrUrl }: { data: CarnetData; qrUrl: string }) {
             src={qrUrl}
             alt="QR Code"
             style={{
-              width: '100%', maxWidth: 200, height: 'auto',
+              width: '100%',
+              maxWidth: 180,
+              height: 'auto',
               margin: '0 auto',
               display: 'block',
             }}
           />
         ) : (
           <div style={{
-            width: '100%', maxWidth: 200, height: 200,
+            width: '100%',
+            maxWidth: 180,
+            aspectRatio: '1',
             margin: '0 auto',
             background: '#F5F8FA',
             borderRadius: 12,
@@ -295,7 +308,7 @@ function CarnetDigital({ data, qrUrl }: { data: CarnetData; qrUrl: string }) {
           </div>
         )}
         <div style={{
-          fontSize: '0.625rem',
+          fontSize: '0.5625rem',
           color: GRIS,
           marginTop: '0.5rem',
           fontWeight: 600,
@@ -308,10 +321,13 @@ function CarnetDigital({ data, qrUrl }: { data: CarnetData; qrUrl: string }) {
       {/* Footer del carnet */}
       <div style={{
         marginTop: '0.75rem',
-        fontSize: '0.625rem',
+        fontSize: '0.5625rem',
         opacity: 0.8,
         textAlign: 'center',
         position: 'relative', zIndex: 1,
+        whiteSpace: 'nowrap',
+        overflow: 'hidden',
+        textOverflow: 'ellipsis',
       }}>
         {data.universidad}
       </div>
