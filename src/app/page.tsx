@@ -19,6 +19,7 @@ import { EstudianteCarnetView } from '@/views/EstudianteCarnetView'
 import { EstudianteAsistenciaView } from '@/views/EstudianteAsistenciaView'
 import { EstudianteBottomNav } from '@/components/layout/EstudianteBottomNav'
 import { EstudianteHeader } from '@/components/layout/EstudianteHeader'
+import { EstudianteSidebar } from '@/components/layout/EstudianteSidebar'
 import { Loader2 } from 'lucide-react'
 
 function AppShell() {
@@ -122,24 +123,26 @@ function AppShell() {
           <EstudianteBottomNav />
         </div>
 
-        {/* Layout desktop (full-screen como admin) */}
+        {/* Layout desktop (full-screen con sidebar como el admin) */}
         <div className="estudiante-layout-desktop" style={{
           display: 'flex',
-          flexDirection: 'column',
           width: '100vw',
           height: '100vh',
           background: '#F5F8FA',
           overflow: 'hidden',
         }}>
-          <EstudianteHeader />
-          <main style={{
-            flex: 1,
-            overflowY: 'auto',
-            overflowX: 'hidden',
-            background: '#F5F8FA',
-          }}>
-            {content}
-          </main>
+          <EstudianteSidebar />
+          <div style={{ flex: 1, display: 'flex', flexDirection: 'column', minWidth: 0 }}>
+            <EstudianteHeader />
+            <main style={{
+              flex: 1,
+              overflowY: 'auto',
+              overflowX: 'hidden',
+              background: '#F5F8FA',
+            }}>
+              {content}
+            </main>
+          </div>
         </div>
       </>
     )

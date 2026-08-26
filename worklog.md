@@ -1128,3 +1128,26 @@ Work Log:
   • CSS inline con <style> tag para toggle responsive sin librerías externas
 
 - Verificación: ambos endpoints devuelven HTTP 200 con token de estudiante
+
+---
+Task ID: sidebar-estudiante-desktop
+Agent: Super Z (main)
+Task: Agregar barra lateral con dos botones para navegar entre carnet y asistencia en desktop.
+
+Work Log:
+- Creé componente EstudianteSidebar.tsx (src/components/layout/):
+  • Barra lateral de 240px con logo + nombre "Portal del Estudiante"
+  • Dos botones de navegación: "Mi Carnet" (azul) y "Mi Asistencia" (verde)
+  • Botón activo se resalta con color de fondo del módulo (azul/verde)
+  • Estilo idéntico al sidebar del admin pero con menos opciones
+  • Footer con versión
+- Actualicé page.tsx: el layout desktop del estudiante ahora incluye <EstudianteSidebar /> + <EstudianteHeader /> + <main>
+  • Estructura: <EstudianteSidebar /> | <div><EstudianteHeader /><main>{content}</main></div>
+  • Igual que el layout del admin pero con el sidebar del estudiante
+- En móvil sigue funcionando con la bottom nav inferior (sin cambios)
+- El estudiante ahora puede navegar entre su carnet y su historial en desktop con la barra lateral
+
+Stage Summary:
+- Sidebar lateral agregado para el estudiante en desktop con 2 botones: Mi Carnet y Mi Asistencia
+- Layout desktop del estudiante ahora idéntico al admin: sidebar + header + main
+- El estudiante puede cambiar entre carnet e historial sin problema en desktop
