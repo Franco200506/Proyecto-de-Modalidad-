@@ -1240,3 +1240,26 @@ Stage Summary:
 - Móvil: botón de hamburguesa en el header que despliega panel lateral con 2 botones
 - Bottom nav eliminada del estudiante en móvil
 - Mismo patrón que el admin: hamburguesa en móvil, sidebar fijo en desktop
+
+---
+Task ID: diagramas-casos-uso-flujo-bd
+Agent: Super Z (main)
+Task: Crear documento Word con diagramas de casos de uso y flujo de base de datos como imágenes.
+
+Work Log:
+- Generé 2 diagramas PNG con graphviz (scripts/generate-diagramas-casos-uso.py):
+  1. diagrama_casos_uso.png — 3 actores (Admin, Guardia, Estudiante) con 16 casos de uso en óvalos, relaciones <<include>>
+  2. diagrama_flujo_bd.png — 4 tablas (Usuario, Estudiante, Asistencia, HorarioConfig) + procesos de validación + flujo de WebSocket
+- Creé documento Word (generate-diagramas-doc.js) con:
+  • Introducción
+  • Capítulo 1: Diagrama de Casos de Uso (imagen + descripción de cada actor con bullets)
+  • Capítulo 2: Diagrama de Flujo de Base de Datos (imagen + descripción del flujo paso a paso)
+  • 2 imágenes embebidas a 580px de ancho con captions
+  • Estilo académico: Times New Roman, B/N, justificado
+- Postcheck: 0 errores, 1 warning (sin TOC, correcto)
+
+Stage Summary:
+- Documento generado: /home/z/my-project/download/Diagramas_Casos_Uso_Flujo_BD.docx (356 KB)
+- 2 diagramas como imágenes embebidas en el Word
+- Casos de uso: 3 actores, 16 casos de uso, relaciones include
+- Flujo BD: 4 tablas, 7 procesos, flujo de registro de asistencia paso a paso
