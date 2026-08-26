@@ -1177,3 +1177,34 @@ Stage Summary:
 - Sin elementos duplicados, sin renders dobles, sin fundidos negros
 - Sidebar con botones "Mi Carnet" y "Mi Asistencia" visible en desktop
 - Botones Excel y Word funcionando en la vista de asistencia
+
+---
+Task ID: corregir-excel-negro
+Agent: Super Z (main)
+Task: Corregir el Excel descargado que tenía celdas con fondo negro que ocultaban los datos.
+
+Work Log:
+- Análisis con VLM: el Excel descargado tenía fondo negro en las columnas N°, Fecha, Hora, Tipo y Método. Solo la columna Puntualidad se veía bien.
+- Causa raíz: bug de doble prefijo FF en los colores argb de ExcelJS:
+  • La variable `bg` estaba definida como `'FFFFFFFF'` (ya incluye el prefijo FF de alpha)
+  • Pero en la línea del fill se hacía `argb: \`FF${bg}\`` que agregaba OTRO FF
+  • Resultado: `'FFFFFFFFFF'` (10 caracteres) → Excel lo interpreta como negro
+  • Lo mismo con `'FFF5F8FA'` → `'FFFFF5F8FA'` (10 caracteres) → negro
+- Corrección:
+  • Cambié `bg` de `'FFFFFFFF'` a `'FFFFFF'` (sin el FF inicial)
+  • Cambié `'FFF5F8FA'` a `'F5F8FA'`
+  • Ahora `argb: \`FF${bg}\`` produce `'FFFFFFFF'` (8 caracteres) = blanco correcto
+  • Y `'FFF5F8FA'` (8 caracteres) = gris claro correcto
+  • También agregué `color: { argb: 'FF000000' }` explícito al font para que el texto sea negro
+- Verificación con Python (openpyxl): leí el archivo Excel descargado y confirmé:
+  • Headers: fondo azul FF009DD5 ✅
+  • Filas pares: fondo blanco FFFFFFFF ✅
+  • Filas impares: fondo gris FFF5F8FA ✅
+  • TARDÍA: fondo crema FFFDF2E6 ✅
+  • Todos los datos visibles: N°, Fecha, Hora, Tipo, Puntualidad, Método ✅
+  • Sin celdas negras ✅
+
+Stage Summary:
+- Excel corregido: las celdas ya no tienen fondo negro
+- Bug era un doble prefijo FF en los colores argb de ExcelJS
+- Verificado con openpyxl leyendo el archivo descargado: todos los colores correctos

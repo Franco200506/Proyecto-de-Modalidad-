@@ -100,7 +100,7 @@ export async function GET(req: NextRequest) {
       const horaStr = fecha.toLocaleTimeString('es-GT', { timeZone: 'America/Guatemala', hour: '2-digit', minute: '2-digit', hour12: true })
 
       const isEven = idx % 2 === 0
-      const bg = isEven ? 'FFFFFFFF' : 'FFF5F8FA'
+      const bg = isEven ? 'FFFFFF' : 'F5F8FA'
 
       const values = [
         idx + 1,
@@ -114,7 +114,7 @@ export async function GET(req: NextRequest) {
       values.forEach((val, colIdx) => {
         const c = dataRow.getCell(colIdx + 1)
         c.value = val
-        c.font = { name: 'Calibri', size: 10 }
+        c.font = { name: 'Calibri', size: 10, color: { argb: 'FF000000' } }
         c.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: `FF${bg}` } }
         c.alignment = { vertical: 'middle', horizontal: 'center' }
         c.border = { bottom: { style: 'thin', color: { argb: 'FFE0E2E5' } } }
