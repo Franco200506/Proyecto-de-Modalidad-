@@ -1151,3 +1151,29 @@ Stage Summary:
 - Sidebar lateral agregado para el estudiante en desktop con 2 botones: Mi Carnet y Mi Asistencia
 - Layout desktop del estudiante ahora idéntico al admin: sidebar + header + main
 - El estudiante puede cambiar entre carnet e historial sin problema en desktop
+
+---
+Task ID: corregir-layout-estudiante-dual
+Agent: Super Z (main)
+Task: Corregir el problema de que se veían dos layouts a la vez en la vista del estudiante (móvil + desktop se renderizaban juntos).
+
+Work Log:
+- Diagnóstico: el enfoque anterior renderizaba DOS divs completos en el DOM (uno para móvil, uno para desktop) y usaba CSS media query con display:none/flex para alternar. Esto causaba problemas: a veces ambos se mostraban, el contenido se duplicaba, y en tamaños de ventana intermedios se veía mal.
+- Solución: reemplacé el enfoque dual por un SOLO layout con elementos condicionales via CSS:
+  • Un solo contenedor flex (100vw × 100vh)
+  • El sidebar se envuelve en <div className="est-sidebar"> que está oculto por defecto y se muestra con @media (min-width: 1024px)
+  • La bottom nav se envuelve en <div className="est-bottom-nav"> que se muestra por defecto y se oculta con @media (min-width: 1024px)
+  • El header y el <main> con el contenido son compartidos por ambos layouts
+- Cambié el breakpoint de 769px a 1024px para que el sidebar solo aparezca en pantallas realmente grandes (desktop), no en tablets
+- Verificación con VLM:
+  • Desktop carnet: "Sidebar con 2 botones visible, carnet centrado, sin elementos duplicados" ✅
+  • Desktop asistencia: "Botones Excel y Word visibles, tabla correcta, sin duplicados" ✅
+  • Móvil carnet: "Se ve bien, sin sidebar" ✅
+
+Stage Summary:
+- Problema de layout dual corregido: ahora un solo layout con elementos condicionales
+- En desktop (≥1024px): sidebar lateral + header + contenido (igual que el admin)
+- En móvil (<1024px): header + contenido + bottom nav inferior (igual que antes)
+- Sin elementos duplicados, sin renders dobles, sin fundidos negros
+- Sidebar con botones "Mi Carnet" y "Mi Asistencia" visible en desktop
+- Botones Excel y Word funcionando en la vista de asistencia

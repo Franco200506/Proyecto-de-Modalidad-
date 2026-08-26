@@ -72,9 +72,7 @@ function AppShell() {
   }
 
   // ============================================================
-  // ESTUDIANTE: layout responsivo
-  // En móvil: layout tipo app nativa (max-width 480px + bottom nav)
-  // En desktop: layout full-screen como el admin (sin max-width)
+  // ESTUDIANTE: layout responsivo con sidebar (desktop) / bottom nav (móvil)
   // ============================================================
   if (user.rol === 'estudiante') {
     let content: React.ReactNode = null
@@ -86,52 +84,27 @@ function AppShell() {
 
     return (
       <>
-        {/* CSS para detectar móvil vs desktop */}
         <style>{`
-          .estudiante-layout-mobile { display: flex !important; }
-          .estudiante-layout-desktop { display: none !important; }
-          @media (min-width: 769px) {
-            .estudiante-layout-mobile { display: none !important; }
-            .estudiante-layout-desktop { display: flex !important; }
+          .est-sidebar { display: none !important; }
+          .est-bottom-nav { display: flex !important; }
+          @media (min-width: 1024px) {
+            .est-sidebar { display: flex !important; }
+            .est-bottom-nav { display: none !important; }
           }
         `}</style>
-
-        {/* Layout móvil (max 480px, bottom nav) */}
-        <div className="estudiante-layout-mobile" style={{
-          position: 'fixed',
-          top: 0, left: 0, right: 0, bottom: 0,
-          display: 'flex',
-          flexDirection: 'column',
-          background: '#F5F8FA',
-          maxWidth: '480px',
-          width: '100%',
-          margin: '0 auto',
-          boxShadow: '0 0 40px rgba(0,0,0,0.08)',
-          overflow: 'hidden',
-        }}>
-          <EstudianteHeader />
-          <main style={{
-            flex: 1,
-            overflowY: 'auto',
-            overflowX: 'hidden',
-            overscrollBehavior: 'contain',
-            WebkitOverflowScrolling: 'touch',
-            position: 'relative',
-          }}>
-            {content}
-          </main>
-          <EstudianteBottomNav />
-        </div>
-
-        {/* Layout desktop (full-screen con sidebar como el admin) */}
-        <div className="estudiante-layout-desktop" style={{
+        <div style={{
           display: 'flex',
           width: '100vw',
           height: '100vh',
           background: '#F5F8FA',
           overflow: 'hidden',
         }}>
-          <EstudianteSidebar />
+          {/* Sidebar (solo desktop) */}
+          <div className="est-sidebar">
+            <EstudianteSidebar />
+          </div>
+
+          {/* Contenido principal */}
           <div style={{ flex: 1, display: 'flex', flexDirection: 'column', minWidth: 0 }}>
             <EstudianteHeader />
             <main style={{
@@ -139,9 +112,15 @@ function AppShell() {
               overflowY: 'auto',
               overflowX: 'hidden',
               background: '#F5F8FA',
+              overscrollBehavior: 'contain',
+              WebkitOverflowScrolling: 'touch',
             }}>
               {content}
             </main>
+            {/* Bottom nav (solo móvil) */}
+            <div className="est-bottom-nav">
+              <EstudianteBottomNav />
+            </div>
           </div>
         </div>
       </>
