@@ -79,44 +79,32 @@ export function EstudianteAsistenciaView() {
     }
 
     const token = localStorage.getItem('token') || ''
-    const carnet = miCarnet
 
     try {
-      // Usar los endpoints existentes del sistema
-      const fechaFin = new Date().toISOString().slice(0, 10)
-      const fechaInicio = new Date()
-      fechaInicio.setFullYear(fechaInicio.getFullYear() - 1)
-      const fechaInicioStr = fechaInicio.toISOString().slice(0, 10)
+      const url = formato === 'excel'
+        ? '/api/estudiante/mi-asistencia/excel'
+        : '/api/estudiante/mi-asistencia/word'
 
-      if (formato === 'excel') {
-        // Descargar via el endpoint de reportes del guardia (genera Excel)
-        const res = await fetch(
-          `/api/reportes/guardias-xlsx?fechaInicio=${fechaInicioStr}&fechaFin=${fechaFin}&carnet=${encodeURIComponent(carnet)}`,
-          { headers: { Authorization: `Bearer ${token}` } }
-        )
-        if (!res.ok) throw new Error('Error generando Excel')
-        const blob = await res.blob()
-        const url = URL.createObjectURL(blob)
-        const a = document.createElement('a')
-        a.href = url
-        a.download = `Mi_Asistencia_${carnet}.xlsx`
-        a.click()
-        URL.revokeObjectURL(url)
-      } else {
-        // Descargar via el endpoint de reportes Word
-        const res = await fetch(
-          `/api/reportes/historial-word?carnet=${encodeURIComponent(carnet)}`,
-          { headers: { Authorization: `Bearer ${token}` } }
-        )
-        if (!res.ok) throw new Error('Error generando Word')
-        const blob = await res.blob()
-        const url = URL.createObjectURL(blob)
-        const a = document.createElement('a')
-        a.href = url
-        a.download = `Mi_Asistencia_${carnet}.docx`
-        a.click()
-        URL.revokeObjectURL(url)
+      const res = await fetch(url, {
+        headers: { Authorization: `Bearer ${token}` },
+      })
+
+      if (!res.ok) {
+        const errData = await res.json().catch(() => ({}))
+        throw new Error(errData.error || `Error ${res.status}`)
       }
+
+      const blob = await res.blob()
+      const downloadUrl = URL.createObjectURL(blob)
+      const a = document.createElement('a')
+      a.href = downloadUrl
+      a.download = formato === 'excel'
+        ? `Mi_Asistencia_${miCarnet}.xlsx`
+        : `Mi_Asistencia_${miCarnet}.docx`
+      document.body.appendChild(a)
+      a.click()
+      document.body.removeChild(a)
+      URL.revokeObjectURL(downloadUrl)
     } catch (err: any) {
       alert('Error al descargar: ' + (err?.message || 'desconocido'))
     }

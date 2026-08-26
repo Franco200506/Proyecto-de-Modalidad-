@@ -1104,3 +1104,27 @@ Stage Summary:
 - Botones de descarga Excel y Word agregados en la vista de Mi Asistencia del estudiante
 - Modal de credencial del admin: se adapta a móvil sin desbordar, QR visible completo, scroll interno
 - Todos los cambios verificados con VLM
+
+---
+Task ID: corregir-excel-layout-estudiante
+Agent: Super Z (main)
+Task: Corregir que Excel no descargaba + hacer que el estudiante se vea grande en desktop como el admin.
+
+Work Log:
+- Problema Excel: los endpoints existentes (guardias-xlsx, historial-word) requerían rol 'admin' y generaban reportes de guardias, no del historial del estudiante. El estudiante no tenía permiso.
+- Solución Excel/Word: creé 2 endpoints nuevos específicos para el estudiante:
+  • GET /api/estudiante/mi-asistencia/excel — genera Excel con el historial del estudiante autenticado, requiere rol 'estudiante', usa auth.id para filtrar
+  • GET /api/estudiante/mi-asistencia/word — genera Word con el historial, misma lógica
+  • Ambos incluyen: título, datos del estudiante, tabla con N°/Fecha/Hora/Tipo/Puntualidad/Método, badges de color en puntualidad (verde/amarillo), bandas decorativas azul/verde
+- Actualicé descargarHistorial() en EstudianteAsistenciaView para usar los endpoints nuevos
+- Mejoré la descarga: appendChild/removeChild del <a> para compatibilidad con todos los navegadores
+
+- Problema layout desktop estudiante: el contenedor tenía maxWidth: '480px' que forzaba vista estrecha en desktop, dejando espacios vacíos a los lados
+- Solución: implementé layout dual con media query CSS:
+  • Layout móvil (max-width 480px + bottom nav) — visible en pantallas ≤768px
+  • Layout desktop (100vw × 100vh full-screen) — visible en pantallas >768px
+  • Ambos comparten el mismo contenido (EstudianteCarnetView/EstudianteAsistenciaView)
+  • El desktop no tiene bottom nav (no es necesaria en pantalla grande)
+  • CSS inline con <style> tag para toggle responsive sin librerías externas
+
+- Verificación: ambos endpoints devuelven HTTP 200 con token de estudiante
