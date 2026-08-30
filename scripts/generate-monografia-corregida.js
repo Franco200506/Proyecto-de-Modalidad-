@@ -1,0 +1,127 @@
+/**
+ * generate-monografia-corregida.js — Monografía corregida con APA 7ma,
+ * 3 índices, citas con hipervínculos, referencias en orden alfabético.
+ */
+const {
+  Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell,
+  ImageRun, PageBreak, Footer, PageNumber, NumberFormat,
+  AlignmentType, HeadingLevel, WidthType, BorderStyle, ShadingType,
+  PageOrientation, SectionType, TableLayoutType,
+} = require("docx");
+const fs = require("fs");
+
+const H = require("./docx-helpers");
+const M1 = require("./monografia-corregida-1");
+const M2 = require("./monografia-corregida-2");
+const M3 = require("./monografia-corregida-3");
+
+const OUT = "/home/z/my-project/download/Monografia_Corregida_APA7.docx";
+const { P, FONTS } = H;
+
+// Portada
+function buildCover() {
+  const PAGE_H = 16838;
+  const simMarginLR = 1701;
+  const children = [];
+  children.push(new Paragraph({ spacing: { before: 1400 }, children: [] }));
+  children.push(new Paragraph({
+    alignment: AlignmentType.CENTER, spacing: { after: 300 },
+    children: [new TextRun({ text: "UNIVERSIDAD NACIONAL MULTIDISCIPLINARIA", size: 28, bold: true, font: FONTS.body, color: "000000", characterSpacing: 60 })],
+  }));
+  children.push(new Paragraph({
+    alignment: AlignmentType.CENTER, spacing: { after: 200 },
+    children: [new TextRun({ text: "RICARDO MORALES AVILÉS", size: 28, bold: true, font: FONTS.body, color: "000000", characterSpacing: 60 })],
+  }));
+  children.push(new Paragraph({
+    alignment: AlignmentType.CENTER, spacing: { after: 600 },
+    children: [new TextRun({ text: "FACULTAD DE INGENIERÍA", size: 22, font: FONTS.body, color: "404040", characterSpacing: 80 })],
+  }));
+  children.push(new Paragraph({
+    alignment: AlignmentType.CENTER, spacing: { after: 600 },
+    children: [new ImageRun({ data: fs.readFileSync("/home/z/my-project/public/logo-unmrma.png"), transformation: { width: 120, height: 171 }, type: "png" })],
+  }));
+  children.push(new Paragraph({
+    alignment: AlignmentType.CENTER, spacing: { before: 100, after: 800 },
+    border: { bottom: { style: BorderStyle.SINGLE, size: 8, color: "000000", space: 4 } }, children: [],
+  }));
+  children.push(new Paragraph({
+    alignment: AlignmentType.CENTER, spacing: { after: 600 },
+    children: [new TextRun({ text: "MONOGRAFÍA", size: 36, bold: true, font: FONTS.body, color: "404040", characterSpacing: 200 })],
+  }));
+  children.push(new Paragraph({
+    alignment: AlignmentType.CENTER, spacing: { after: 300, line: 720, lineRule: "atLeast" },
+    children: [new TextRun({ text: "Sistema de Control de Asistencia", size: 44, bold: true, font: FONTS.heading, color: "000000" })],
+  }));
+  children.push(new Paragraph({
+    alignment: AlignmentType.CENTER, spacing: { after: 400, line: 720, lineRule: "atLeast" },
+    children: [new TextRun({ text: "Estudiantil por Código QR", size: 44, bold: true, font: FONTS.heading, color: "000000" })],
+  }));
+  children.push(new Paragraph({
+    alignment: AlignmentType.CENTER, spacing: { after: 1200 },
+    children: [new TextRun({ text: "Versión corregida con norma APA 7ma edición", size: 22, italics: true, font: FONTS.body, color: "404040" })],
+  }));
+  const metaEntries = [
+    { label: "Versión", value: "2.0 — Corregida" },
+    { label: "Norma", value: "APA 7ma edición" },
+    { label: "Año", value: "2026" },
+  ];
+  const metaRows = metaEntries.map(entry => new TableRow({
+    children: [
+      new TableCell({ width: { size: 40, type: WidthType.PERCENTAGE }, borders: { top: { style: BorderStyle.NONE }, left: { style: BorderStyle.NONE }, right: { style: BorderStyle.NONE }, bottom: { style: BorderStyle.NONE } }, margins: { top: 80, bottom: 80, left: 0, right: 0 }, children: [new Paragraph({ alignment: AlignmentType.LEFT, spacing: { line: 360 }, children: [new TextRun({ text: entry.label + ":", size: 22, font: FONTS.body, color: "000000" })] })] }),
+      new TableCell({ width: { size: 60, type: WidthType.PERCENTAGE }, borders: { top: { style: BorderStyle.NONE }, left: { style: BorderStyle.NONE }, right: { style: BorderStyle.NONE }, bottom: { style: BorderStyle.SINGLE, size: 4, color: "000000" } }, margins: { top: 80, bottom: 80, left: 100, right: 0 }, children: [new Paragraph({ alignment: AlignmentType.LEFT, spacing: { line: 360 }, children: [new TextRun({ text: entry.value, size: 22, font: FONTS.body, color: "000000" })] })] }),
+    ],
+  }));
+  children.push(new Table({ width: { size: 75, type: WidthType.PERCENTAGE }, alignment: AlignmentType.CENTER, layout: TableLayoutType.FIXED, borders: { top: { style: BorderStyle.NONE }, bottom: { style: BorderStyle.NONE }, left: { style: BorderStyle.NONE }, right: { style: BorderStyle.NONE }, insideHorizontal: { style: BorderStyle.NONE }, insideVertical: { style: BorderStyle.NONE } }, rows: metaRows }));
+  children.push(new Paragraph({ spacing: { before: 800 }, children: [] }));
+  children.push(new Paragraph({ alignment: AlignmentType.CENTER, border: { top: { style: BorderStyle.SINGLE, size: 8, color: "000000", space: 8 } }, spacing: { before: 400 }, children: [new TextRun({ text: "GUATEMALA, CENTRO AMÉRICA · 2026", size: 22, bold: true, font: FONTS.body, color: "000000", characterSpacing: 100 })] }));
+  return [new Table({ width: { size: 100, type: WidthType.PERCENTAGE }, layout: TableLayoutType.FIXED, borders: { top: { style: BorderStyle.NONE }, bottom: { style: BorderStyle.NONE }, left: { style: BorderStyle.NONE }, right: { style: BorderStyle.NONE }, insideHorizontal: { style: BorderStyle.NONE }, insideVertical: { style: BorderStyle.NONE } }, rows: [new TableRow({ height: { value: PAGE_H, rule: "exact" }, children: [new TableCell({ shading: { type: ShadingType.CLEAR, fill: "FFFFFF" }, borders: { top: { style: BorderStyle.NONE }, bottom: { style: BorderStyle.NONE }, left: { style: BorderStyle.NONE }, right: { style: BorderStyle.NONE } }, verticalAlign: "top", margins: { left: simMarginLR, right: simMarginLR }, children })] })] })];
+}
+
+function makeFooter() {
+  return new Footer({ children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ children: [PageNumber.CURRENT], size: 20, color: "000000", font: FONTS.body })] })] });
+}
+
+async function main() {
+  console.log("Generando monografía corregida con APA 7ma...");
+  const bodyChildren = [
+    ...M1.buildResumen(),
+    ...M1.buildIndices(),
+    ...M1.buildCapitulo1(),
+    ...M1.buildCapitulo2(),
+    ...M2.buildCapitulo3(),
+    ...M2.buildCapitulo4(),
+    ...M2.buildCapitulo5(),
+    ...M3.buildCapitulo6(),
+    ...M3.buildCapitulo7(),
+    ...M3.buildCapitulo8(),
+    ...M3.buildCapitulo9(),
+    ...M3.buildReferencias(),
+  ];
+  console.log(`  Cuerpo: ${bodyChildren.length} elementos`);
+  const pageSize = { width: 11906, height: 16838, orientation: PageOrientation.PORTRAIT };
+  const pageMargin = { top: 1440, bottom: 1440, left: 1701, right: 1417 };
+  const coverMargin = { top: 0, bottom: 0, left: 0, right: 0 };
+  const doc = new Document({
+    creator: "Sistema de Control de Asistencia QR - UNMRMA",
+    title: "Monografía Corregida APA 7ma - Sistema de Control de Asistencia por QR",
+    styles: {
+      default: {
+        document: { run: { font: { ascii: "Times New Roman", eastAsia: "Times New Roman" }, size: 24, color: "000000" }, paragraph: { spacing: { line: 312 } } },
+        heading1: { run: { font: { ascii: "Times New Roman", eastAsia: "Times New Roman" }, size: 32, bold: true, color: "000000" }, paragraph: { spacing: { before: 480, after: 240, line: 312 } } },
+        heading2: { run: { font: { ascii: "Times New Roman", eastAsia: "Times New Roman" }, size: 28, bold: true, color: "000000" }, paragraph: { spacing: { before: 360, after: 180, line: 312 } } },
+        heading3: { run: { font: { ascii: "Times New Roman", eastAsia: "Times New Roman" }, size: 24, bold: true, color: "000000" }, paragraph: { spacing: { before: 240, after: 120, line: 312 } } },
+      },
+    },
+    sections: [
+      { properties: { page: { size: pageSize, margin: coverMargin } }, children: buildCover() },
+      { properties: { type: SectionType.NEXT_PAGE, page: { size: pageSize, margin: pageMargin, pageNumbers: { start: 1, formatType: NumberFormat.UPPER_ROMAN } } }, footers: { default: makeFooter() }, children: H.buildTocSection() },
+      { properties: { type: SectionType.NEXT_PAGE, page: { size: pageSize, margin: pageMargin, pageNumbers: { start: 1, formatType: NumberFormat.DECIMAL } } }, footers: { default: makeFooter() }, children: bodyChildren },
+    ],
+  });
+  console.log("Empaquetando...");
+  const buffer = await Packer.toBuffer(doc);
+  fs.writeFileSync(OUT, buffer);
+  console.log(`✅ Monografía corregida: ${OUT}`);
+  console.log(`   Tamaño: ${(buffer.length / 1024 / 1024).toFixed(2)} MB`);
+}
+main().catch(err => { console.error("❌", err); process.exit(1); });
