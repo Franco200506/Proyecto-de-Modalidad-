@@ -402,7 +402,46 @@ function pageFooter() {
 // SECCIÓN 2: TOC
 // ============================================================
 function buildTocSection() {
-  return [
+  // Índice manual simple (sin TableOfContents que causa errores en Word)
+  const tocItems = [
+    { level: 1, text: "Resumen" },
+    { level: 1, text: "Índice General" },
+    { level: 1, text: "Índice de Tablas" },
+    { level: 1, text: "Índice de Figuras" },
+    { level: 1, text: "Capítulo 1: Introducción" },
+    { level: 2, text: "1.1 Contexto Institucional" },
+    { level: 2, text: "1.2 Planteamiento del Problema" },
+    { level: 2, text: "1.3 Formulación de la Pregunta de Investigación" },
+    { level: 2, text: "1.4 Alcance y Delimitación" },
+    { level: 2, text: "1.5 Estructura del Documento" },
+    { level: 1, text: "Capítulo 2: Objetivos del Proyecto" },
+    { level: 2, text: "2.1 Objetivo General" },
+    { level: 2, text: "2.2 Objetivos Específicos" },
+    { level: 1, text: "Capítulo 3: Justificación y Viabilidad" },
+    { level: 2, text: "3.1 Justificación Operativa" },
+    { level: 2, text: "3.2 Justificación Analítica" },
+    { level: 2, text: "3.3 Viabilidad Técnica" },
+    { level: 2, text: "3.4 Viabilidad Económica" },
+    { level: 1, text: "Capítulo 4: Marco Teórico" },
+    { level: 2, text: "4.1 Aplicaciones Web Full-Stack y SPA" },
+    { level: 2, text: "4.2 Next.js y el Paradigma de App Router" },
+    { level: 2, text: "4.3 TypeScript y el Tipado Estático" },
+    { level: 2, text: "4.4 Prisma ORM y SQLite" },
+    { level: 2, text: "4.5 Autenticación con JWT y bcrypt" },
+    { level: 2, text: "4.6 WebSockets y Socket.io" },
+    { level: 2, text: "4.7 Escaneo de QR en el Navegador" },
+    { level: 2, text: "4.8 Progressive Web Apps" },
+    { level: 2, text: "4.9 Seguridad" },
+    { level: 2, text: "4.10 Gestión del Proyecto" },
+    { level: 1, text: "Capítulo 5: Metodología de Desarrollo" },
+    { level: 1, text: "Capítulo 6: Análisis y Diseño del Sistema" },
+    { level: 1, text: "Capítulo 7: Implementación" },
+    { level: 1, text: "Capítulo 8: Pruebas y Resultados" },
+    { level: 1, text: "Capítulo 9: Conclusiones y Recomendaciones" },
+    { level: 1, text: "Referencias" },
+  ];
+
+  const result = [
     new Paragraph({
       alignment: AlignmentType.CENTER,
       spacing: { before: 480, after: 360 },
@@ -411,19 +450,24 @@ function buildTocSection() {
         bold: true, size: 36, font: FONTS.heading, color: "000000",
       })],
     }),
-    new TableOfContents("Tabla de Contenido", {
-      hyperlink: true,
-      headingStyleRange: "1-3",
-    }),
-    new Paragraph({
-      spacing: { before: 200 },
-      children: [new TextRun({
-        text: "Nota: Esta tabla de contenido se genera mediante códigos de campo. Para actualizar los números de página después de editar, haga clic derecho sobre la tabla y seleccione \"Actualizar campos\".",
-        italics: true, size: 18, color: "888888", font: FONTS.body,
-      })],
-    }),
-    new Paragraph({ children: [new PageBreak()] }),
   ];
+
+  for (const item of tocItems) {
+    result.push(new Paragraph({
+      spacing: { line: 312, after: 60 },
+      indent: item.level === 2 ? { left: 720 } : {},
+      children: [new TextRun({
+        text: item.text,
+        size: item.level === 1 ? 24 : 22,
+        bold: item.level === 1,
+        color: item.level === 1 ? "000000" : "404040",
+        font: { ascii: "Times New Roman", eastAsia: "Times New Roman" },
+      })],
+    }));
+  }
+
+  result.push(new Paragraph({ children: [new PageBreak()] }));
+  return result;
 }
 
 module.exports = {
