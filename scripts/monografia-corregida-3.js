@@ -7,7 +7,8 @@ const {
   codeBlock, threeLineTable, tableTitle, imageParagraph,
 } = H;
 
-const IMGS = "/home/z/my-project/download/imgs";
+const IMGS = "/home/z/my-project/download/imgs/compressed";
+const SHOTS = "/home/z/my-project/download/imgs/compressed";
 
 // ============================================================
 // CAPÍTULO 6: ANÁLISIS Y DISEÑO
@@ -18,10 +19,10 @@ function buildCapitulo6() {
     p("Este capítulo documenta el análisis funcional y el diseño técnico del sistema, incluyendo la arquitectura, el modelo de datos, los endpoints de la API, y los flujos principales."),
     h2("6.1 Arquitectura del Sistema"),
     p("El sistema sigue una arquitectura en capas organizada verticalmente. La Figura 1 ilustra la disposición general."),
-    imageParagraph(`${IMGS}/diagrama_arquitectura.png`, 560),
+    imageParagraph(`${IMGS}/diagrama_arquitectura.jpg`, 450),
     caption("Figura 1. Arquitectura del sistema en cuatro capas: Cliente, API, Datos y WebSocket."),
     h2("6.2 Modelo de Datos"),
-    imageParagraph(`${IMGS}/diagrama_er.png`, 560),
+    imageParagraph(`${IMGS}/diagrama_er.jpg`, 450),
     caption("Figura 2. Diagrama Entidad-Relación de la base de datos."),
     h2("6.3 Endpoints de la API REST"),
     p("La API sigue los principios REST descritos por Fielding (2000). La Tabla 6 resume los endpoints disponibles."),
@@ -40,16 +41,16 @@ function buildCapitulo6() {
       [10, 36, 18, 36]
     ),
     h2("6.4 Flujo de Registro por QR"),
-    imageParagraph(`${IMGS}/diagrama_flujo_qr.png`, 540),
+    imageParagraph(`${IMGS}/diagrama_flujo_qr.jpg`, 450),
     caption("Figura 3. Flujo de registro de asistencia por código QR."),
     h2("6.5 Roles y Permisos"),
-    imageParagraph(`${IMGS}/diagrama_roles.png`, 560),
+    imageParagraph(`${IMGS}/diagrama_roles.jpg`, 450),
     caption("Figura 4. Diagrama de roles y permisos del sistema."),
     h2("6.6 Casos de Uso"),
-    imageParagraph(`${IMGS}/diagrama_casos_uso.png`, 560),
+    imageParagraph(`${IMGS}/diagrama_casos_uso.jpg`, 450),
     caption("Figura 9. Diagrama de casos de uso del sistema."),
     h2("6.7 Flujo de la Base de Datos"),
-    imageParagraph(`${IMGS}/diagrama_flujo_bd.png`, 560),
+    imageParagraph(`${IMGS}/diagrama_flujo_bd.jpg`, 450),
     caption("Figura 10. Diagrama de flujo de la base de datos."),
   ];
 }
@@ -88,13 +89,13 @@ function buildCapitulo8() {
       [6, 36, 18, 18, 22]
     ),
     h2("8.2 Capturas del Sistema"),
-    imageParagraph(`${IMGS}/screenshots/album_04_dashboard.png`, 580),
+    imageParagraph(`${SHOTS}/album_04_dashboard.jpg`, 450),
     caption("Figura 5. Dashboard del administrador con KPIs en tiempo real."),
-    imageParagraph(`${IMGS}/screenshots/guardia_01_lector_qr.png`, 580),
+    imageParagraph(`${SHOTS}/guardia_01_lector_qr.jpg`, 450),
     caption("Figura 6. Vista del Lector QR del guardia con cámara activa."),
-    imageParagraph(`${IMGS}/screenshots/album_05_estudiantes_lista.png`, 580),
+    imageParagraph(`${SHOTS}/album_05_estudiantes_lista.jpg`, 450),
     caption("Figura 7. Módulo de gestión de estudiantes."),
-    imageParagraph(`${IMGS}/screenshots/album_13_horario.png`, 580),
+    imageParagraph(`${SHOTS}/album_13_horario.jpg`, 450),
     caption("Figura 8. Configuración de horario con selector AM/PM."),
   ];
 }

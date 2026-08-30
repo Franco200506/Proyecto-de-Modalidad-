@@ -223,19 +223,20 @@ function tableTitle(text) {
 }
 
 // ============================================================
-// HELPER DE IMÁGENES
+// HELPER DE IMÁGENES (con compresión para reducir tamaño del doc)
 // ============================================================
-function imageParagraph(filepath, displayWidth = 550) {
+function imageParagraph(filepath, displayWidth = 450) {
   const buf = fs.readFileSync(filepath);
   const dims = imageSize(buf);
   const displayHeight = Math.round(displayWidth * (dims.height / dims.width));
+  const isJpg = filepath.toLowerCase().endsWith('.jpg') || filepath.toLowerCase().endsWith('.jpeg');
   return new Paragraph({
     alignment: AlignmentType.CENTER,
     spacing: { before: 200, after: 80 },
     children: [new ImageRun({
       data: buf,
       transformation: { width: displayWidth, height: displayHeight },
-      type: "png",
+      type: isJpg ? "jpg" : "png",
     })],
   });
 }
