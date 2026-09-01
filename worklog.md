@@ -1383,3 +1383,30 @@ Stage Summary:
 - Reemplazado por índice manual de texto plano que Word siempre puede abrir
 - Verificado con LibreOffice → PDF: conversión exitosa sin errores
 - Todas las tareas completadas: APA 7ma, 3 índices, citas, referencias, 9 capítulos
+
+---
+Task ID: guia-estudio-presentacion
+Agent: Super Z (main)
+Task: Crear guía de estudio en Word explicando todo lo que se usó en el proyecto para prepararse para la presentación.
+
+Work Log:
+- Creé 8 capítulos que cubren TODO lo que se usó en el proyecto:
+  1. Frontend: Next.js 16, React 18, TypeScript, Tailwind CSS, Lucide, Zustand + tabla de 11 vistas
+  2. Backend: API Routes, tabla de 14 endpoints, JWT, bcrypt, evaluarPuntualidad, control de roles
+  3. Base de Datos: Prisma ORM, SQLite, tabla de 4 tablas con campos clave
+  4. Tiempo Real: Socket.io, cómo funciona, hook useWebSocket
+  5. PWA: manifest, iconos, carnet digital, historial en tiempo real
+  6. Seguridad: bcrypt, JWT stateless, control de roles, protección del PIN, validación de entrada
+  7. Herramientas: 3 tablas completas (frontend, backend, desarrollo)
+  8. Preguntas de defensa: 8 preguntas frecuentes con respuestas preparadas
+- Sin TableOfContents (para evitar el error de Word que tuvimos antes)
+- 6 tablas three-line, 0 imágenes (documento liviano de 21KB)
+- Verificado con python-docx y LibreOffice: abre correctamente
+- Estilo moderno: Calibri, headings con color corporativo (azul H2, verde H3)
+
+Stage Summary:
+- Guía generada: /home/z/my-project/download/Guia_Estudio_Presentacion.docx (21 KB)
+- 8 capítulos cubriendo frontend, backend, BD, tiempo real, PWA, seguridad, herramientas, defensa
+- Lenguaje simple y directo, explicando cada tecnología para qué sirve y por qué se eligió
+- Incluye 8 preguntas de defensa con respuestas preparadas
+- Documento liviano sin imágenes: abre en cualquier Word sin problemas
